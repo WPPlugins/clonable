@@ -59,10 +59,26 @@ function clonable_get_href_for_site($site) {
 
     // Swap subfolder if necessary
     $path = '/' . $wp->request;
-    if (str_starts_with($path, $original_subfolder)) {
+    if (c_str_starts_with($path, $original_subfolder)) {
         $path = substr($path, strlen($original_subfolder));
         $path = $clone_subfolder . $path;
     }
 
     return "https://$domain$path";
+}
+
+// Compatibility functions for wordpress < 5.9.0
+function c_str_starts_with( $haystack, $needle ) {
+    if ( '' === $needle ) {
+        return true;
+    }
+    return 0 === strpos( $haystack, $needle );
+}
+
+function c_str_ends_with( $haystack, $needle ) {
+    if ( '' === $haystack && '' !== $needle ) {
+        return false;
+    }
+    $len = strlen( $needle );
+    return 0 === substr_compare( $haystack, $needle, -$len, $len );
 }

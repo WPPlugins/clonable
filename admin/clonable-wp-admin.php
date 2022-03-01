@@ -126,12 +126,12 @@ class Clonable_Options_Page {
                 // Check subfolder settings
                 $original_subfolder = $clone->original_subfolder;
                 $clone_subfolder = $clone->clone_subfolder;
-                if (!(str_starts_with($original_subfolder, '/') && str_ends_with($original_subfolder, '/'))) {
+                if (!(c_str_starts_with($original_subfolder, '/') && c_str_ends_with($original_subfolder, '/'))) {
                     add_settings_error('clonable_langtag_data', 'err_invalid_original_subfolder', "The original subfolder of $clone->domain is invalid.");
                     return null;
                 }
 
-                if (!(str_starts_with($clone_subfolder, '/') && str_ends_with($clone_subfolder, '/'))) {
+                if (!(c_str_starts_with($clone_subfolder, '/') && c_str_ends_with($clone_subfolder, '/'))) {
                     add_settings_error('clonable_langtag_data', 'err_invalid_clone_subfolder', "The clone subfolder of $clone->domain is invalid.");
                     return null;
                 }
