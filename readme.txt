@@ -2,9 +2,9 @@
 Contributors: clonable
 Tags: Clonable, Language Tags, SEO, hreflang
 Requires at least: 5.0
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL v2 or later
 
 Official plugin for improving your clones made with Clonable. Adds language tags for your clone to your site to improve SEO rankings.
@@ -44,6 +44,10 @@ After installing the plugin you can enter the data needed for the plugin in the 
 `
 
 == Changelog ==
+v1.0.2:
+Fix compatibility with Wordpress 6.0
+Fix incorrect language tags in some cases
+
 v1.0.1:
 Fix compatibility with Wordpress < 5.9
 

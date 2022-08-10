@@ -58,7 +58,7 @@ function clonable_get_href_for_site($site) {
     $clone_subfolder = $site->clone_subfolder ?? '/';
 
     // Swap subfolder if necessary
-    $path = '/' . $wp->request;
+    $path = $_SERVER['REQUEST_URI'];
     if (c_str_starts_with($path, $original_subfolder)) {
         $path = substr($path, strlen($original_subfolder));
         $path = $clone_subfolder . $path;
