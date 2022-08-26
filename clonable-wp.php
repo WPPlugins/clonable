@@ -3,7 +3,7 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 1.1.0
+Version: 1.1.1
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -20,7 +20,7 @@ include_once 'admin/clonable-wp-admin.php';
 include_once 'language-tags/tags.php';
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '1.1.0');
+define('CLONABLE_VERSION', '1.1.1');
 
 $admin = new Clonable_Options_Page(CLONABLE_NAME, CLONABLE_VERSION);
 
