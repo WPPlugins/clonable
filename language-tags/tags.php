@@ -57,10 +57,18 @@ function clonable_get_href_for_site($site) {
     $clone_subfolder = $site->clone_subfolder ?? '/';
 
     // Swap subfolder if necessary
-    $path = $_SERVER['REQUEST_URI'];
+    $path = strtok($_SERVER["REQUEST_URI"], '?');
     if (str_starts_with($path, $original_subfolder)) {
         $path = substr($path, strlen($original_subfolder));
         $path = $clone_subfolder . $path;
+    }
+
+    // Get query from url
+    $query = strtok('?');
+    if ($query === false) {
+        $query = '';
+    } else {
+        $query = '?' . $query;
     }
 
     $url = "https://$domain$path";
@@ -68,11 +76,11 @@ function clonable_get_href_for_site($site) {
     $debounceCounter = get_option("clonable_debounce_counter");
     // if debounceCounter is null or 0, then there were no error requests, and you shouldn't debounce
     if ($debounceCounter !== false && $debounceCounter !== 0) {
-        $requestChange = 100; // default 100%
-        $requestChange -= $debounceCounter; // subtract debounceCounter from request change percentage
-        $shouldDebounce = rand(1, $requestChange);
-        if ($shouldDebounce < 5) { // default debounce rate of 5% with a request change of 100%
-            return $url;
+        $sample = 100; // default 9/100
+        $sample -= $debounceCounter; // subtract debounceCounter from request chance percentage
+        $shouldDebounce = rand(1, $sample);
+        if ($shouldDebounce < 9) { // default debounce rate of 9% with a sample=100 and a maximum of 90% with sample=10
+            return $url . $query;
         }
     }
 
@@ -85,18 +93,18 @@ function clonable_get_href_for_site($site) {
             $cached_response = clonable_get_translated_url($url);
             if (empty($cached_response)) {
                 clonable_handle_debounce_counter(true);
-                return $url;
+                return $url . $query;
             } else {
                 $jitter = rand(1, 3600);
                 set_transient($transientKey, $cached_response, 86400 + $jitter);
             }
         }
         clonable_handle_debounce_counter(false);
-        return $cached_response;
+        return $cached_response . $query;
     } catch (Throwable $e) {
         // increase the debounceCounter when an error occurs during the url translation
         clonable_handle_debounce_counter(true);
-        return $url;
+        return $url . $query;
     }
 }
 
@@ -109,9 +117,12 @@ function clonable_handle_debounce_counter($increment) {
 
     if ($increment) {
         // maximum decrease amount of 90, so request are not completely impossible
-        // this will result in a maximum debounce change of 50%
-        if ($debounceCounter >= 90) return;
-        update_option("clonable_debounce_counter", ++$debounceCounter);
+        // this will result in a maximum debounce chance of 9/10
+        if ($debounceCounter < 90) {
+            // Add one (to prevent being stuck at 0) and multiply by 1.2, this reaches 90 in about 16 steps
+            $debounceCounter = min(90, (int)round(($debounceCounter + 1) * 1.2));
+            update_option("clonable_debounce_counter", $debounceCounter);
+        }
     } else {
         if ($debounceCounter <= 0) return;
         if ($debounceCounter <= 1) { // if debounceCounter = 1, set it to 0 instead of dividing it by 2
