@@ -1,5 +1,10 @@
 <?php
 
+// If this file is called directly, abort.
+if (!defined('WPINC')) {
+    die;
+}
+
 /**
  * Class for registering a new settings page under Settings.
  */
@@ -46,6 +51,15 @@ class Clonable_Options_Page {
         );
         register_setting('clonable_options', 'clonable_langtag_data', $args);
         add_settings_field('clonable_langtag_data', 'Domain data (JSON)', array($this, 'clonable_langtag_data_field'), 'clonable_settings', 'clonable_langtags');
+
+
+        add_settings_section('clonable_analytics', 'Aanalytics Settings', array($this, 'clonable_woocommerce_analytics_desc'), 'clonable_settings');
+        $args = array(
+            'sanitize_callback' => array($this, 'clonable_woocommerce_analytics_validate'),
+            'default' => $_SERVER['HOST'],
+        );
+        register_setting('clonable_options', 'clonable_woocommerce_allowed_origins', $args);
+        add_settings_field('clonable_woocommerce_allowed_origins', 'Allowed order origins (Woocommerce)', array($this, 'clonable_woocommerce_analytics_field'), 'clonable_settings', 'clonable_analytics');
     }
 
     function clonable_langtags_desc() {
@@ -60,6 +74,10 @@ class Clonable_Options_Page {
     }
 
     function clonable_langtag_data_validate( $input ) {
+        if (!$input) {
+            return null;
+        }
+
         $json = json_decode($input);
         if ($json === null) {
             add_settings_error('clonable_langtag_data', 'err_invalid_json', 'The supplied JSON string was invalid. Please check its syntax and try again.');
@@ -139,6 +157,32 @@ class Clonable_Options_Page {
         }
 
         return $input;
+    }
+
+    function clonable_woocommerce_analytics_desc() {
+        echo '<p>When using Woocommerce, Clonable can keep track of which clone an order did originate from. When a user finishes their payment,
+                 they will be redirected back to the clone so you can properly record conversions. Use the field below to give a comma-separated list
+                 of domains that are allowed.</p>';
+    }
+
+    function clonable_woocommerce_analytics_field() {
+        $option = get_option('clonable_woocommerce_allowed_origins');
+        echo "<input id='clonable_woocommerce_allowed_origins' name='clonable_woocommerce_allowed_origins' placeholder='comma-separeted list of allowed domains' type='text' value='" . esc_attr($option) . "' style='min-width: min-width: 500px; width:50%; max-width: 100%;'>";
+    }
+
+    function clonable_woocommerce_analytics_validate($input) {
+        $old_input = get_option('clonable_woocommerce_allowed_origins');
+
+        $domains = array_map('trim', explode(',', $input));
+        foreach ($domains as $domain) {
+            // Validate each domain name
+            if (!filter_var($domain, FILTER_VALIDATE_DOMAIN, ['flags' => FILTER_FLAG_HOSTNAME])) {
+                add_settings_error('clonable_woocommerce_allowed_origins', 'err_invalid_domain', "The domain " . esc_html($domain) . " is invalid. Enter just the domain, without http:// or a trailing slash.");
+                return $old_input;
+            }
+        }
+
+        return implode(', ', $domains);
     }
 
     /**
