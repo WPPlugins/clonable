@@ -12,7 +12,17 @@ class Clonable_Woocommerce_Analytics {
         // Test to see if WooCommerce is active (including network activated).
         $plugin_path = trailingslashit(WP_PLUGIN_DIR) . 'woocommerce/woocommerce.php';
 
-        if (in_array($plugin_path, wp_get_active_and_valid_plugins()) || in_array($plugin_path, wp_get_active_network_plugins())) {
+		// A customer reported an error, so we built this failsafe
+		$active_array = [];
+		$network_array = [];
+		if (function_exists('wp_get_active_and_valid_plugins')) {
+			$active_array = wp_get_active_and_valid_plugins();
+		}
+		if (function_exists('wp_get_active_network_plugins')) {
+			$network_array = wp_get_active_network_plugins();
+		}
+		
+        if (in_array($plugin_path, $active_array) || in_array($plugin_path, $network_array)) {
             // WooCommerce is installed and active
 
             // Add hidden field with the domain. Will get replaced by Clonable automagically to match actual domain.
@@ -78,10 +88,10 @@ class Clonable_Woocommerce_Analytics {
             }
 
 
-            if (strpos($return_url, '/') == 0) {
+            if (strpos($return_url, '/') === 0) {
                 // Starts with slash, prepend domain
                 return 'https://' . $order_origin . $return_url;
-            } else if (strpos($return_url, 'http') == 0) {
+            } else if (strpos($return_url, 'http') === 0) {
                 // Probably already starts with http, just replace domain
                 return str_replace($host, $order_origin, $return_url);
             } else {
@@ -97,13 +107,13 @@ class Clonable_Woocommerce_Analytics {
     }
 
     function is_valid_origin($origin) {
-        $allowed = array_map('trim', explode(',', get_option('clonable_woocommerce_allowed_origins')));
+        $allowed = array_map('trim', explode(',', get_option('clonable_woocommerce_allowed_origins', '')));
 
         if (in_array($origin, $allowed)) {
             return true;
         } else {
             // No direct hit, toggle www.
-            if (strpos($origin, 'www.') == 0) {
+            if (strpos($origin, 'www.') === 0) {
                 return in_array(substr($origin, 4), $allowed);
             } else {
                 return in_array('www.' . $origin, $allowed);

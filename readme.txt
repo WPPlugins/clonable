@@ -4,7 +4,7 @@ Tags: Clonable, Language Tags, SEO, hreflang
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL v2 or later
 
 Official plugin for improving your clones made with Clonable. Adds language tags for your clone to your site to improve SEO rankings.
@@ -44,6 +44,9 @@ After installing the plugin you can enter the data needed for the plugin in the 
 `
 
 == Changelog ==
+v1.2.2:
+Fix crash on some installations when trying to detect whether woocommerce is installed or not.
+
 v1.2.1:
 Add compatibility with Mollie Payment Gateway.
 
