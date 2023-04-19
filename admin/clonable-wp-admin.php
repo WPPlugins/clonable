@@ -171,6 +171,9 @@ class Clonable_Options_Page {
     }
 
     function clonable_woocommerce_analytics_validate($input) {
+        if ($input === null || $input === "") {
+            return $input;
+        }
         $old_input = get_option('clonable_woocommerce_allowed_origins');
 
         $domains = array_map('trim', explode(',', $input));

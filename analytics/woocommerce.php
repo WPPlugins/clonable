@@ -33,6 +33,9 @@ class Clonable_Woocommerce_Analytics {
             // Implement redirecting back to clone instead of original website
             add_filter('woocommerce_get_checkout_order_received_url', array($this, 'filter_return_url'), 10, 2);
 
+            // Also intercept checkout_url as it is also used by some gateways to handle cancellations.
+            add_filter('woocommerce_get_checkout_payment_url', array($this, 'filter_return_url'), 10 , 2);
+
             // Add filter for Mollie's custom return url implementation
             add_filter('mollie-payments-for-woocommerce_return_url', array($this, 'filter_return_url'), 10, 2);
         }
@@ -73,9 +76,6 @@ class Clonable_Woocommerce_Analytics {
         // Check if order origin was recorded. No validation is needed here, as it is done when saving the attribute.
         $order_origin = get_post_meta($order->get_id(), 'clonable_origin', true);
         $host = $_SERVER['HTTP_HOST'];
-
-        // Mollie compatibility
-        $return_url = str_replace('&filter_flag=onMollieReturn', '', $return_url);
 
         if ($order_origin) {
             // Make sure both have www. or not
