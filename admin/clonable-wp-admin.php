@@ -45,13 +45,21 @@ class Clonable_Options_Page {
     function register_settings() {
         add_settings_section('clonable_langtags', 'Language Tag Settings', array($this, 'clonable_langtags_desc'), 'clonable_settings');
 
+        // url translations checkbox
+        add_settings_field('clonable_langtag_switch', "Translate URLs in language tags", array($this, 'clonable_langtag_switch_field'), 'clonable_settings', 'clonable_langtags', array("label_for" => 'clonable_langtag_switch'));
+        $args = array(
+            'sanitize_callback' => array($this, 'clonable_langtag_switch_validate'),
+            'default' => "on",
+        );
+        register_setting('clonable_options', 'clonable_langtag_switch', $args);
+
+        // domain data textarea
+        add_settings_field('clonable_langtag_data', 'Domain data (JSON)', array($this, 'clonable_langtag_data_field'), 'clonable_settings', 'clonable_langtags');
         $args = array(
             'sanitize_callback' => array($this, 'clonable_langtag_data_validate'),
             'default' => NULL,
         );
         register_setting('clonable_options', 'clonable_langtag_data', $args);
-        add_settings_field('clonable_langtag_data', 'Domain data (JSON)', array($this, 'clonable_langtag_data_field'), 'clonable_settings', 'clonable_langtags');
-
 
         add_settings_section('clonable_analytics', 'Aanalytics Settings', array($this, 'clonable_woocommerce_analytics_desc'), 'clonable_settings');
         $args = array(
@@ -71,6 +79,14 @@ class Clonable_Options_Page {
     function clonable_langtag_data_field() {
         $option = get_option('clonable_langtag_data');
         echo "<textarea id='clonable_langtag_data' name='clonable_langtag_data' rows='8' style='min-width: 500px; width:50%; max-width: 100%; font-family: monospace; resize: none'>" . esc_textarea($option) . "</textarea>";
+    }
+
+    function clonable_langtag_switch_field() {
+        $option = get_option('clonable_langtag_switch', 'on');
+        echo "<label>";
+        echo "<input type='checkbox' name='clonable_langtag_switch'". ($option ? 'checked' : '') ." />";
+        echo "<span>(May incur a small performance penalty when loading a page for the first time)</span>";
+        echo "</label>";
     }
 
     function clonable_langtag_data_validate( $input ) {
@@ -154,6 +170,21 @@ class Clonable_Options_Page {
                     return null;
                 }
             }
+        }
+
+
+
+        return $input;
+    }
+
+    function clonable_langtag_switch_validate($input) {
+        if (!$input) {
+            return null;
+        }
+
+        if (gettype($input) !== 'string' && !($input === 'on' || $input === 'off')) {
+            add_settings_error('clonable_langtag_switch', 'err_invalid_value', 'The supplied value was not valid for a checkbox.');
+            return null;
         }
 
         return $input;

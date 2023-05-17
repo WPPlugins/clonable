@@ -3,7 +3,7 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 1.2.4
+Version: 1.3.0
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -21,7 +21,7 @@ include_once 'language-tags/tags.php';
 include_once 'analytics/woocommerce.php';
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '1.2.4');
+define('CLONABLE_VERSION', '1.3.0');
 
 $admin = new Clonable_Options_Page(CLONABLE_NAME, CLONABLE_VERSION);
 $analytics = new Clonable_Woocommerce_Analytics();

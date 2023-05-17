@@ -84,9 +84,16 @@ function clonable_get_href_for_site($site) {
         }
     }
 
+    // Check if translated URLs are disabled. If so, return immediately
+    $use_translated_urls = get_option('clonable_langtag_switch', true);
+    if ($use_translated_urls == "off") {
+        return $url . $query;
+    }
+
     try {
         $transientKey = "clonable_ut_" . hash("sha256", $url);
         $cached_response = get_transient($transientKey);
+
         // check if cache is empty/expired, or random cache refresh chance hits,
         // if one of these conditions fulfills, the cache gets filled with new data
         if ($cached_response === false) {
