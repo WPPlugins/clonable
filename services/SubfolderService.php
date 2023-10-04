@@ -1,0 +1,131 @@
+<?php
+
+namespace Clonable\Services;
+
+use Clonable\Models\Site;
+use Clonable\Objects\CurlBuilder;
+use Clonable\Objects\ClonableResponse;
+use Exception;
+
+class SubfolderService {
+    public function __construct() {
+        add_action('template_redirect', array($this, 'subfolder_template_redirect'), 1);
+    }
+
+    private function get_subfolder_languages() {
+        $response = get_option("clonable_site");
+        if (empty($response)) {
+            return array();
+        }
+
+        $site = new Site($response);
+        return $site->get_subfolders();
+    }
+
+    public function subfolder_template_redirect() {
+        $server_data = $_SERVER; // this fixes some linting rules
+
+        $languages = $this->get_subfolder_languages();
+        $is_clonable_page = false;
+        $request_path = $server_data['REQUEST_URI'];
+        if ($request_path == null) {
+            return;
+        }
+
+        foreach ($languages as $language) {
+            if (str_starts_with($request_path, $language)) {
+                $is_clonable_page = true;
+                break;
+            }
+            $trimmed_lang = rtrim($language, '/');
+            if ($request_path === $trimmed_lang) {
+                wp_redirect($language);
+            }
+        }
+
+        if ($is_clonable_page) {
+            $headers = getallheaders();
+            $request_method = $server_data['REQUEST_METHOD'];
+            $request_url = get_site_url() . $request_path;
+            $post_body = (file_get_contents('php://input') ?? null);
+            $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
+
+            foreach ($clonable_response->get_headers() as $key => $values) {
+                if (!(strtolower($key) == 'content-length' || strtolower($key) == 'content-encoding' || strtolower($key) == 'transfer-encoding')) {
+                    foreach ($values as $value) {
+                        header($key . ':' . $value);
+                    }
+                }
+            }
+
+            // Return page to visitor
+            status_header($clonable_response->get_code());
+
+            while(ob_get_level()) {
+                $success = ob_end_clean();
+                if (!$success) {
+                    // break if the output buffer cannot be deleted.
+                    break;
+                }
+            }
+
+            // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo $clonable_response->get_body();
+            // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+            exit; // exit current script, otherwise the page gets loaded twice at the bottom of the page
+        }
+        // Don't need an else or return.
+        // If it's not a custom route or the server parameters cannot be gotten, then use the standard response of the request.
+    }
+
+    /**
+     * Makes the curl request to retrieve the cloned page from Clonable.
+     * Return a custom Clonable response object, containing request data.
+     * @param $url string the url of the page
+     * @param $request_headers array all the request headers
+     * @param $request_type string HTTP request method
+     * @param $body string|null optional post fields
+     * @return ClonableResponse
+     */
+    private function make_curl_request($url, $request_headers, $request_type, $body = null) {
+        $curl_builder = new CurlBuilder($url);
+
+        if ($body != null) {
+            $curl_builder = $curl_builder->set_post_fields($body);
+        }
+
+        try {
+            $site_url = str_replace(array('https://', 'http://'), '', get_site_url());
+            $curl = $curl_builder
+                ->set_request_type($request_type)
+                ->set_standard_headers($site_url)
+                ->set_header_response($headers)
+                ->set_http_headers($request_headers)
+                ->build();
+
+        } catch (Exception $e) {
+            error_log("Clonable failed to forward the request: {$e->getMessage()}");
+            return new ClonableResponse('An error occurred. Please check the server logs.', array(), 500);
+        }
+
+        // Send the request to Clonable
+        $response = curl_exec($curl);
+        if ($response === false) {
+            $error = curl_error($curl);
+            curl_close($curl); // make sure to close the request
+
+            error_log("Clonable failed to retrieve the response: {$error}");
+            return new ClonableResponse('An error occurred. Please check the server logs.', $headers, 500);
+        }
+
+        $status_code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        $header_size = curl_getinfo($curl, CURLINFO_HEADER_SIZE);
+        curl_close($curl); // make sure to close the request
+        $body = substr($response, $header_size);
+        if (!empty($headers['content-encoding']) && $headers['content-encoding'][0] === 'gzip') {
+            $body = gzdecode($body);
+        }
+
+        return new ClonableResponse($body, $headers, $status_code);
+    }
+}

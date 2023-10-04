@@ -1,27 +1,25 @@
 <?php
 
-// If this file is called directly, abort.
-if (!defined('WPINC')) {
-    die;
-}
+namespace Clonable\Services;
 
-class Clonable_Woocommerce_Analytics {
-
-
+class ClonableWooCommerceService {
     public function __construct() {
+        if (get_option('clonable_woocommerce_analytics_enabled') === "") {
+            return;
+        }
         // Test to see if WooCommerce is active (including network activated).
         $plugin_path = trailingslashit(WP_PLUGIN_DIR) . 'woocommerce/woocommerce.php';
 
-		// A customer reported an error, so we built this failsafe
-		$active_array = [];
-		$network_array = [];
-		if (function_exists('wp_get_active_and_valid_plugins')) {
-			$active_array = wp_get_active_and_valid_plugins();
-		}
-		if (function_exists('wp_get_active_network_plugins')) {
-			$network_array = wp_get_active_network_plugins();
-		}
-		
+        // A customer reported an error, so we built this failsafe
+        $active_array = [];
+        $network_array = [];
+        if (function_exists('wp_get_active_and_valid_plugins')) {
+            $active_array = wp_get_active_and_valid_plugins();
+        }
+        if (function_exists('wp_get_active_network_plugins')) {
+            $network_array = wp_get_active_network_plugins();
+        }
+
         if (in_array($plugin_path, $active_array) || in_array($plugin_path, $network_array)) {
             // WooCommerce is installed and active
 
@@ -39,21 +37,27 @@ class Clonable_Woocommerce_Analytics {
             // Add filter for Mollie's custom return url implementation
             add_filter('mollie-payments-for-woocommerce_return_url', array($this, 'filter_return_url'), 10, 2);
         }
-
-
     }
 
-
-    function add_origin_field($checkout) {
-        echo "<input type=\"hidden\" name=\"clonable_origin\" value=\"" . esc_attr($_SERVER['HTTP_HOST']) . "\" />";
+    public function add_origin_field($checkout) {
+        $http_data = wp_unslash($_SERVER);
+        if (isset($http_data['HTTP_HOST'])) {
+            $value = $http_data['HTTP_HOST'];
+        } else {
+            $value = '';
+        }
+        echo "<input type=\"hidden\" name=\"clonable_origin\" value=\"" . esc_html($value) . "\" />";
     }
 
-    function save_origin_field($order_id) {
-        if (!empty($_POST['clonable_origin'])) {
-            if ($this->is_valid_origin($_POST['clonable_origin'])) {
-                update_post_meta($order_id, 'clonable_origin', sanitize_text_field($_POST['clonable_origin']));
+    public function save_origin_field($order_id) {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing
+        $post_data = wp_unslash($_POST);
+        if (!empty($post_data['clonable_origin'])) {
+            if ($this->is_valid_origin($post_data['clonable_origin'])) {
+                update_post_meta($order_id, 'clonable_origin', sanitize_text_field($post_data['clonable_origin']));
             }
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
     }
 
     /**
@@ -61,13 +65,13 @@ class Clonable_Woocommerce_Analytics {
      * @param WC_Order $order
      * @return void
      */
-    function display_order_origin($order) {
+    public function display_order_origin($order) {
         echo '<p><strong>Clonable Origin:</strong> ' . esc_html(get_post_meta($order->get_id(), 'clonable_origin', true)) . '</p>';
     }
 
 
     /** Change the return url to point to the clone site */
-    function filter_return_url($return_url, $order) {
+    public function filter_return_url($return_url, $order) {
         // Check if order is set
         if (!$order) {
             return $return_url;
@@ -75,7 +79,8 @@ class Clonable_Woocommerce_Analytics {
 
         // Check if order origin was recorded. No validation is needed here, as it is done when saving the attribute.
         $order_origin = get_post_meta($order->get_id(), 'clonable_origin', true);
-        $host = $_SERVER['HTTP_HOST'];
+        $server_data = wp_unslash($_SERVER);
+        $host = $server_data['HTTP_HOST'];
 
         if ($order_origin) {
             // Make sure both have www. or not
@@ -106,7 +111,7 @@ class Clonable_Woocommerce_Analytics {
         }
     }
 
-    function is_valid_origin($origin) {
+    public function is_valid_origin($origin) {
         $allowed = array_map('trim', explode(',', get_option('clonable_woocommerce_allowed_origins', '')));
 
         if (in_array($origin, $allowed)) {
@@ -121,4 +126,3 @@ class Clonable_Woocommerce_Analytics {
         }
     }
 }
-

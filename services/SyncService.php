@@ -1,0 +1,127 @@
+<?php
+
+namespace Clonable\Services;
+
+use Clonable\Helpers\Json;
+use Clonable\Helpers\Locales;
+use Clonable\Models\LanguageTag;
+use Clonable\Models\Site;
+use stdClass;
+
+class SyncService {
+    public function sync_site() {
+        $url_parts = wp_parse_url(home_url());
+        $site_response = ApiService::get_site($url_parts['host']);
+        if ($site_response == null) {
+            update_option("clonable_site", null);
+        } else {
+            update_option("clonable_site", $site_response);
+            $site = new Site($site_response);
+            $this->sync_analytics($site->get_domain());
+            $this->sync_language_switcher($site->get_locale(), Locales::get_display_name($site->get_locale()), $site->get_url());
+            foreach ($site->get_clones() as $index => $clone) {
+                $this->sync_clone($site, $clone, $index);
+            }
+
+            $last_synced = gmdate('d-m-Y H:i:s');
+            update_option("clonable_last_sync", $last_synced);
+        }
+    }
+
+    /**
+     * Syncs the language switcher, language tag and analytics for a clone.
+     * @param Site $site
+     * @param array $clone
+     * @return void
+     */
+    public function sync_clone($site, $clone, $index) {
+        $this->sync_language_switcher(
+            $clone['lang_code'],
+            Locales::get_display_name($clone['lang_code']),
+            $site->get_clone_url($index)
+        );
+
+        $hreflang = str_replace('_', '-', strtolower($clone['lang_code']));
+        $this->sync_language_tags(
+            $hreflang,
+            $clone['domain'],
+            ($clone['subfolder_origin'] ?? '/'),
+            ($clone['subfolder_clone'] ?? '/'),
+            $site
+        );
+
+        $this->sync_analytics($clone['domain']);
+        $is_connected = ($clone['plugin_connected'] ?? false);
+        if (!$is_connected) {
+            ApiService::connect_to_clone($clone['id']);
+        }
+    }
+
+    public function sync_language_tags($locale, $domain, $original_subfolder = '/', $clone_subfolder = '/', $site = null) {
+        $enabled = get_option('clonable_langtag_switch');
+        if (empty($enabled) && gettype($enabled) === 'string') {
+            return; // the language tags have been turned off.
+        }
+
+        $language_tag_data_string = get_option('clonable_langtag_data');
+        $language_tag_data = (Json::handle_input($language_tag_data_string) ?? LanguageTag::get_default($site));
+
+        $language_tags = $language_tag_data->data->clones;
+        if (empty($language_tags)) {
+            $language_tags = array();
+        }
+        if (!in_array($locale, array_column($language_tags, 'langcode'))) {
+            $language_tag = new stdClass();
+            $language_tag->langcode = $locale;
+            $language_tag->domain = $domain;
+            $language_tag->original_subfolder = $original_subfolder;
+            $language_tag->clone_subfolder = $clone_subfolder;
+            $language_tag->translate_urls = true;
+            $language_tags[] = $language_tag;
+        }
+        $language_tag_data->data->clones = $language_tags;
+        $language_tag_data_string = Json::handle_output(json_encode($language_tag_data));
+        update_option('clonable_langtag_data', $language_tag_data_string);
+    }
+
+    public function sync_language_switcher($locale, $display_name, $url) {
+        $language_switcher_items = get_option('clonable_langswitch_data');
+        if (empty($language_switcher_items)) {
+            $language_switcher_items = "[]";
+        }
+
+        /* @var array $languages */
+        $languages = Json::handle_input($language_switcher_items);
+        // if value is not yet in array, then you can put it in.
+        if (!in_array($url, array_column($languages, 'clonableUrl'))) {
+            $languages[] = [
+                "clonableLocaleCode" => $locale,
+                "clonableDisplayLanguage" => $display_name,
+                "clonableUrl" => $url,
+            ];
+        }
+
+        $languages = Json::handle_output(json_encode($languages));
+        update_option('clonable_langswitch_data', $languages);
+    }
+
+    public function sync_analytics($domain) {
+        $enabled = get_option('clonable_woocommerce_analytics_enabled');
+        // check if the WooCommerce analytics have explicitly been turned off.
+        if (gettype($enabled) === 'string' && empty($enabled)) {
+            return;
+        }
+
+        $allowed_origins = get_option('clonable_woocommerce_allowed_origins');
+        if (empty($allowed_origins)) {
+            $origins = array();
+        } else {
+            $origins = explode(',', $allowed_origins);
+        }
+        if (!in_array($domain, $origins)) {
+            $origins[] = $domain;
+        }
+        $allowed_origins = implode(",", $origins);
+        update_option('clonable_woocommerce_allowed_origins', $allowed_origins);
+    }
+}

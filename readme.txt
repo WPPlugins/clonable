@@ -1,49 +1,43 @@
-=== Clonable ===
+=== Clonable – Translate your WordPress website. Go multilingual in 5 minutes. ===
 Contributors: clonable
-Tags: Clonable, Language Tags, SEO, hreflang
+Tags: Clonable, Language Tags, SEO, hreflang, subfolder, translate, multilingual
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.3.1
 Requires PHP: 7.0
-Stable tag: 1.3.0
+Stable tag: 2.0.0
 License: GPL v2 or later
 
-Official plugin for improving your clones made with Clonable. Adds language tags for your clone to your site to improve SEO rankings.
+Seamlessly translate and maintain your multilingual websites. Speed up and simplify your internationalisation with Clonable.
 
 == Description ==
-This is the official Wordpress plugin for [Clonable](https://www.clonable.net), a service used to create translated "clones" of your site. Altough you will be able to use this plugin if you are not a user of Clonable, it is mainly meant for our users.
+Online internationalisation without the hassle:  Speed up & simplify your translation processes. Your multilingual website updates automatically.
 
-This plugin adds language tags to the head tag of all your pages, so your clones and original site are properly linked for SEO. This works for both translate and non-translate clones and supports clones of subfolders as well.
+= The challenge =
+Translating a WordPress site can prove to be both costly and time-consuming. Beyond the initial translation effort, ongoing maintenance is essential to ensure the translated version remains current with new content. Consequently, translations are often overlooked or neglected following their initial creation, despite the substantial potential in foreign markets.
+
+= Our solution =
+Introducing Clonable, a groundbreaking solution for WordPress website owners. Clonable enables the effortless creation of "clones" of your WordPress websites, ensuring they are consistently synchronised with the original version. Any modifications made to the original site are instantly reflected in the clone, significantly reducing maintenance overhead. With Clonable, you can generate a website clone in just 5 minutes, drastically reducing time-to-market.
+
+= Key features =
+1. SEO Enhancement: Our plugin seamlessly adds language tags to the head section of all your pages. This ensures that your clones and the original site are appropriately linked for improved SEO performance. This functionality extends to both translated and non-translated clones and supports clones of subfolders as well.
+2. Effortless Subfolder Integration: Clonable empowers you to effortlessly incorporate a clone into a subfolder of your website, eliminating the need for complex technical configurations within WordPress.
+3. User-Friendly Language Switcher: Clonable also offers an intuitive language switcher, allowing users to effortlessly navigate between the different languages available on your website.
 
 == Installation ==
-After installing the plugin you can enter the data needed for the plugin in the plugin settings, which can be found under Settings -> Clonable in the Wordpress admin interface. Here you can enter a JSON string containing all the necessary information. You can find this JSON for your clones in the Clonable control panel. An example is shown below. More information on this data format can be found in our [Knowledge base](https://kb.clonable.net).
+You will need a [Clonable account](https://app.clonable.net/register) to make use of the plugin. When you have successfully connected the plugin to your Clonable account the settings will
+automatically synchronise with your WordPress installation.
 
-`
-{
-    "version":1,
-    "data":{
-        "original":{
-            "domain":"example.nl",
-            "langcode":"nl-nl"
-        },
-        "clones":[
-            {
-                "domain":"example.de",
-                "langcode":"de-de",
-                "original_subfolder": "/nl/",
-                "clone_subfolder": "/de/"
-            },
-            {
-                "domain":"example.fr",
-                "langcode":"fr-fr",
-                "original_subfolder": "/",
-                "clone_subfolder": "/"
-            }
-        ]
-    }
-}
-`
+When settings have not synchronised correctly, you can do this manually by hitting the 'Sync with Clonable' button on the general settings page of the plugin.
 
 == Changelog ==
+v2.0.0
+New major version of the plugin.
+- Added language switcher settings.
+- Added connection to the control panel.
+- Improved usability of the language tag settings.
+- Added registration process for new users.
+- Added automatic subfolder configuration for subfolder clones.
+
 v1.3.0
 Added option to turn off url translation for language tags.
 

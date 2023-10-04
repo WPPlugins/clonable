@@ -1,0 +1,132 @@
+<?php
+
+namespace Clonable;
+
+use Clonable\Models\Site;
+use Clonable\Routes\Router;
+use Throwable;
+use Clonable\Views\Layout;
+
+/**
+ * Used as the starting point of the Clonable plugin.
+ */
+class Bootstrap {
+    private $name;
+    private $menu_slug = 'clonable';
+    private $menu_position = 54;
+    private $menu_image_path = "images/clonable.png";
+
+    private $layout;
+    /** Full router object. @var Router $router */
+    private $router;
+
+    public function __construct($name, $version) {
+        $this->name = $name;
+
+        $middleware_handler = new MiddlewareHandler();
+
+        // Register all the routes for the plugin
+        $this->router = new Router($middleware_handler);
+
+        // Create the main layout for the plugin
+        $this->layout = new Layout($this->menu_slug, $this->router);
+
+        add_action('admin_menu', array($this, 'init'));
+        add_action('in_admin_footer', array($this, 'render_footer'));
+    }
+
+    /**
+     * Method used when the WordPress admin_menu hook is called.
+     * Responsible for adding the actual admin page to WordPress.
+     * @return void
+     */
+    public function init() {
+        // Register a new page in WordPress
+        $hook = add_menu_page(
+            $this->name . ' Settings',
+            $this->name,
+            'manage_options',
+            $this->menu_slug,
+            array($this, 'render_layout'),
+            plugin_dir_url(__FILE__) . $this->menu_image_path,
+            $this->menu_position
+        );
+
+        add_action('in_admin_header', array($this, 'remove_notices'));
+        add_action("load-$hook", array($this, "validate_settings"));
+    }
+
+    /**
+     * Hide those ugly messages from other plugins, stay out of the Clonable page
+     * @return void
+     */
+    public function remove_notices() {
+        if (is_clonable_page()) {
+            remove_all_actions( 'user_admin_notices' );
+            remove_all_actions('admin_notices');
+        }
+    }
+
+    /**
+     * Used as the custom page hook.
+     * Make sure the correct Controllers validation method is called.
+     * Also does request method and CSRF validation.
+     * @return void
+     */
+    public function validate_settings() {
+        if (isset($_SERVER["REQUEST_METHOD"]) && $_SERVER["REQUEST_METHOD"] === "POST") {
+            $post_data = wp_unslash($_POST);
+            if (!isset($post_data['_wpnonce']) || !wp_verify_nonce($post_data['_wpnonce'], 'clonable_options-options')) {
+                return; //CSRF validation failed, so do not save that garbage
+            }
+
+            try {
+                $routes = $this->router->get_routes();
+                $get_data = wp_unslash($_GET);
+                if (isset($get_data['tab']) && array_key_exists($get_data['tab'], $routes)) {
+                    $current_route = $get_data['tab'];
+                } else {
+                    $current_route = $this->router->default_route();
+                }
+                $controller = $routes[$current_route]["controller"];
+                if (!class_exists($controller)) {
+                    echo "<span>Controller class could not be found, check if the controller contains the singleton pattern.</span>";
+                    return;
+                }
+
+                $controller::get_instance()->validate($post_data);
+
+                // make sure router and page get re-evaluated after validation methods ran.
+                $this->router->setup();
+                $this->layout = new Layout($this->menu_slug, $this->router);
+            } catch (Throwable $throwable) {
+                var_export(esc_html($throwable->getMessage()));
+            }
+        }
+    }
+
+    /**
+     * Simple function for calling the correct render method
+     * @return void
+     */
+    public function render_layout() {
+        $this->layout->render();
+    }
+
+    public function render_footer() {
+        if (is_clonable_page()) {
+            $this->layout->render_footer();
+        }
+    }
+
+    public function verification() {
+        $optional_site = get_option("clonable_site", null);
+        if ($optional_site === null || gettype($optional_site) === 'string') {
+            return; // if the site does not exist, just return.
+        }
+        $site = new Site($optional_site);
+        if (!$site->is_validated()) {
+            echo '<meta name="clonable-verification" content="' . esc_attr($site->get_validation_hash()) . '">';
+        }
+    }
+}
