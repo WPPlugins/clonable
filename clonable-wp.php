@@ -3,7 +3,7 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 2.0.0
+Version: 2.0.1
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -41,6 +41,7 @@ include_once "models/ClonedSite.php";
 // custom objects
 include_once "objects/CurlBuilder.php";
 include_once "objects/ClonableResponse.php";
+include_once "objects/ApiResponse.php";
 
 // include views
 include_once "views/Layout.php";
@@ -64,7 +65,6 @@ include_once "helpers/Locales.php";
 include_once "helpers/Json.php";
 include_once "helpers/Session.php";
 include_once "helpers/Html.php";
-include_once "helpers/Uninstall.php";
 
 // middleware
 include_once "middleware/MiddlewareHandler.php";
@@ -86,7 +86,7 @@ include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.0.0');
+define('CLONABLE_VERSION', '2.0.1');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
@@ -113,6 +113,3 @@ add_action("wp_head", array($language_switcher_service, 'print_language_switcher
 
 // Constructor automatically fixes the initialisation of the subfolders
 $subfolder_service = new SubfolderService();
-
-// delete all option values when the plugin gets uninstalled
-register_uninstall_hook(__FILE__, [Uninstall::class, 'delete_options']);

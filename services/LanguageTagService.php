@@ -9,7 +9,12 @@ class LanguageTagService {
     const CLONABLE_URL = "ut.api.clonable.net";
 
     public function clonable_echo_language_tags() {
-        $tags = $this->clonable_get_all_language_tags();
+        try {
+            $tags = $this->clonable_get_all_language_tags();
+        } catch (Throwable $exception) {
+            error_log('Error while getting language tag data: ' . $exception->getMessage());
+            $tags = [];
+        }
 
         foreach ($tags as $tag) {
             if (empty($tag['hreflang']) || empty($tag['href'])) {
@@ -23,9 +28,16 @@ class LanguageTagService {
         $tags = [];
 
         $json = get_option('clonable_langtag_data');
-        if ($json == null) return $tags;
+        if ($json == null) {
+            return $tags;
+        }
 
         $decoded_json = json_decode($json);
+        // check if the saved data is valid json
+        if ($decoded_json == null || $decoded_json->data == null || $decoded_json->version == null) {
+            return $tags;
+        }
+
         $data = $decoded_json->data;
 
         $include_original = true;

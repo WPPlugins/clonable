@@ -97,7 +97,7 @@ class Bootstrap {
                 $controller::get_instance()->validate($post_data);
 
                 // make sure router and page get re-evaluated after validation methods ran.
-                $this->router->setup();
+                $this->router->setup(true);
                 $this->layout = new Layout($this->menu_slug, $this->router);
             } catch (Throwable $throwable) {
                 var_export(esc_html($throwable->getMessage()));
@@ -121,7 +121,7 @@ class Bootstrap {
 
     public function verification() {
         $optional_site = get_option("clonable_site", null);
-        if ($optional_site === null || gettype($optional_site) === 'string') {
+        if ($optional_site === null || gettype($optional_site) !== 'array') {
             return; // if the site does not exist, just return.
         }
         $site = new Site($optional_site);

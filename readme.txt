@@ -1,10 +1,10 @@
-=== Clonable – Translate your WordPress website. Go multilingual in 5 minutes. ===
+=== Clonable - Translate Woocommerce / WordPress website. Multilingual in 5 minutes. ===
 Contributors: clonable
 Tags: Clonable, Language Tags, SEO, hreflang, subfolder, translate, multilingual
 Requires at least: 5.0
 Tested up to: 6.3.1
 Requires PHP: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPL v2 or later
 
 Seamlessly translate and maintain your multilingual websites. Speed up and simplify your internationalisation with Clonable.
@@ -13,7 +13,7 @@ Seamlessly translate and maintain your multilingual websites. Speed up and simpl
 Online internationalisation without the hassle:  Speed up & simplify your translation processes. Your multilingual website updates automatically.
 
 = The challenge =
-Translating a WordPress site can prove to be both costly and time-consuming. Beyond the initial translation effort, ongoing maintenance is essential to ensure the translated version remains current with new content. Consequently, translations are often overlooked or neglected following their initial creation, despite the substantial potential in foreign markets.
+Translating a WordPress / Woocommerce site can prove to be both costly and time-consuming. Beyond the initial translation effort, ongoing maintenance is essential to ensure the translated version remains current with new content. Consequently, translations are often overlooked or neglected following their initial creation, despite the substantial potential in foreign markets.
 
 = Our solution =
 Introducing Clonable, a groundbreaking solution for WordPress website owners. Clonable enables the effortless creation of "clones" of your WordPress websites, ensuring they are consistently synchronised with the original version. Any modifications made to the original site are instantly reflected in the clone, significantly reducing maintenance overhead. With Clonable, you can generate a website clone in just 5 minutes, drastically reducing time-to-market.
@@ -22,6 +22,7 @@ Introducing Clonable, a groundbreaking solution for WordPress website owners. Cl
 1. SEO Enhancement: Our plugin seamlessly adds language tags to the head section of all your pages. This ensures that your clones and the original site are appropriately linked for improved SEO performance. This functionality extends to both translated and non-translated clones and supports clones of subfolders as well.
 2. Effortless Subfolder Integration: Clonable empowers you to effortlessly incorporate a clone into a subfolder of your website, eliminating the need for complex technical configurations within WordPress.
 3. User-Friendly Language Switcher: Clonable also offers an intuitive language switcher, allowing users to effortlessly navigate between the different languages available on your website.
+4. Support for Woocommerce for easier conversion tracking in different languages.
 
 == Installation ==
 You will need a [Clonable account](https://app.clonable.net/register) to make use of the plugin. When you have successfully connected the plugin to your Clonable account the settings will
@@ -30,6 +31,10 @@ automatically synchronise with your WordPress installation.
 When settings have not synchronised correctly, you can do this manually by hitting the 'Sync with Clonable' button on the general settings page of the plugin.
 
 == Changelog ==
+v2.0.1
+Fixed a bug where api keys error were not handled correctly during the site connection.
+Added a button for disconnecting the Clonable plugin.
+
 v2.0.0
 New major version of the plugin.
 - Added language switcher settings.

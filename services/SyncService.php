@@ -12,11 +12,12 @@ class SyncService {
     public function sync_site() {
         $url_parts = wp_parse_url(home_url());
         $site_response = ApiService::get_site($url_parts['host']);
-        if ($site_response == null) {
+        if ($site_response->get_code() != 200) {
+            // if the api request was invalid, don't set the clonable_site variable
             update_option("clonable_site", null);
         } else {
-            update_option("clonable_site", $site_response);
-            $site = new Site($site_response);
+            update_option("clonable_site", $site_response->get_response());
+            $site = new Site($site_response->get_response());
             $this->sync_analytics($site->get_domain());
             $this->sync_language_switcher($site->get_locale(), Locales::get_display_name($site->get_locale()), $site->get_url());
             foreach ($site->get_clones() as $index => $clone) {

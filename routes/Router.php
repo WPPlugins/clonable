@@ -38,7 +38,12 @@ class Router {
      * Can also be used the re-initiate the routes after some settings have been saved.
      * @return void sets internal parameters
      */
-    public function setup() {
+    public function setup($reset_middleware = false) {
+        if ($reset_middleware) {
+            // resets cashed values in concreate middlware classes
+            $this->middleware_handler->set_concrete_classes();
+        }
+
         /**
          * Key is used as the identifier/slug of the tab
          * name is the name of the tab

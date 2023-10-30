@@ -10,6 +10,10 @@ class MiddlewareHandler {
     private $concrete_classes;
 
     public function __construct() {
+        $this->set_concrete_classes();
+    }
+
+    public function set_concrete_classes() {
         $this->concrete_classes = [
             'auth' => new Auth(),
             'cloned_site' => new ClonedSite(),

@@ -15,15 +15,15 @@ class GeneralSettingsView implements ViewInterface {
     public function render() {
         Html::include_fomantic_dropdown();
         Html::include_alpine();
-        $url_parts = wp_parse_url(home_url());
+        Html::include_css("clonable-extra-button.css");
+
         $cached_site = get_option("clonable_site");
         // if the user has not entered an api key, then show the registration form
         if (empty($cached_site)) {
             Html::include_cdn("DoH.js", "https://cdn.jsdelivr.net/npm/dohjs@latest/dist/doh.min.js");
             Html::include_js('dohjs.js');
 
-            $possible_site = ApiService::get_site($url_parts['host']);
-            $this->render_no_site_section($possible_site);
+            $this->render_no_site_section();
         } else {
             $site = new Site($cached_site);
             $this->render_site_cards($site);
@@ -93,6 +93,7 @@ class GeneralSettingsView implements ViewInterface {
                     <?php
                         $this->render_fields(Site::PAGE, Site::$fields, 'Connect to clonable', 'site_description');
                         $this->render_form(Site::PAGE);
+                        $this->render_api_key_button();
                     ?>
                 </div>
             </div>
@@ -118,6 +119,7 @@ class GeneralSettingsView implements ViewInterface {
                         </button>
                     </form>
                 </div>
+                <?php $this->render_api_key_button(); ?>
             </div>
         <?php
         // new clone card
@@ -191,6 +193,18 @@ class GeneralSettingsView implements ViewInterface {
                 <input placeholder="..." type="text" name="clonable_clone_subfolder"
                     style="max-width: 75px; margin-left: 0; border-left: none; border-radius: 0 4px 4px 0"/>
             </div>
+        <?php
+    }
+
+    public function render_api_key_button() {
+        ?>
+            <form method="POST" style="margin-top: 4px;" onsubmit="return confirm('Are your sure you want to disconnect Clonable? This will remove all the WordPress settings related to the Clonable plugin.');">
+                <?php settings_fields('clonable_options'); ?>
+                <input type="hidden" name="clonable_logout" value="1">
+                <button type="submit" class="button button-danger">
+                    Disconnect from Clonable
+                </button>
+            </form>
         <?php
     }
 }

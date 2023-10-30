@@ -32,6 +32,8 @@ class GeneralSettingController extends Controller {
             $this->create_site($request);
         } else if (array_key_exists('clonable_clone_subfolder', $request)) {
             $this->create_clone($request);
+        } else if (array_key_exists('clonable_logout', $request)) {
+            $this->use_other_api_key();
         } else if (array_key_exists('clonable-sync', $request)) {
             $sync_service = new SyncService();
             $sync_service->sync_site();
@@ -39,7 +41,7 @@ class GeneralSettingController extends Controller {
     }
 
     private function create_site($request) {
-        $response = ApiService::create_site([
+        $api_request = ApiService::create_site([
             "domain" => $request["clonable_site_domain"],
             "locale" => $request["clonable_site_locale"],
             "platform" => "WordPress",
@@ -47,13 +49,16 @@ class GeneralSettingController extends Controller {
             "origin" => $request["clonable_site_origin"],
         ]);
         // api error handling
-        if (isset($response['errors'])) {
+        $response = $api_request->get_response();
+        if ($api_request->get_code() == 200) {
+            update_option('clonable_site', $response);
+            ApiService::connect_to_clone($response['clone']['id']);
+        } elseif(isset($response['errors'])) {
             foreach ($response['errors'] as $field => $error) {
                 add_settings_error("clonable_site_locale", 'err_invalid_value', $error[0]);
             }
         } else {
-            update_option('clonable_site', $response);
-            ApiService::connect_to_clone($response['clone']['id']);
+            add_settings_error('clonable_site_locale', 'err_unknown', 'An unknown error occurred during the site creation.');
         }
     }
 
@@ -66,7 +71,7 @@ class GeneralSettingController extends Controller {
         if (!str_ends_with($request["clonable_clone_subfolder"], "/")) {
             $request["clonable_clone_subfolder"] = str_pad($request["clonable_clone_subfolder"], (strlen($request["clonable_clone_subfolder"]) + 1), "/");
         }
-        $response = ApiService::create_clone([
+        $api_response = ApiService::create_clone([
             "site_id" => $site->get_id(),
             "type" => "translate",
             "mode" => "SUBFOLDER",
@@ -75,18 +80,24 @@ class GeneralSettingController extends Controller {
             "subfolder_clone" => $request["clonable_clone_subfolder"],
         ]);
 
-        if ($response['clone'] == null) {
-            if (isset($response['errors'])) {
-                foreach ($response['errors'] as $field => $error) {
-                    add_settings_error("clonable_clone_locale", 'err_invalid_value', $error[0]);
-                }
-            } else {
-                add_settings_error("clonable_clone_locale", 'err_invalid_value', $response['message']);
+        if ($api_response->get_code() != 200) {
+            foreach ($api_response->get_response()['errors'] as $field => $error) {
+                add_settings_error("clonable_clone_locale", 'err_invalid_value', $error[0]);
             }
             return;
         }
 
         $sync_service = new SyncService();
         $sync_service->sync_site();
+    }
+
+    public function use_other_api_key() {
+        global $wpdb;
+
+        $plugin_options = $wpdb->get_results( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'clonable_%'" );
+
+        foreach( $plugin_options as $option ) {
+            delete_option( $option->option_name );
+        }
     }
 }
