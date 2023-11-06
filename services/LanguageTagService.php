@@ -74,15 +74,33 @@ class LanguageTagService {
         }
 
         // filter all the url that need to be translated
-        $translatable_language_tags = array_filter($tags, function ($tag) {
-            return $tag['use_url_translation'];
-        });
+        $translatable_language_tags = [];
+        foreach ($tags as $tag) {
+            if ($tag['use_url_translation']) {
+                $translatable_language_tags[] = [
+                    'o' => $tag['href'],
+                    'r' => $tag['href'],
+                ];
+            }
+        }
+
+        // If we have no urls to translate, return as-is
+        if (count($translatable_language_tags) == 0) {
+            return $tags;
+        }
+
         // translate the actual urls
         $translation_output = $this->clonable_translate_hrefs($translatable_language_tags);
 
-        foreach ($translation_output as $key => $translation) {
-            // reset the href for the translated language tags
-            $tags[$key]['href'] = $translation['href'];
+        // Update tags
+        // This is O(n2), but that's not really an issue because of the small size of tags (typically <10)
+        foreach ($translation_output as $translation) {
+            foreach ($tags as $tag) {
+                if ($tag['href'] == $translation['o']) {
+                    $tag['href'] = $translation['r'];
+                    break;
+                }
+            }
         }
 
         return $tags;
@@ -130,7 +148,7 @@ class LanguageTagService {
         }
 
         try {
-            $transient_key = "clonable_url_translations";
+            $transient_key = "clonable_url_translations_" . substr(hash("sha256", json_encode($urls)), 0, 16);
             $cached_response = get_transient($transient_key);
 
             // check if cache is empty/expired, or random cache refresh chance hits,
@@ -143,9 +161,9 @@ class LanguageTagService {
                 } else {
                     $jitter = rand(1, 3600);
                     set_transient($transient_key, $cached_response, (86400 + $jitter));
+                    $this->clonable_handle_debounce_counter(false);
                 }
             }
-            $this->clonable_handle_debounce_counter(false);
             return $cached_response;
         } catch (Throwable $e) {
             // increase the debounceCounter when an error occurs during the url translation
@@ -190,9 +208,10 @@ class LanguageTagService {
      */
     private function clonable_get_translated_urls($tags) {
         // make sure only the url are send to the url translation api
-        $urls = array_map(function ($tag) {
-            return $tag['href'];
-        }, $tags);
+        $urls = [];
+        foreach ($tags as $tag) {
+            $urls[] = $tag['o'];
+        }
 
         $curl = curl_init();
         curl_setopt_array($curl, [
@@ -222,17 +241,21 @@ class LanguageTagService {
         // retrieve body from curl request
         $response = curl_exec($curl);
         if ($response !== false) {
-            $header_size = curl_getinfo($curl, CURLINFO_HEADER_SIZE);
             curl_close($curl); // make sure to close the request
             // you need to manually strip the header from the body response
-            $body = substr($response, $header_size);
 
             //retrieve and decode the x-signature header
             $signature = base64_decode($headers['x-signature'][0]);
             $public_key = $this->clonable_get_public_key();
-            $ok = openssl_verify($body, $signature, $public_key, OPENSSL_ALGO_SHA256);
+
+            // Fix corrupt public key
+            if (str_starts_with($public_key, 'HTTP/')) {
+                $public_key = $this->clonable_get_public_key(true);
+            }
+
+            $ok = openssl_verify($response, $signature, $public_key, OPENSSL_ALGO_SHA256);
             if ($ok === 1) { // if verification is successful, return the result
-                return json_decode($body);
+                return json_decode($response, true);
             } else { // else return the original request
                 throw new Exception("Failed to verify response from Clonable API while translating URLS.");
             }
@@ -253,7 +276,7 @@ class LanguageTagService {
             curl_setopt_array($curl, [
                 CURLOPT_URL => "https://" . self::CLONABLE_URL . "/public-key",
                 CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_HEADER => array("Accept: text/plain"),
+                CURLOPT_HTTPHEADER => array("Accept: text/plain"),
                 CURLOPT_TIMEOUT => 1,
             ]);
             // retrieve body from curl request
