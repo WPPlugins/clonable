@@ -2,6 +2,7 @@
 
 namespace Clonable\Controllers;
 
+use Clonable\Helpers\Functions;
 use Clonable\Models\Site;
 use Clonable\Services\ApiService;
 use Clonable\Services\SyncService;
@@ -65,10 +66,10 @@ class GeneralSettingController extends Controller {
     private function create_clone($request) {
         $site = new Site(get_option("clonable_site"));
         // make sure the subfolder field ends and starts with a slash.
-        if (!str_starts_with($request["clonable_clone_subfolder"], "/")) {
+        if (!Functions::str_starts_with($request["clonable_clone_subfolder"], "/")) {
             $request["clonable_clone_subfolder"] = str_pad($request["clonable_clone_subfolder"], (strlen($request["clonable_clone_subfolder"]) + 1), "/", STR_PAD_LEFT);
         }
-        if (!str_ends_with($request["clonable_clone_subfolder"], "/")) {
+        if (!Functions::str_ends_with($request["clonable_clone_subfolder"], "/")) {
             $request["clonable_clone_subfolder"] = str_pad($request["clonable_clone_subfolder"], (strlen($request["clonable_clone_subfolder"]) + 1), "/");
         }
         $api_response = ApiService::create_clone([

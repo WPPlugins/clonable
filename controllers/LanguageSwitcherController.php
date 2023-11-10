@@ -2,6 +2,7 @@
 
 namespace Clonable\Controllers;
 
+use Clonable\Helpers\Functions;
 use Clonable\Helpers\Json;
 use Clonable\Models\LanguageSwitcher;
 use Clonable\Traits\Validation;
@@ -84,7 +85,7 @@ class LanguageSwitcherController extends Controller {
         $failed = false;
         foreach ($languages as $language) {
             // @codingStandardsIgnoreStart
-            if (!str_starts_with($language->clonableUrl, 'https://')) {
+            if (!Functions::str_starts_with($language->clonableUrl, 'https://')) {
                 add_settings_error('clonable_langswitch_data', 'err_invalid_domain_value', "The domain '$language->clonableUrl' should start with https://");
                 $failed = true;
             }

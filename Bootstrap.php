@@ -2,6 +2,7 @@
 
 namespace Clonable;
 
+use Clonable\Helpers\Functions;
 use Clonable\Models\Site;
 use Clonable\Routes\Router;
 use Throwable;
@@ -61,7 +62,7 @@ class Bootstrap {
      * @return void
      */
     public function remove_notices() {
-        if (is_clonable_page()) {
+        if (Functions::is_clonable_page()) {
             remove_all_actions( 'user_admin_notices' );
             remove_all_actions('admin_notices');
         }
@@ -114,7 +115,7 @@ class Bootstrap {
     }
 
     public function render_footer() {
-        if (is_clonable_page()) {
+        if (Functions::is_clonable_page()) {
             $this->layout->render_footer();
         }
     }

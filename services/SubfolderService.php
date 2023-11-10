@@ -2,6 +2,7 @@
 
 namespace Clonable\Services;
 
+use Clonable\Helpers\Functions;
 use Clonable\Models\Site;
 use Clonable\Objects\CurlBuilder;
 use Clonable\Objects\ClonableResponse;
@@ -33,7 +34,7 @@ class SubfolderService {
         }
 
         foreach ($languages as $language) {
-            if (str_starts_with($request_path, $language)) {
+            if (Functions::str_starts_with($request_path, $language)) {
                 $is_clonable_page = true;
                 break;
             }

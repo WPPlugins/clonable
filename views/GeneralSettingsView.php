@@ -2,7 +2,7 @@
 
 namespace Clonable\Views;
 
-use Clonable\Helpers\Html;
+use Clonable\Helpers\Functions;use Clonable\Helpers\Html;
 use Clonable\Models\ClonedSite;
 use Clonable\Models\Site;
 use Clonable\Services\ApiService;
@@ -77,7 +77,7 @@ class GeneralSettingsView implements ViewInterface {
             $server_data = wp_unslash($_SERVER);
         }
         $domain = ($server_data['SERVER_NAME'] ?? '');
-        $prefers_www = str_starts_with($domain, 'www.') ? 'checked' : '';
+        $prefers_www = Functions::str_starts_with($domain, 'www.') ? 'checked' : '';
         echo "<input name='clonable_site_preferred_domain' id='clonable_site_preferred_domain' type='checkbox' " . esc_attr($prefers_www) . "/>";
     }
 

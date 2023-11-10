@@ -2,6 +2,7 @@
 
 namespace Clonable\Services;
 
+use Clonable\Helpers\Functions;
 use Exception;
 use Throwable;
 
@@ -122,7 +123,7 @@ class LanguageTagService {
 
         // Swap subfolder if necessary
         $path = strtok($server_data["REQUEST_URI"], '?');
-        if (str_starts_with($path, $original_subfolder)) {
+        if (Functions::str_starts_with($path, $original_subfolder)) {
             $path = substr($path, strlen($original_subfolder));
             $path = $clone_subfolder . $path;
         }
@@ -249,7 +250,7 @@ class LanguageTagService {
             $public_key = $this->clonable_get_public_key();
 
             // Fix corrupt public key
-            if (str_starts_with($public_key, 'HTTP/')) {
+            if (Functions::str_starts_with($public_key, 'HTTP/')) {
                 $public_key = $this->clonable_get_public_key(true);
             }
 

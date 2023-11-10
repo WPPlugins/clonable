@@ -2,6 +2,7 @@
 
 namespace Clonable\Controllers;
 
+use Clonable\Helpers\Functions;
 use Clonable\Helpers\Json;
 use Clonable\Models\LanguageTag;
 use Clonable\Traits\Validation;
@@ -107,12 +108,12 @@ class LanguageTagController extends Controller {
                 // Check subfolder settings
                 $original_subfolder = $clone->original_subfolder;
                 $clone_subfolder = $clone->clone_subfolder;
-                if (!(str_starts_with($original_subfolder, '/') && str_ends_with($original_subfolder, '/'))) {
+                if (!(Functions::str_starts_with($original_subfolder, '/') && Functions::str_ends_with($original_subfolder, '/'))) {
                     add_settings_error('clonable_langtag_data', 'err_invalid_original_subfolder', "The original subfolder of $clone->domain is invalid.");
                     return false;
                 }
 
-                if (!(str_starts_with($clone_subfolder, '/') && str_ends_with($clone_subfolder, '/'))) {
+                if (!(Functions::str_starts_with($clone_subfolder, '/') && Functions::str_ends_with($clone_subfolder, '/'))) {
                     add_settings_error('clonable_langtag_data', 'err_invalid_clone_subfolder', "The clone subfolder of $clone->domain is invalid.");
                     return false;
                 }

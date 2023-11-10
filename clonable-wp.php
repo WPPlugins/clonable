@@ -3,7 +3,7 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 2.0.2
+Version: 2.0.3
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -17,13 +17,10 @@ if (!defined('WPINC')) {
 }
 
 use Clonable\Bootstrap;
-use Clonable\Helpers\Uninstall;
 use Clonable\Services\ClonableWooCommerceService;
 use Clonable\Services\LanguageSwitcherService;
 use Clonable\Services\LanguageTagService;
 use Clonable\Services\SubfolderService;
-
-include "helpers/missing_functions.php";
 
 // include traits
 include_once "traits/Validation.php";
@@ -65,6 +62,7 @@ include_once "helpers/Locales.php";
 include_once "helpers/Json.php";
 include_once "helpers/Session.php";
 include_once "helpers/Html.php";
+include_once "helpers/Functions.php";
 
 // middleware
 include_once "middleware/MiddlewareHandler.php";
@@ -86,7 +84,7 @@ include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.0.2');
+define('CLONABLE_VERSION', '2.0.3');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
