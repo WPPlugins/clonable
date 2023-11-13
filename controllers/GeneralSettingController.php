@@ -42,8 +42,12 @@ class GeneralSettingController extends Controller {
     }
 
     private function create_site($request) {
+        $domain = Functions::str_trim_start($request["clonable_site_domain"], "https://");
+        $domain = Functions::str_trim_start($domain, "http://");
+        $domain = Functions::str_trim_start($domain, "www.");
+
         $api_request = ApiService::create_site([
-            "domain" => $request["clonable_site_domain"],
+            "domain" => $domain ?? '',
             "locale" => $request["clonable_site_locale"],
             "platform" => "WordPress",
             "preferred_domain" => (array_key_exists("clonable_site_preferred_domain", $request) ? 'www' : 'non-www'),
