@@ -21,16 +21,19 @@ class Bootstrap {
     /** Full router object. @var Router $router */
     private $router;
 
+    /* @var MiddlewareHandler $middleware_handler */
+    private $middleware_handler;
+
     public function __construct($name, $version) {
         $this->name = $name;
 
-        $middleware_handler = new MiddlewareHandler();
+        $this->middleware_handler = new MiddlewareHandler();
 
         // Register all the routes for the plugin
-        $this->router = new Router($middleware_handler);
+        $this->router = new Router($this->middleware_handler);
 
         // Create the main layout for the plugin
-        $this->layout = new Layout($this->menu_slug, $this->router);
+        $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
 
         add_action('admin_menu', array($this, 'init'));
         add_action('in_admin_footer', array($this, 'render_footer'));
@@ -76,7 +79,7 @@ class Bootstrap {
      */
     public function validate_settings() {
         if (isset($_SERVER["REQUEST_METHOD"]) && $_SERVER["REQUEST_METHOD"] === "POST") {
-            $post_data = wp_unslash($_POST);
+            $post_data = $_POST;
             if (!isset($post_data['_wpnonce']) || !wp_verify_nonce($post_data['_wpnonce'], 'clonable_options-options')) {
                 return; //CSRF validation failed, so do not save that garbage
             }
@@ -84,7 +87,7 @@ class Bootstrap {
             try {
                 $routes = $this->router->get_routes();
                 $get_data = wp_unslash($_GET);
-                if (isset($get_data['tab']) && array_key_exists($get_data['tab'], $routes)) {
+                if (isset($get_data['tab']) && array_key_exists($get_data['tab'], $routes) && $this->middleware_handler->check_route($routes[$get_data['tab']])) {
                     $current_route = $get_data['tab'];
                 } else {
                     $current_route = $this->router->default_route();
@@ -99,7 +102,7 @@ class Bootstrap {
 
                 // make sure router and page get re-evaluated after validation methods ran.
                 $this->router->setup(true);
-                $this->layout = new Layout($this->menu_slug, $this->router);
+                $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
             } catch (Throwable $throwable) {
                 var_export(esc_html($throwable->getMessage()));
             }

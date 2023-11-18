@@ -23,7 +23,7 @@ trait Validation {
             $validation_method = $id . '_validate';
             if (is_callable([$this, $validation_method])) {
                 $option_name = $field['setting'];
-                $validation_response = $this->$validation_method($request[$option_name]);
+                $validation_response = $this->$validation_method($request[$option_name] ?? null);
                 if ($validation_response === false) {
                     Session::put_validation_data($option_name, $request[$option_name]);
                 } else {

@@ -135,6 +135,7 @@ class ApiService {
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_TIMEOUT => 1,
             CURLOPT_FOLLOWLOCATION => 0,
+            CURLOPT_USERAGENT => "Clonable Wordpress " . CLONABLE_VERSION . " (curl)",
         ];
 
         if ($post_fields != null) {

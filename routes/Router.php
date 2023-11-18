@@ -40,7 +40,7 @@ class Router {
      */
     public function setup($reset_middleware = false) {
         if ($reset_middleware) {
-            // resets cashed values in concreate middlware classes
+            // resets cached values in concrete middleware classes
             $this->middleware_handler->set_concrete_classes();
         }
 
@@ -49,13 +49,13 @@ class Router {
          * name is the name of the tab
          * controller is a Controller class name
          */
-        $routes = array(
+        $routes = [
             'setup' => [
                 'name' => 'Clonable Landing Page',
                 'controller' => LandingPageController::class,
                 'type' => $this::PAGE_TYPE_FULL_PAGE,
             ],
-        );
+        ];
 
         $routes['general'] = [
             'name' => 'General settings',
@@ -87,7 +87,7 @@ class Router {
             'middleware' => ['auth', 'cloned_site', 'woocommerce'],
         ];
 
-        $this->routes = $this->middleware_handler->apply_middleware_to_routes($routes);
+        $this->routes = $routes;
     }
 
     public function default_route() {

@@ -4,6 +4,7 @@ namespace Clonable\Views;
 
 use Clonable\Controllers\Controller;
 use Clonable\Helpers\Session;
+use Clonable\MiddlewareHandler;
 use Clonable\Routes\Router;
 use Throwable;
 
@@ -20,16 +21,20 @@ class Layout {
     /* @var string $default_route */
     private $default_route;
 
+    /* @var MiddlewareHandler $middleware_handler */
+    private $middleware_handler;
+
     /**
      * Constructs the custom page layout and the routes for the plugin.
      * @param string $menu_slug
      * @param Router $router
      */
-    public function __construct($menu_slug, $router) {
+    public function __construct($menu_slug, $router, $middleware_handler) {
         $this->menu_slug = $menu_slug;
         $this->tabs = $router->get_tabs();
         $this->all_routes = $router->get_routes();
         $this->default_route = $router->default_route();
+        $this->middleware_handler = $middleware_handler;
     }
 
     /**
@@ -46,7 +51,11 @@ class Layout {
         if (isset($_GET)) {
             $get_data = wp_unslash($_GET);
             if (!empty($get_data['tab']) && array_key_exists($get_data['tab'], $this->all_routes)) {
-                $current_tab = $get_data['tab'];
+                if ($this->middleware_handler->check_route($this->all_routes[$get_data['tab']])) {
+                    $current_tab = $get_data['tab'];
+                } else {
+                    $current_tab = $this->default_route;
+                }
             } else {
                 $current_tab = $this->default_route;
             }
@@ -59,13 +68,13 @@ class Layout {
         /* @var Controller $controller */
         $controller = $route["controller"];
 
-        if ($route['type'] === Router::PAGE_TYPE_TAB) {
+        if (isset($route) && $route['type'] === Router::PAGE_TYPE_TAB) {
             ?>
             <div class="wrap">
-                <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+                <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
                 <nav class="nav-tab-wrapper">
                     <?php
-                    foreach($this->tabs as $tab => $content ){
+                    foreach ($this->tabs as $tab => $content) {
                         $class = (($tab === $current_tab) ? 'nav-tab-active' : '');
                         echo "<a href='?page=" . esc_attr($menu_slug) . "&tab=" . esc_attr($tab) . "' class='nav-tab " . esc_attr($class) . "'>" . esc_html($content['name']) . "</a>";
                     }

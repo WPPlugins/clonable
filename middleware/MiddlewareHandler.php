@@ -22,9 +22,10 @@ class MiddlewareHandler {
     }
 
     /**
-     * Applies the middleware to the given routes.
      * @param array $routes the application routes
      * @return array the routes with succeeded middlewares.
+     * @deprecated
+     * Applies the middleware to the given routes.
      */
     public function apply_middleware_to_routes($routes) {
         $valid_routes = [];
@@ -33,11 +34,27 @@ class MiddlewareHandler {
             $failed_middlewares = array_filter($middlewares, function ($middleware) {
                 return !$middleware->handle();
             });
-            if(empty($failed_middlewares)) {
+            if (empty($failed_middlewares)) {
                 $valid_routes[$name] = $route;
             }
         }
         return $valid_routes;
+    }
+
+    /**
+     * Checks the middleware of the given route. If at least one middleware fails, false will be returned.
+     * @param array $route the application route to check
+     * @return bool Whether the route is available using the given middleware
+     */
+    public function check_route($route): bool {
+        $middlewares = self::resolve_concrete_class(($route['middleware'] ?? null));
+        foreach ($middlewares as $middleware) {
+            if (!$middleware->handle()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
