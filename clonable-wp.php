@@ -3,12 +3,12 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 2.0.5
+Version: 2.0.6
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
 Requires PHP: 7.0
-Tested up to: 6.3.1
+Tested up to: 6.4.1
 */
 
 // If this file is called directly, abort.
@@ -84,7 +84,7 @@ include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.0.5');
+define('CLONABLE_VERSION', '2.0.6');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);

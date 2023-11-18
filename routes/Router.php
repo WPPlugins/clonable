@@ -91,7 +91,7 @@ class Router {
     }
 
     public function default_route() {
-        if (count($this->routes) <= 1) {
+        if (!$this->api_key_set()) {
             return "setup";
         } else {
             return "general";
@@ -110,5 +110,18 @@ class Router {
         return array_filter($this->routes, function ($route) {
             return $route['type'] === $this::PAGE_TYPE_TAB;
         });
+    }
+
+    private function api_key_set() {
+        $api_key = get_option('clonable_api_key');
+        if (!$api_key) {
+            return false;
+        }
+
+        if (!preg_match("/^clonable_[a-z0-9]{8}_[a-z0-9]{24}$/", $api_key)) {
+            return false;
+        }
+
+        return true;
     }
 }
