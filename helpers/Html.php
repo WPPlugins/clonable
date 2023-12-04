@@ -102,9 +102,9 @@ class Html {
      * @return void does not return, enqueues all the required Alpine css and script files
      */
     public static function include_alpine() {
+        self::include_jquery_script("alpine.js", array('in_footer' => false));
         self::include_cdn("Alpine-Tooltip.js", "https://cdn.jsdelivr.net/npm/@ryangjchandler/alpine-tooltip@1.x.x/dist/cdn.min.js", false, true);
         self::include_cdn("Tippy.css", "https://unpkg.com/tippy.js@6/dist/tippy.css", true);
         self::include_cdn("Alpine.js", "https://unpkg.com/alpinejs", false, true);
-        self::include_jquery_script("alpine.js");
     }
 }

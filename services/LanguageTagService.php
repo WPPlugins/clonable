@@ -96,9 +96,9 @@ class LanguageTagService {
         // Update tags
         // This is O(n2), but that's not really an issue because of the small size of tags (typically <10)
         foreach ($translation_output as $translation) {
-            foreach ($tags as $tag) {
+            foreach ($tags as $key => $tag) {
                 if ($tag['href'] == $translation['o']) {
-                    $tag['href'] = $translation['r'];
+                    $tags[$key]['href'] = $translation['r'];
                     break;
                 }
             }
@@ -222,6 +222,7 @@ class LanguageTagService {
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT_MS => 500,
             CURLOPT_CONNECTTIMEOUT_MS => 100,
+            CURLOPT_USERAGENT => "Clonable Wordpress " . CLONABLE_VERSION . " (curl)",
         ]);
         curl_setopt(
             $curl,
@@ -279,6 +280,7 @@ class LanguageTagService {
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HTTPHEADER => array("Accept: text/plain"),
                 CURLOPT_TIMEOUT => 1,
+                CURLOPT_USERAGENT => "Clonable Wordpress " . CLONABLE_VERSION . " (curl)",
             ]);
             // retrieve body from curl request
             $public_key = curl_exec($curl);
