@@ -49,6 +49,11 @@ class Site {
         return $this->site;
     }
 
+    /**
+     * Gets the clones from a site, in the form of an associative array, in which the keys are
+     * the fields of the clone.
+     * @return array
+     */
     public function get_clones() {
         return $this->site["clones"];
     }

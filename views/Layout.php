@@ -3,6 +3,7 @@
 namespace Clonable\Views;
 
 use Clonable\Controllers\Controller;
+use Clonable\Helpers\Html;
 use Clonable\Helpers\Session;
 use Clonable\MiddlewareHandler;
 use Clonable\Routes\Router;
@@ -82,7 +83,10 @@ class Layout {
                 </nav>
 
                 <div class="tab-content">
-                    <?php $this->render_content($controller, $current_tab); ?>
+                    <?php
+                        Html::include_css('clonable-global.css');
+                        $this->render_content($controller, $current_tab);
+                    ?>
                 </div>
             </div>
             <?php
@@ -122,9 +126,9 @@ class Layout {
             <div class="tip">
                 <p style="color: #ff541e">
                     Need any help with the plugin? Try out our
-                    <a target="_blank" href="https://kb.clonable.net/platforms/wordpress">knowledgebase</a>
+                    <a target="_blank" href="https://kb.clonable.net/introduction/setup/platforms/wordpress">knowledgebase</a>
                     or view our
-                    <a target="_blank" href="https://www.youtube.com/@clonable">YouTube chanel.</a>
+                    <a target="_blank" href="https://www.youtube.com/@clonable">YouTube channel.</a>
                 </p>
             </div>
         <?php

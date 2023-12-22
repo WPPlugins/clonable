@@ -37,6 +37,7 @@ document.addEventListener('alpine:init', () => {
             this.languageTagData.data.clones.splice(index, 1);
         }
     }));
+
     Alpine.data('languageSwitcher', (languages) => ({
         languages: languages ?? [],
         addRow() {
@@ -59,5 +60,15 @@ document.addEventListener('alpine:init', () => {
             this.languages[index].clonableLocaleCode = locale;
             this.languages[index].clonableDisplayLanguage = display;
         }
+    }));
+
+    Alpine.data('wooCommerceAllowedOrigins', (allowedOrigins) => ({
+        origins: allowedOrigins ?? [],
+        addRow() {
+            this.origins.push("")
+        },
+        removeRow(index) {
+            this.origins.splice(index, 1);
+        },
     }))
 })

@@ -68,16 +68,25 @@ trait Forms {
             $callback = (is_callable([$this, $field["render"]]) ? $field["render"] : "render_method_not_found");
             $hide_field = (isset($field['hidden']) && $field['hidden']);
             $extra_arguments = array('class' => (($hide_field) ? 'hidden' : ''));
-            add_settings_field($id, $this->render_title($field["name"]), array($this, $callback), $page, $section, $extra_arguments);
+            $description = ($field['description'] ?? null);
+            add_settings_field($id, $this->render_title($field["name"], $description), array($this, $callback), $page, $section, $extra_arguments);
         }
     }
 
     /**
      * Function for creating the title of a form field.
      * @param $name string the name of the fields.
+     * @param $description string|null an optional description for the field
      * @return string returns the html of the title.
      */
-    public function render_title($name) {
+    public function render_title($name, $description) {
+        if ($description != null) {
+            $info_mark = "<div class='clonable-info-wrapper'> 
+                <span class='clonable-info-description'>$description</span>
+                <span class='dashicons dashicons-info clonable-info-mark'></span>
+            </div>";
+            return "<div class='clonable-setting-title'>" . $name . $info_mark . "</div>";
+        }
         return $name;
     }
 
@@ -95,8 +104,8 @@ trait Forms {
      * @param $description string|null an optional description.
      * @return void echos out the checkbox.
      */
-    public function create_checkbox($name, $description = null) {
-        $option = get_option($name, 'off');
+    public function create_checkbox($name, $default = 'off') {
+        $option = get_option($name, $default);
         echo "<label>";
         echo "<input type='checkbox' name='" . esc_attr($name) . "'" . esc_attr(($option == 'on') ? 'checked' : '') . " />";
         echo "</label>";

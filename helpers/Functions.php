@@ -35,7 +35,7 @@ class Functions {
         while (self::str_starts_with($input, $trim)) {
             $input = substr($input, strlen($trim));
         }
-        return trim($input ?? '');
+        return trim(($input ?? ''));
     }
 
     /**
@@ -44,14 +44,16 @@ class Functions {
      * @param $value mixed the data you want to show
      * @return void no return, this function prints
      */
-    public static function dd($value)
-    {
-        echo "<pre>" . esc_html(print_r($value, true)) . "</pre>";
+    public static function dd($value) {
+        self::dump($value);
         die();
     }
 
-    public static function is_clonable_page()
-    {
+    public static function dump($value) {
+        echo "<pre>" . esc_html(print_r($value, true)) . "</pre>";
+    }
+
+    public static function is_clonable_page() {
         if (isset($_GET)) {
             $get_data = wp_unslash($_GET);
             $current_page = ($get_data['page'] ?? null);

@@ -3,7 +3,7 @@
 namespace Clonable\Traits;
 
 /**
- * Contains helper functions for dealing with WooCommerce stuff
+ * Contains helper functions for dealing with WooCommerceView stuff
  */
 trait WooCommerceCheck {
     /**
@@ -11,8 +11,20 @@ trait WooCommerceCheck {
      * @return bool true if WooCommerce is installed
      */
     public function woocommerce_is_installed() {
-        // Test to see if WooCommerce is active (including network activated).
-        $plugin_path = trailingslashit(WP_PLUGIN_DIR) . 'woocommerce/woocommerce.php';
+        // Test to see if WooCommerceView is active (including network activated).
+        return $this->check_plugin_by_file('woocommerce/woocommerce.php');
+    }
+
+    /**
+     * Check if the Buckaroo payment provider is installed
+     * @return bool
+     */
+    public function buckaroo_installed() {
+        return $this->check_plugin_by_file('wc-buckaroo-bpe-gateway/index.php');
+    }
+
+    private function check_plugin_by_file($plugin) {
+        $plugin_path = trailingslashit(WP_PLUGIN_DIR) . $plugin;
 
         // A customer reported an error, so we built this failsafe
         $active_array = [];

@@ -2,9 +2,9 @@
 Contributors: clonable
 Tags: translations, translate, multilingual, clonable, seo, hreflang, subfolder, translation
 Requires at least: 5.0
-Tested up to: 6.4.1
+Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 2.0.7
+Stable tag: 2.1.0
 License: GPL v2 or later
 
 Seamlessly translate and maintain your multilingual websites. Speed up and simplify your internationalisation with Clonable.
@@ -31,6 +31,13 @@ automatically synchronise with your WordPress installation.
 When settings have not synchronised correctly, you can do this manually by hitting the 'Sync with Clonable' button on the general settings page of the plugin.
 
 == Changelog ==
+v2.1.0
+Several bug fixes
+Improved support for WooCommerce:
+- Added product exclusions for WooCommerce products.
+- Improved conversion tracking for subfolder clones.
+- Clarified existing Analytics/WooCommerce modules.
+
 v2.0.7
 Bug fix in language tags setting screens in combination with some performance plug-ins
 

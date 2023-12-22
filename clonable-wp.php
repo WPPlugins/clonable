@@ -3,12 +3,13 @@
 /*
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
-Version: 2.0.7
+Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
+Version: 2.1.0
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
 Requires PHP: 7.0
-Tested up to: 6.4.1
+Tested up to: 6.4.2
 */
 
 // If this file is called directly, abort.
@@ -28,7 +29,7 @@ include_once "traits/Forms.php";
 include_once "traits/WooCommerceCheck.php";
 
 // include models
-include_once "models/Analytics.php";
+include_once "models/ClonableWooCommerce.php";
 include_once "models/LanguageSwitcher.php";
 include_once "models/LanguageTag.php";
 include_once "models/Site.php";
@@ -39,19 +40,21 @@ include_once "models/ClonedSite.php";
 include_once "objects/CurlBuilder.php";
 include_once "objects/ClonableResponse.php";
 include_once "objects/ApiResponse.php";
+include_once "objects/ExcludedProductTerm.php";
+include_once "objects/ClonableConfig.php";
 
 // include views
 include_once "views/Layout.php";
 include_once "views/ViewInterface.php";
 include_once "views/LanguageSwitcherView.php";
 include_once "views/LanguageTagView.php";
-include_once "views/AnalyticsView.php";
+include_once "views/WoocommerceView.php";
 include_once "views/GeneralSettingsView.php";
 include_once "views/OnboardingView.php";
 
 // include controllers
 include_once "controllers/Controller.php";
-include_once "controllers/AnalyticsController.php";
+include_once "controllers/WoocommerceController.php";
 include_once "controllers/LanguageTagController.php";
 include_once "controllers/LanguageSwitcherController.php";
 include_once "controllers/GeneralSettingController.php";
@@ -83,31 +86,53 @@ include_once "services/SyncService.php";
 include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
 
+// include service modules
+include_once "services/modules/ExclusionModule.php";
+include_once "services/modules/TaxonomyModule.php";
+include_once "services/modules/DataPanelModule.php";
+include_once "services/modules/ProductImporterModule.php";
+
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.0.7');
+define('CLONABLE_VERSION', '2.1.0');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
     add_action('wp_head', array($clonable_plugin, 'verification'), 1);
-} catch (Throwable $throwable) {
-    error_log("Error while initializing Clonable plug-in: {$throwable->getMessage()}");
+} catch (Exception $exception) {
+    error_log("[Clonable] Error while initializing plug-in: {$exception->getMessage()}");
     return;
 }
 
-// just instantiate the WooCommerce service, the constructor handles the rest
-$analytics = new ClonableWooCommerceService();
-
-$language_tag_service = new LanguageTagService();
-add_action('wp_head', array($language_tag_service, 'clonable_echo_language_tags'), 5);
-add_action('clonable_public_key_cron_hook', array($language_tag_service, 'clonable_get_public_key'), 10, 1);
-// Schedule cronjob for public key if it doesn't exist yet
-if(wp_next_scheduled("clonable_public_key_cron_hook", array(true)) === false) {
-    wp_schedule_event(time(), 'daily', 'clonable_public_key_cron_hook', array(true));
+try {
+    $language_tag_service = new LanguageTagService();
+    add_action('wp_head', array($language_tag_service, 'clonable_echo_language_tags'), 5);
+    add_action('clonable_public_key_cron_hook', array($language_tag_service, 'clonable_get_public_key'), 10, 1);
+    // Schedule cronjob for public key if it doesn't exist yet
+    if(wp_next_scheduled("clonable_public_key_cron_hook", array(true)) === false) {
+        wp_schedule_event(time(), 'daily', 'clonable_public_key_cron_hook', array(true));
+    }
+} catch (Exception $exception) {
+    error_log("[Clonable] Error while setting up language tags: {$exception->getMessage()}");
 }
 
-// Add language switcher hook
-$language_switcher_service = new LanguageSwitcherService();
-add_action("wp_head", array($language_switcher_service, 'print_language_switcher'));
+try {
+    // Add language switcher hook
+    $language_switcher_service = new LanguageSwitcherService();
+    add_action("wp_head", array($language_switcher_service, 'print_language_switcher'));
+} catch (Exception $exception) {
+    error_log("[Clonable] Error while setting up language switcher: {$exception->getMessage()}");
+}
 
-// Constructor automatically fixes the initialisation of the subfolders
-$subfolder_service = new SubfolderService();
+try {
+    // Constructor automatically fixes the initialisation of the subfolders
+    $subfolder_service = new SubfolderService();
+} catch (Exception $exception) {
+    error_log("[Clonable] Error while setting up Clonable subfolders: {$exception->getMessage()}");
+}
+
+try {
+    // Instantiate all the services that are used for different kind of WooCommerce functionalities.
+    $woocommerce_service = new ClonableWooCommerceService();
+} catch (Exception $exception) {
+    error_log("[Clonable] Error while setting up WooCommerce modules: {$exception->getMessage()}");
+}

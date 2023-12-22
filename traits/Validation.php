@@ -27,7 +27,7 @@ trait Validation {
                 if ($validation_response === false) {
                     Session::put_validation_data($option_name, $request[$option_name]);
                 } else {
-                    update_option($option_name, $validation_response);
+                    update_option($option_name, $validation_response, true);
                 }
             }
         }

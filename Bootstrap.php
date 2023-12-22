@@ -27,16 +27,18 @@ class Bootstrap {
     public function __construct($name, $version) {
         $this->name = $name;
 
-        $this->middleware_handler = new MiddlewareHandler();
+        if (is_admin()) {
+            $this->middleware_handler = new MiddlewareHandler();
 
-        // Register all the routes for the plugin
-        $this->router = new Router($this->middleware_handler);
+            // Register all the routes for the plugin
+            $this->router = new Router($this->middleware_handler);
 
-        // Create the main layout for the plugin
-        $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
+            // Create the main layout for the plugin
+            $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
 
-        add_action('admin_menu', array($this, 'init'));
-        add_action('in_admin_footer', array($this, 'render_footer'));
+            add_action('admin_menu', array($this, 'init'));
+            add_action('in_admin_footer', array($this, 'render_footer'));
+        }
     }
 
     /**
@@ -79,9 +81,15 @@ class Bootstrap {
      */
     public function validate_settings() {
         if (isset($_SERVER["REQUEST_METHOD"]) && $_SERVER["REQUEST_METHOD"] === "POST") {
+            // phpcs:disable WordPress.Security.NonceVerification.Missing
             $post_data = $_POST;
+            // phpcs:enable WordPress.Security.NonceVerification.Missing
             if (!isset($post_data['_wpnonce']) || !wp_verify_nonce($post_data['_wpnonce'], 'clonable_options-options')) {
                 return; //CSRF validation failed, so do not save that garbage
+            }
+            // check user capabilities
+            if (!current_user_can('manage_options')) {
+                return;
             }
 
             try {
@@ -104,7 +112,7 @@ class Bootstrap {
                 $this->router->setup(true);
                 $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
             } catch (Throwable $throwable) {
-                var_export(esc_html($throwable->getMessage()));
+                error_log('[Clonable] Error while processing POST request: ' . $throwable->getMessage());
             }
         }
     }

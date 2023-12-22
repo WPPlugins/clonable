@@ -3,11 +3,10 @@
 namespace Clonable\Services;
 
 use Clonable\Objects\ApiResponse;
+use Clonable\Objects\ClonableConfig;
 use Exception;
 
 class ApiService {
-    const CLONABLE_API_URL = "https://api.clonable.net";
-
     public static function get_user($api_key = null) {
         $cached_user = get_transient('clonable_cached_user');
         if (!empty($cached_user['user'])) {
@@ -28,7 +27,8 @@ class ApiService {
     }
 
     /**
-     * @param $domain
+     * Retrieves the Site model from the control panel.
+     * @param $domain string the domain of the site.
      * @return ApiResponse
      */
     public static function get_site($domain) {
@@ -62,6 +62,7 @@ class ApiService {
     }
 
     /**
+     * Make a post request to the create clone endpoint.
      * @param $request
      * @return ApiResponse
      */
@@ -78,6 +79,7 @@ class ApiService {
     }
 
     /**
+     * Gives a singal to the control panel that the clone in connected in the plugin.
      * @param $clone_id
      * @return ApiResponse
      */
@@ -96,23 +98,37 @@ class ApiService {
     /**
      * Gets all available locales that Clonable support.
      * Retrieves this data from the API, the response gets cached every day.
-     * @return mixed
+     * @return array
      */
     public static function get_locales() {
-        // TODO check error response
         $locales = get_transient('clonable_available_locales');
         $error = ($locales['message'] ?? null);
         if ($locales === false || $error != null) {
-            $api_key = self::resolve_key();
-            $response = self::make_request("/locales", $api_key);
-            set_transient('clonable_available_locales', $response, 86400);
-            return $response;
+            try {
+                $api_key = self::resolve_key();
+                $response = self::make_request("/locales", $api_key);
+                set_transient('clonable_available_locales', $response, 86400);
+                return $response;
+            } catch (Exception $exception) {
+                error_log("[Clonable] Error while retrieving the languages from Clonable: " . $exception->getMessage());
+                // if by any chance an error occurs, at least return some locales so the entire plugin isn't unusable.
+                return [
+                    // phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+                    [ "locale" => "nl_NL", "display_name" => "Dutch (Netherlands)", "region" => "NL" ],
+                    [ "locale" => "en_GB", "display_name" => "English (United Kingdom)", "region" => "GB" ],
+                    [ "locale" => "de_DE", "display_name" => "German (Germany)", "region" => "DE" ],
+                    [ "locale" => "fr_FR", "display_name" => "French (France)", "region" => "FR "],
+                    [ "locale" => "es_ES", "display_name" => "Spanish (Spain)", "region" => "ES" ],
+                    // phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+                ];
+            }
         } else {
             return $locales;
         }
     }
 
     /**
+     * General function for making api request to the control panel.
      * @param $path string request path of the api
      * @param $bearer_token string the authentication bearer token
      * @param $post_fields array possible post field for the request
@@ -129,8 +145,9 @@ class ApiService {
         }
 
         $curl = curl_init();
+        $endpoint = "https://" . ClonableConfig::CP_API_ENDPOINT . $path;
         $curl_options = [
-            CURLOPT_URL => self::CLONABLE_API_URL . $path,
+            CURLOPT_URL => $endpoint,
             CURLOPT_RETURNTRANSFER => 1,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_TIMEOUT => 1,

@@ -2,7 +2,8 @@
 
 namespace Clonable\Views;
 
-use Clonable\Helpers\Functions;use Clonable\Helpers\Html;
+use Clonable\Helpers\Functions;
+use Clonable\Helpers\Html;
 use Clonable\Models\ClonedSite;
 use Clonable\Models\Site;
 use Clonable\Services\ApiService;

@@ -132,9 +132,9 @@ class LanguageTagView implements ViewInterface {
     }
 
     public function clonable_langtag_switch_field() {
-        $option = get_option('clonable_langtag_switch', 'on');
+        $option = get_option('clonable_langtag_switch', 'off');
         echo "<label>";
-        echo "<input type='checkbox' name='clonable_langtag_switch'" . (($option) ? 'checked' : '') . " />";
+        echo "<input type='checkbox' name='clonable_langtag_switch'" . (($option === 'on') ? 'checked' : '') . " />";
         echo "<span>(May incur a small performance penalty when loading a page for the first time)</span>";
         echo "</label>";
         $this->render_error('clonable_langtag_switch');

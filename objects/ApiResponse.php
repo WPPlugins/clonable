@@ -3,17 +3,14 @@
 namespace Clonable\Objects;
 
 class ApiResponse {
-    /**
-     * @var int $code
-     */
+    /* @var int $code */
     private $code;
 
-    /**
-     * @var mixed $response
-     */
+    /* @var mixed $response */
     private $response;
 
     /**
+     * Constructor for ApiResponse class.
      * @param $code
      * @param $response
      * @param $message
@@ -24,6 +21,7 @@ class ApiResponse {
     }
 
     /**
+     * Return the code property.
      * @return int
      */
     public function get_code() {
@@ -31,7 +29,7 @@ class ApiResponse {
     }
 
     /**
-     * Makes sure the response is always in a consistent format
+     * Makes sure the response is always in a consistent format.
      * @return mixed
      */
     public function get_response() {

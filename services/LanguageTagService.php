@@ -3,12 +3,11 @@
 namespace Clonable\Services;
 
 use Clonable\Helpers\Functions;
+use Clonable\Objects\ClonableConfig;
 use Exception;
 use Throwable;
 
 class LanguageTagService {
-    const CLONABLE_URL = "ut.api.clonable.net";
-
     public function clonable_echo_language_tags() {
         try {
             $tags = $this->clonable_get_all_language_tags();
@@ -216,7 +215,7 @@ class LanguageTagService {
 
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => "http://" . self::CLONABLE_URL . '/bulk',
+            CURLOPT_URL => "http://" . ClonableConfig::UT_API_ENDPOINT . '/bulk',
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => json_encode($urls),
             CURLOPT_RETURNTRANSFER => true,
@@ -269,6 +268,7 @@ class LanguageTagService {
     }
 
     /**
+     * Gets the public openssl key for the url translation api
      * @throws Exception
      */
     public function clonable_get_public_key($reset = false) {
@@ -276,7 +276,7 @@ class LanguageTagService {
         if ($public_key === false || $reset) { // check if the public key is set
             $curl = curl_init();
             curl_setopt_array($curl, [
-                CURLOPT_URL => "https://" . self::CLONABLE_URL . "/public-key",
+                CURLOPT_URL => "https://" . ClonableConfig::UT_API_ENDPOINT . "/public-key",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HTTPHEADER => array("Accept: text/plain"),
                 CURLOPT_TIMEOUT => 1,
@@ -291,7 +291,7 @@ class LanguageTagService {
             }
 
             curl_close($curl);
-            update_option("clonable_public_key", $public_key);
+            update_option("clonable_public_key", $public_key, true);
         }
 
         return $public_key;

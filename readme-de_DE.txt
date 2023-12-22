@@ -1,0 +1,107 @@
+=== Clonable - Woocommerce / WordPress Website übersetzen. Mehrsprachig in 5 Minuten. ===
+Contributors: clonable
+Tags: Übersetzungen, übersetzen, mehrsprachig, clonable, seo, hreflang, subfolder, Übersetzung
+Requires at least: 5.0
+Tested up to: 6.4.2
+Requires PHP: 7.0
+Stable tag: 2.1.0
+License: GPL v2 or later
+
+Übersetzen und pflegen Sie nahtlos Ihre mehrsprachigen Websites. Beschleunigen und vereinfachen Sie Ihre Internationalisierung mit Clonable.
+
+== Description ==
+Online-Internationalisierung ohne großen Aufwand:  Beschleunigen und vereinfachen Sie Ihre Übersetzungsprozesse. Ihre mehrsprachige Website wird automatisch aktualisiert.
+
+= Die Herausforderung =
+Die Übersetzung einer WordPress/Woocommerce-Website kann sich als kostspielig und zeitaufwändig erweisen. Neben dem anfänglichen Übersetzungsaufwand ist eine kontinuierliche Pflege unerlässlich, um sicherzustellen, dass die übersetzte Version mit neuen Inhalten aktuell bleibt. Infolgedessen werden Übersetzungen nach ihrer erstmaligen Erstellung oft übersehen oder vernachlässigt, obwohl sie auf ausländischen Märkten ein erhebliches Potenzial bieten.
+
+= Unsere Lösung =
+Wir stellen Clonable vor, eine bahnbrechende Lösung für Besitzer von WordPress-Websites. Clonable ermöglicht die mühelose Erstellung von "Klonen" Ihrer WordPress-Websites und stellt sicher, dass diese stets mit der Originalversion synchronisiert sind. Alle Änderungen, die an der ursprünglichen Website vorgenommen werden, werden sofort in den Klon übernommen, was den Wartungsaufwand erheblich reduziert. Mit Clonable können Sie einen Website-Klon in nur 5 Minuten erstellen und so die Markteinführungszeit drastisch verkürzen.
+
+= Hauptmerkmale =
+1. SEO-Verbesserung: Unser Plugin fügt nahtlos Sprach-Tags in den Kopfbereich all Ihrer Seiten ein. Dadurch wird sichergestellt, dass Ihre Klone und die ursprüngliche Website angemessen miteinander verknüpft sind, um die SEO-Leistung zu verbessern. Diese Funktionalität erstreckt sich sowohl auf übersetzte als auch auf nicht übersetzte Klone und unterstützt auch Klone von Subfoldern.
+2. Mühelose Integration von Subfoldern: Mit Clonable können Sie einen Klon mühelos in einen Subfolder Ihrer Website einbinden, ohne dass komplexe technische Konfigurationen in WordPress erforderlich sind.
+3. Benutzerfreundlicher Sprach-Switcher: Clonable bietet auch einen eingebauten Sprach-Switcher, mit dem die Benutzer mühelos zwischen den verschiedenen Sprachen auf Ihrer Website wechseln können.
+4. Unterstützung für Woocommerce zum einfacheren tracken von Umsätzen in verschiedenen Sprachen.
+
+== Installation ==
+Sie benötigen ein [Clonable-Konto](https://app.clonable.net/register), um das Plugin nutzen zu können. Wenn Sie das Plugin erfolgreich mit Ihrem Clonable-Konto verbunden haben, werden die Einstellungen
+automatisch mit Ihrer WordPress-Installation synchronisiert.
+
+Wenn die Einstellungen nicht korrekt synchronisiert wurden, können Sie dies manuell tun, indem Sie die Schaltfläche "Mit Clonable synchronisieren" auf der allgemeinen Einstellungsseite des Plugins anklicken.
+
+== Changelog ==
+v2.1.0
+Mehrere Fehlerbehebungen
+Verbesserte Unterstützung für WooCommerce:
+- Produktausschlüsse für WooCommerce-Produkte hinzugefügt.
+- Verbessertes Conversion-Tracking für Subfolder-Klone.
+- Klärung der bestehenden Analytics/WooCommerce-Module.
+
+v2.0.7
+Fehlerbehebung in den Einstellungsbildschirmen für Sprach-Tags / Language-Tags in Kombination mit einigen Performance-Plug-ins
+
+v2.0.6
+Fehlerbehebung bei der Einrichtung
+Aktualisiert auf WordPress 6.4 Kompatibilitätsstufe
+
+v2.0.5
+Verbesserungen der Leistung.
+
+v2.0.4
+Behebung eines Fehlers bei der Eingabe der Originalseite, bei der die Eingabe nicht korrekt bereinigt wurde.
+
+v2.0.3
+Es wurde ein Fehler behoben, bei dem einige Funktionsnamen mit anderen Plugins in Konflikt geraten könnten.
+
+v2.0.2
+Mehrere Fehler in den Übersetzungen der Sprach-Tags wurden behoben.
+
+v2.0.1
+Es wurde ein Fehler behoben, bei dem Api-Schlüssel-Fehler während der Verbindung mit der Website nicht korrekt behandelt wurden.
+Es wurde eine Schaltfläche zum Trennen des Clonable-Plugins hinzugefügt.
+
+v2.0.0
+Neue Hauptversion des Plugins.
+- Einstellungen für die Sprachumschaltung hinzugefügt.
+- Verbindung zum Kontrollpanel wurde hinzugefügt.
+- Verbesserte Benutzerfreundlichkeit der Sprach-Tag-Einstellungen.
+- Registrierungsprozess für neue Benutzer wurde hinzugefügt.
+- Automatische Subfolder-Konfiguration für Subfolder-Klone hinzugefügt.
+
+v1.3.0
+Option zum Ausschalten der Url-Übersetzung für Sprach-Tags hinzugefügt.
+
+v1.2.4:
+Es wurde ein Fehler behoben, bei dem ein leeres Domainfeld als ungültige Eingabe angesehen wurde.
+
+v1.2.3:
+Besucher kehrten nicht mehr zur Einkaufswagenseite zurück, wenn die Zahlung bei der Verwendung von Mollie abgebrochen wurde.
+
+v1.2.2:
+Behebung eines Absturzes bei einigen Installationen, wenn versucht wurde zu erkennen, ob Woocommerce installiert ist oder nicht.
+
+v1.2.1:
+Kompatibilität mit Mollie Payment Gateway hinzugefügt.
+
+v1.2.0:
+Hinzufügen der Integration mit Woocommerce für eine einfachere Verfolgung der Konversion auf geklonten Seiten.
+
+v1.1.2:
+Verbesserte Cache-Trefferrate und optimierter Backoff-Algorithmus.
+
+v1.1.1:
+Behebung eines Absturzes beim Speichern der Einstellungen
+
+v1.1.0:
+Verwendung übersetzter Versionen von URLs in Sprach-Tags
+
+v1.0.2:
+Behebung der Kompatibilität mit Wordpress 6.0
+Korrigiert falsche Sprach-Tags in einigen Fällen
+
+v1.0.1:
+Behebung der Kompatibilität mit Wordpress < 5.9
+
+v1.0.0:
+Erste Veröffentlichung

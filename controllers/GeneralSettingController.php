@@ -11,7 +11,7 @@ use Clonable\Traits\WooCommerceCheck;
 use Clonable\Views\GeneralSettingsView;
 
 class GeneralSettingController extends Controller {
-    use Validation, WooCommerceCheck;
+    use Validation;
     //<editor-fold desc="Singleton pattern">
     private static $instance = null;
 
@@ -47,7 +47,7 @@ class GeneralSettingController extends Controller {
         $domain = Functions::str_trim_start($domain, "www.");
 
         $api_request = ApiService::create_site([
-            "domain" => $domain ?? '',
+            "domain" => ($domain ?? ''),
             "locale" => $request["clonable_site_locale"],
             "platform" => "WordPress",
             "preferred_domain" => (array_key_exists("clonable_site_preferred_domain", $request) ? 'www' : 'non-www'),
@@ -56,9 +56,9 @@ class GeneralSettingController extends Controller {
         // api error handling
         $response = $api_request->get_response();
         if ($api_request->get_code() == 200) {
-            update_option('clonable_site', $response);
+            update_option('clonable_site', $response, true);
             ApiService::connect_to_clone($response['clone']['id']);
-        } elseif(isset($response['errors'])) {
+        } else if (isset($response['errors'])) {
             foreach ($response['errors'] as $field => $error) {
                 add_settings_error("clonable_site_locale", 'err_invalid_value', $error[0]);
             }
@@ -97,11 +97,12 @@ class GeneralSettingController extends Controller {
     }
 
     public function use_other_api_key() {
+        // phpcs:disable Squiz.PHP.GlobalKeyword.NotAllowed
         global $wpdb;
+        // phpcs:enable Squiz.PHP.GlobalKeyword.NotAllowed
+        $plugin_options = $wpdb->get_results("SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'clonable_%'");
 
-        $plugin_options = $wpdb->get_results( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'clonable_%'" );
-
-        foreach( $plugin_options as $option ) {
+        foreach ($plugin_options as $option) {
             delete_option( $option->option_name );
         }
     }

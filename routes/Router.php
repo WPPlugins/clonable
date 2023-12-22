@@ -2,11 +2,11 @@
 
 namespace Clonable\Routes;
 
-use Clonable\Controllers\AnalyticsController;
 use Clonable\Controllers\GeneralSettingController;
 use Clonable\Controllers\LandingPageController;
 use Clonable\Controllers\LanguageSwitcherController;
 use Clonable\Controllers\LanguageTagController;
+use Clonable\Controllers\WooCommerceController;
 use Clonable\MiddlewareHandler;
 use Clonable\Traits\WooCommerceCheck;
 
@@ -80,9 +80,9 @@ class Router {
         ];
 
         // only add analytics route for WooCommerce clones
-        $routes['analytics'] = [
-            'name' => 'Analytics',
-            'controller' => AnalyticsController::class,
+        $routes['woocommerce'] = [
+            'name' => 'WooCommerce',
+            'controller' => WooCommerceController::class,
             'type' => $this::PAGE_TYPE_TAB,
             'middleware' => ['auth', 'cloned_site', 'woocommerce'],
         ];

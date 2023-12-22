@@ -2,6 +2,8 @@
 
 namespace Clonable\Services;
 
+use Clonable\Objects\ClonableConfig;
+
 /**
  * Handles the rendering of the language switcher on the page.
  * Uses the values set by the language switcher settings.
@@ -14,13 +16,15 @@ class LanguageSwitcherService {
     public function print_language_switcher() {
         $render_language_switcher = get_option('clonable_enable_language_switcher', 'off') === 'on';
         if ($render_language_switcher) {
+            $endpoint = ClonableConfig::MODULES_ENDPOINT;
+
             // phpcs:disable WordPress.WP.EnqueuedResources
             echo "<!-- Start Clonable Language Switcher -->\n";
             echo "<script>\n";
             $config = $this->create_clonable_config();
             echo ent2ncr($config);
             echo "</script>\n";
-            echo "<script defer src=\"https://modules.clonable.net/language-switcher/js/init.js?v=1.1.0\"></script>\n";
+            echo "<script defer src=\"https://" . esc_attr($endpoint) . "/language-switcher/js/init.js?v=1.2.0\"></script>\n";
             echo "<!-- End Clonable Language Switcher -->\n";
             // phpcs:enable WordPress.WP.EnqueuedResources
         }

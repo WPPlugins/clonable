@@ -3,8 +3,6 @@
 namespace Clonable\Objects;
 
 class CurlBuilder {
-    private $clonable_server_ip = "89.41.171.180";
-
     private $curl;
 
     public function __construct($url) {
@@ -34,7 +32,7 @@ class CurlBuilder {
         curl_setopt($this->curl, CURLOPT_RETURNTRANSFER, true);           // get body response
         curl_setopt($this->curl, CURLOPT_HEADER, true);                   // get header response
         curl_setopt($this->curl, CURLOPT_SSL_VERIFYPEER, false);          // don't care about SSL
-        curl_setopt($this->curl, CURLOPT_RESOLVE, ["$site_url:443:" . $this->clonable_server_ip]);
+        curl_setopt($this->curl, CURLOPT_RESOLVE, ["$site_url:443:" . ClonableConfig::SERVER_IP]);
         return $this;
     }
 

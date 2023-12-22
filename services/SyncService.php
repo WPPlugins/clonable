@@ -14,18 +14,19 @@ class SyncService {
         $site_response = ApiService::get_site($url_parts['host']);
         if ($site_response->get_code() != 200) {
             // if the api request was invalid, don't set the clonable_site variable
-            update_option("clonable_site", null);
+            update_option("clonable_site", null, true);
         } else {
-            update_option("clonable_site", $site_response->get_response());
+            update_option("clonable_site", $site_response->get_response(), true);
             $site = new Site($site_response->get_response());
             $this->sync_analytics($site->get_domain());
+
             $this->sync_language_switcher($site->get_locale(), Locales::get_display_name($site->get_locale()), $site->get_url());
             foreach ($site->get_clones() as $index => $clone) {
                 $this->sync_clone($site, $clone, $index);
             }
 
             $last_synced = gmdate('d-m-Y H:i:s');
-            update_option("clonable_last_sync", $last_synced);
+            update_option("clonable_last_sync", $last_synced, true);
         }
     }
 
@@ -51,7 +52,7 @@ class SyncService {
             $site
         );
 
-        $this->sync_analytics($clone['domain']);
+        $this->sync_analytics($clone['domain'], $clone['subfolder_clone']);
         $is_connected = ($clone['plugin_connected'] ?? false);
         if (!$is_connected) {
             ApiService::connect_to_clone($clone['id']);
@@ -82,7 +83,7 @@ class SyncService {
         }
         $language_tag_data->data->clones = $language_tags;
         $language_tag_data_string = Json::handle_output(json_encode($language_tag_data));
-        update_option('clonable_langtag_data', $language_tag_data_string);
+        update_option('clonable_langtag_data', $language_tag_data_string, true);
     }
 
     public function sync_language_switcher($locale, $display_name, $url) {
@@ -103,26 +104,29 @@ class SyncService {
         }
 
         $languages = Json::handle_output(json_encode($languages));
-        update_option('clonable_langswitch_data', $languages);
+        update_option('clonable_langswitch_data', $languages, true);
     }
 
-    public function sync_analytics($domain) {
+    public function sync_analytics($domain, $subfolder_clone = null) {
         $enabled = get_option('clonable_woocommerce_analytics_enabled');
-        // check if the WooCommerce analytics have explicitly been turned off.
+        // check if the WooCommerce conversion tracking has explicitly been turned off.
         if (gettype($enabled) === 'string' && empty($enabled)) {
             return;
         }
 
-        $allowed_origins = get_option('clonable_woocommerce_allowed_origins');
+        $allowed_origins = get_option('clonable_woocommerce_allowed_origins', null);
         if (empty($allowed_origins)) {
             $origins = array();
         } else {
-            $origins = explode(',', $allowed_origins);
+            $origins = Json::handle_input($allowed_origins);
         }
-        if (!in_array($domain, $origins)) {
-            $origins[] = $domain;
+
+        $new_origin = rtrim($domain . $subfolder_clone, "/");
+        if (!in_array($new_origin, $origins)) {
+            $origins[] = $new_origin;
         }
-        $allowed_origins = implode(",", $origins);
-        update_option('clonable_woocommerce_allowed_origins', $allowed_origins);
+
+        $allowed_origins = Json::handle_output(json_encode($origins));
+        update_option('clonable_woocommerce_allowed_origins', $allowed_origins, true);
     }
 }

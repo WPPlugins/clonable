@@ -1,0 +1,107 @@
+=== Clonable - Vertaal Woocommerce / WordPress website. Meertalig in 5 minuten. ===
+Contributors: clonable
+Tags: vertalingen, vertalen, meertalig, clonable, seo, hreflang, submap, vertaling
+Requires at least: 5.0
+Tested up to: 6.4.2
+Requires PHP: 7.0
+Stable tag: 2.1.0
+License: GPL v2 or later
+
+Vertaal en onderhoud uw meertalige websites naadloos. Versnel en vereenvoudig uw internationalisatie met Clonable.
+
+== Description ==
+Online internationalisatie zonder gedoe:  Versnel en vereenvoudig uw vertaalprocessen. Uw meertalige website wordt automatisch bijgewerkt.
+
+== De uitdaging ==
+Het vertalen van een WordPress / Woocommerce website kan zowel kostbaar als tijdrovend zijn. Naast de eerste vertaalinspanning is doorlopend onderhoud essentieel om ervoor te zorgen dat de vertaalde versie actueel blijft met nieuwe inhoud. Daarom worden vertalingen vaak over het hoofd gezien of verwaarloosd na hun eerste creatie, ondanks het aanzienlijke potentieel op buitenlandse markten.
+
+= Onze oplossing =
+Maak kennis met Clonable, een baanbrekende oplossing voor WordPress website-eigenaren. Met Clonable kun je moeiteloos "klonen" van je WordPress websites maken, waarbij je er zeker van kunt zijn dat ze altijd gesynchroniseerd zijn met de originele versie. Alle wijzigingen aan de originele site worden direct doorgevoerd in de kloon, wat de onderhoudsoverhead aanzienlijk vermindert. Met Clonable kun je een website kloon genereren in slechts 5 minuten, wat de time-to-market drastisch verkort.
+
+= Belangrijkste functies =
+1. SEO Verbetering: Onze plugin voegt naadloos taal tags toe aan de head sectie van al je pagina's. Dit zorgt ervoor dat je klonen en de originele site op de juiste manier zijn gekoppeld voor verbeterde SEO prestaties. Deze functionaliteit geldt zowel voor vertaalde als niet-vertaalde klonen en ondersteunt ook klonen van submappen.
+2. Moeiteloze integratie van submappen: Met Clonable kun je moeiteloos een kloon opnemen in een submap van je website, waardoor je geen complexe technische configuraties binnen WordPress nodig hebt.
+3. Gebruiksvriendelijke taalswitcher: Clonable biedt ook een intuïtieve taalswitcher, waarmee gebruikers moeiteloos kunnen navigeren tussen de verschillende talen die beschikbaar zijn op je website.
+4. Ondersteuning voor Woocommerce voor het makkelijker bijhouden van conversies in verschillende talen.
+
+== Installation ==
+Je hebt een [Clonable account] (https://app.clonable.net/register) nodig om gebruik te kunnen maken van de plugin. Wanneer je de plugin succesvol hebt verbonden met je Clonable account zullen de instellingen
+automatisch gesynchroniseerd met je WordPress installatie.
+
+Wanneer de instellingen niet correct gesynchroniseerd zijn, kun je dit handmatig doen door op de 'Synchroniseer met Clonable' knop te klikken op de algemene instellingen pagina van de plugin.
+
+== Changelog ==
+v2.1.0
+Verschillende bug fixes
+Verbeterde ondersteuning voor WooCommerce:
+- Product uitsluitingen voor WooCommerce producten toegevoegd.
+- Conversietracking voor submapklonen verbeterd.
+- Verduidelijking van bestaande Analytics/WooCommerce modules.
+
+v2.0.7
+Bug fix in taaltags instelschermen in combinatie met sommige prestatie plug-ins
+
+v2.0.6
+Bug fix in setup
+Bijgewerkt naar WordPress 6.4 compatibiliteitsniveau
+
+v2.0.5
+Prestatieverbeteringen.
+
+v2.0.4
+Bug opgelost voor de invoer van de originele site, waar de invoer niet correct werd gezuiverd.
+
+v2.0.3
+Bug opgelost waarbij sommige functienamen konden conflicteren met andere plugins.
+
+v2.0.2
+Verschillende bugs in de vertalingen van taaltags opgelost
+
+v2.0.1
+Bug verholpen waarbij api-sleutels foutief werden afgehandeld tijdens het verbinden met de site.
+Een knop toegevoegd voor het ontkoppelen van de Clonable plugin.
+
+v2.0.0
+Nieuwe hoofdversie van de plugin.
+- Taalswitcher instellingen toegevoegd.
+- Verbinding met het controlepaneel toegevoegd.
+- Gebruiksvriendelijkheid van de taaltag instellingen verbeterd.
+- Registratieproces voor nieuwe gebruikers toegevoegd.
+- Automatische submapconfiguratie voor submapklonen toegevoegd.
+
+v1.3.0
+Optie toegevoegd om url-vertaling voor taaltags uit te schakelen.
+
+v1.2.4:
+Bug opgelost waarbij een leeg domeinveld als ongeldige invoer werd gezien.
+
+v1.2.3:
+Probleem opgelost dat bezoekers niet terugkeerden naar de winkelwagenpagina wanneer de betaling werd geannuleerd tijdens het gebruik van Mollie.
+
+v1.2.2:
+Fix crash op sommige installaties wanneer wordt geprobeerd te detecteren of woocommerce is geïnstalleerd of niet.
+
+v1.2.1:
+Compatibiliteit met Mollie Payment Gateway toegevoegd.
+
+v1.2.0:
+Integratie met Woocommerce toegevoegd voor eenvoudiger bijhouden van conversies op gekloonde sites.
+
+v1.1.2:
+Verbeterde cache hit rate en aangepast backoff algoritme.
+
+v1.1.1:
+Fix een crash bij het opslaan van de instellingen
+
+v1.1.0:
+Gebruik vertaalde versies van url's in taaltags
+
+v1.0.2:
+Compatibiliteit met Wordpress 6.0 repareren
+In sommige gevallen onjuiste taaltags repareren
+
+v1.0.1:
+Compatibiliteit met Wordpress < 5.9 repareren
+
+v1.0.0:
+Eerste release

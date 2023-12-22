@@ -22,6 +22,7 @@ class MiddlewareHandler {
     }
 
     /**
+     * Applies the concrete middleware classes to the routes.
      * @param array $routes the application routes
      * @return array the routes with succeeded middlewares.
      * @deprecated
