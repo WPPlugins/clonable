@@ -3,8 +3,8 @@ Contributors: clonable
 Tags: traducciones, traducir, multilingüe, clonable, seo, hreflang, subcarpeta, traducción
 Requires at least: 5.0
 Tested up to: 6.4.2
-Requires PHP 7.0
-Stable tag: 2.1.0
+Requires PHP: 7.0
+Stable tag: 2.1.1
 License: GPL v2 or later
 
 Traduzca y mantenga sin problemas sus sitios web multilingües. Acelere y simplifique su internacionalización con Clonable.
@@ -31,6 +31,9 @@ se sincronizarán automáticamente con tu instalación de WordPress.
 Si los ajustes no se han sincronizado correctamente, puedes hacerlo manualmente pulsando el botón "Sincronizar con Clonable" en la página de ajustes generales del plugin.
 
 == Changelog ==
+v2.1.1
+Bug fix
+
 v2.1.0
 Varios errores corregidos
 Mejorado el soporte para WooCommerce:

@@ -128,8 +128,8 @@ class ClonableWooCommerceService {
     }
 
     public function is_valid_origin($origin) {
-        $input = get_option('clonable_woocommerce_allowed_origins', []);
-        $allowed = Json::handle_input($input);
+        $input = get_option('clonable_woocommerce_allowed_origins', '[]');
+        $allowed = Json::handle_input($input) ?? [];
 
         if (in_array($origin, $allowed)) {
             return true;
