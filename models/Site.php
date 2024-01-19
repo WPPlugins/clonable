@@ -89,7 +89,7 @@ class Site {
 
         $prefix = '';
         if ($clone['prefer_www'] == 'www' || ($clone['prefer_www'] == 'inherit' && $this->site['prefer_www'] === 1)) {
-            $prefix = 'www';
+            $prefix = 'www.';
         }
 
         return 'https://' . $prefix . $clone['domain'] . $clone['subfolder_clone'];

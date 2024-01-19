@@ -103,10 +103,18 @@ class SubfolderService {
                 ->set_header_response($headers)
                 ->set_http_headers($request_headers)
                 ->build();
-
         } catch (Exception $e) {
             error_log("Clonable failed to forward the request: {$e->getMessage()}");
-            return new ClonableResponse('An error occurred. Please check the server logs.', array(), 500);
+            $message = 'An error occurred. Please check the server logs.<br/>';
+            if (Functions::can_log_sensitive()) {
+                // The stacktrace/error can be shown, because the user has access to the sensitive data
+                $message .=  '[ERROR]: ' . $e->getMessage();
+                $message .= '<br/><br/>';
+                $message .= "<pre>" . nl2br($e->getTraceAsString()) . "</pre>";
+                // maybe the previous error helps with solving more complex problems.
+                $message .= "<pre>" . esc_html(print_r($e->getPrevious(), true)) . "</pre>";
+            }
+            return new ClonableResponse($message, array(), 500);
         }
 
         // Send the request to Clonable
@@ -116,7 +124,11 @@ class SubfolderService {
             curl_close($curl); // make sure to close the request
 
             error_log("Clonable failed to retrieve the response: {$error}");
-            return new ClonableResponse('An error occurred. Please check the server logs.', $headers, 500);
+            $message = 'An error occurred. Please check the server logs.<br/>';
+            if (Functions::can_log_sensitive()) {
+                $message .= $error;
+            }
+            return new ClonableResponse($message, $headers, 500);
         }
 
         $status_code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);

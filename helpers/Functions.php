@@ -61,4 +61,22 @@ class Functions {
         }
         return false;
     }
+
+    public static function can_log_sensitive() {
+        if (current_user_can('administrator' )) {
+            return true;
+        }
+
+        $api_key = get_option('clonable_api_key');
+        if ($api_key === null || $api_key === false || $api_key === "") {
+            return false;
+        }
+
+        $headers = getallheaders();
+        $debug_header = array_filter($headers, function($header_value, $header_name) use ($api_key) {
+            return strtolower($header_name) === 'x-clonable-debug' && $header_value === $api_key;
+        }, ARRAY_FILTER_USE_BOTH);
+
+        return count($debug_header) > 0;
+    }
 }
