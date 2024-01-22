@@ -1,0 +1,33 @@
+<?php
+
+namespace Clonable\Services;
+
+use Clonable\Objects\ClonableConfig;
+
+class AllowedHostsService {
+    public function __construct() {
+        add_filter('allowed_redirect_hosts', [$this, 'add_allowed_hosts'], 10, 2);
+    }
+
+    /**
+     * Fixes safe_redirect_method for WordPress
+     * @param array $hosts
+     * @param string $host
+     * @return array
+     */
+    public function add_allowed_hosts(array $hosts, string $host) {
+        $clones = ClonableConfig::get_clones();
+        foreach ($clones as $clone) {
+            if (empty($clone['domain'])) {
+                continue;
+            }
+
+            if (!in_array($clone['domain'], $hosts)) {
+                $hosts[] = $clone['domain'];
+                $hosts[] = 'www.' . $clone['domain'];
+            }
+        }
+
+        return $hosts;
+    }
+}

@@ -4,7 +4,7 @@
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
 Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
-Version: 2.1.2
+Version: 2.1.3
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -18,6 +18,7 @@ if (!defined('WPINC')) {
 }
 
 use Clonable\Bootstrap;
+use Clonable\Services\AllowedHostsService;
 use Clonable\Services\ClonableWooCommerceService;
 use Clonable\Services\LanguageSwitcherService;
 use Clonable\Services\LanguageTagService;
@@ -85,6 +86,7 @@ include_once "services/SubfolderService.php";
 include_once "services/SyncService.php";
 include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
+include_once "services/AllowedHostsService.php";
 
 // include service modules
 include_once "services/modules/ExclusionModule.php";
@@ -93,13 +95,20 @@ include_once "services/modules/DataPanelModule.php";
 include_once "services/modules/ProductImporterModule.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.1.2');
+define('CLONABLE_VERSION', '2.1.3');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
     add_action('wp_head', array($clonable_plugin, 'verification'), 1);
 } catch (Exception $exception) {
     error_log("[Clonable] Error while initializing plug-in: {$exception->getMessage()}");
+    return;
+}
+
+try {
+    $allowed_hosts_service = new AllowedHostsService();
+} catch (Exception $exception) {
+    error_log("[Clonable] Error setting allowed hosts: {$exception->getMessage()}");
     return;
 }
 
