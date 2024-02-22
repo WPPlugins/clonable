@@ -10,14 +10,7 @@ class CurlBuilder {
     }
 
     public function set_request_type($request_type) {
-        if ($request_type == 'POST') {
-            return $this;
-        }
-        if (in_array($request_type, array('PUT', 'DELETE', 'PATCH', 'OPTIONS'))) {
-            curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, $request_type);
-        } else {
-            curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, 'GET');
-        }
+        curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, $request_type);
         return $this;
     }
 
@@ -58,6 +51,10 @@ class CurlBuilder {
         $headers = array();
         $request_headers['Accept-Encoding'] = 'gzip';
         foreach ($request_headers as $key => $header) {
+            if (strtolower($key) == 'content-length') {
+                // Let curl do this
+                continue;
+            }
             $headers[] = "$key: $header";
         }
         curl_setopt($this->curl, CURLOPT_HTTPHEADER, $headers);
