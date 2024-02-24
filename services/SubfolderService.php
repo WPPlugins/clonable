@@ -10,7 +10,7 @@ use Exception;
 
 class SubfolderService {
     public function __construct() {
-        add_action('template_redirect', array($this, 'subfolder_template_redirect'), 1);
+        add_action('plugins_loaded', array($this, 'subfolder_request_intercept'), 2);
     }
 
     private function get_subfolder_languages() {
@@ -23,7 +23,7 @@ class SubfolderService {
         return $site->get_subfolders();
     }
 
-    public function subfolder_template_redirect() {
+    public function subfolder_request_intercept() {
         $server_data = $_SERVER; // this fixes some linting rules
 
         $languages = $this->get_subfolder_languages();
@@ -33,14 +33,18 @@ class SubfolderService {
             return;
         }
 
+        // Check if this request is for a subfolder
         foreach ($languages as $language) {
             if (Functions::str_starts_with($request_path, $language)) {
                 $is_clonable_page = true;
                 break;
             }
+
+            // Intercept cases where eg /en is requested. Redirect those to /en/
             $trimmed_lang = rtrim($language, '/');
             if ($request_path === $trimmed_lang) {
                 wp_redirect($language);
+                exit();
             }
         }
 
@@ -51,6 +55,10 @@ class SubfolderService {
             $post_body = (file_get_contents('php://input') ?? null);
             $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
 
+            // Send status code
+            status_header($clonable_response->get_code());
+
+            // Forward headers, except those that can cause issues
             foreach ($clonable_response->get_headers() as $key => $values) {
                 if (!(strtolower($key) == 'content-length' || strtolower($key) == 'content-encoding' || strtolower($key) == 'transfer-encoding')) {
                     foreach ($values as $value) {
@@ -59,9 +67,8 @@ class SubfolderService {
                 }
             }
 
-            // Return page to visitor
-            status_header($clonable_response->get_code());
 
+            // Clear output buffers to prevent html manipulation by plugins. We want to cleanly pass through the response.
             while(ob_get_level()) {
                 $success = ob_end_clean();
                 if (!$success) {
@@ -70,6 +77,7 @@ class SubfolderService {
                 }
             }
 
+            // Send output and exit.
             // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
             echo $clonable_response->get_body();
             // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
