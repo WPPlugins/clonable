@@ -10,7 +10,27 @@ use Exception;
 
 class SubfolderService {
     public function __construct() {
+        add_filter('woocommerce_get_script_data', [$this, 'setup_subfolder_script_data'], 1, 2);
         add_action('plugins_loaded', array($this, 'subfolder_request_intercept'), 2);
+    }
+
+    /**
+     * Changes the wc_ajax_url of specific root scripts, so that their JSON data can also be translated.
+     * See https://woocommerce.github.io/code-reference/files/woocommerce-includes-class-wc-frontend-scripts.html.
+     * @param $params array the parameters used to execute the ajax action.
+     * @param $handle string which WooCommerce ajax action
+     * @return array
+     */
+    public function setup_subfolder_script_data($params, $handle) {
+        $server_data = $_SERVER; // this fixes some linting rules
+        if (isset($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER']) && $params !== false) {
+            foreach ($params as $key => $value) {
+                if ($key === 'wc_ajax_url') {
+                    $params[$key] = rtrim($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'],  '/') . $value;
+                }
+            }
+        }
+        return $params;
     }
 
     private function get_subfolder_languages() {
@@ -43,8 +63,7 @@ class SubfolderService {
             // Intercept cases where eg /en is requested. Redirect those to /en/
             $trimmed_lang = rtrim($language, '/');
             if ($request_path === $trimmed_lang) {
-                wp_redirect($language);
-                exit();
+                wp_redirect($language, 302, 'WordPress - Clonable');
             }
         }
 
