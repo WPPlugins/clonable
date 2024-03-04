@@ -64,6 +64,7 @@ class SubfolderService {
             $trimmed_lang = rtrim($language, '/');
             if ($request_path === $trimmed_lang) {
                 wp_redirect($language, 302, 'WordPress - Clonable');
+                exit();
             }
         }
 

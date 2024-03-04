@@ -110,7 +110,8 @@ class ExclusionModule {
             // if the product is not available for a clone, then redirect to the home page;
             // if you're on a subfolder, then the redirect will send you to the base subfolder
             if ($product_is_not_available) {
-                wp_safe_redirect('/');
+                wp_safe_redirect('/', 302, 'WordPress - Clonable');
+                exit();
             }
         }
     }
