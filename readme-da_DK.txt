@@ -4,7 +4,7 @@ Tags: oversættelser, oversæt, flersproget, clonable, seo, hreflang, undermappe
 Requires at least: 5.0
 Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 2.1.7
+Stable tag: 2.1.8
 License: GPL v2 or later
 
 Oversæt og vedligehold problemfrit dine flersprogede hjemmesider. Fremskynd og forenkl din internationalisering med Clonable.
@@ -31,6 +31,9 @@ automatisk synkronisere med din WordPress-installation.
 Hvis indstillingerne ikke er synkroniseret korrekt, kan du gøre det manuelt ved at trykke på knappen 'Synkroniser med Clonable' på siden med de generelle indstillinger i pluginet.
 
 == Changelog ==
+v2.1.8
+Bugfix: Læs brugerdata korrekt, når indholdstypen er multipart/form-data
+
 v2.1.7
 Bugfix: Rettet omdirigeringsadfærd for undermappekloner.
 

@@ -72,7 +72,7 @@ class SubfolderService {
             $headers = getallheaders();
             $request_method = $server_data['REQUEST_METHOD'];
             $request_url = get_site_url() . $request_path;
-            $post_body = (file_get_contents('php://input') ?? null);
+            $post_body = $this->retrieve_body_content($server_data['CONTENT_TYPE'] ?? null);
             $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
 
             // Send status code
@@ -82,7 +82,8 @@ class SubfolderService {
             foreach ($clonable_response->get_headers() as $key => $values) {
                 if (!(strtolower($key) == 'content-length' || strtolower($key) == 'content-encoding' || strtolower($key) == 'transfer-encoding')) {
                     foreach ($values as $value) {
-                        header($key . ':' . $value);
+                        $replace_header = count($values) <= 1;
+                        header($key . ':' . $value, $replace_header);
                     }
                 }
             }
@@ -106,6 +107,44 @@ class SubfolderService {
         // Don't need an else or return.
         // If it's not a custom route or the server parameters cannot be gotten, then use the standard response of the request.
     }
+
+    /**
+     * @param $content_type
+     * @return false|string|null
+     */
+    private function retrieve_body_content($content_type) {
+        if (Functions::str_starts_with($content_type, "multipart/form-data;")) {
+            return $this->build_data_files($content_type);
+        } else {
+            return (file_get_contents('php://input') ?? null);
+        }
+    }
+
+    /**
+     * Builds a multipart form-data request, based on the input fields.
+     * We have to construct this manually, because PHP does not read this data correctly.
+     * For now, files are ignored by this method, but they can be added later.
+     * Resource used: https://gist.github.com/maxivak/18fcac476a2f4ea02e5f80b303811d5f
+     * @param $content_type string entire content type header of the request.
+     * @param $fields
+     * @return string
+     */
+    private function build_data_files($content_type){
+        $data = '';
+        $delimiter = str_replace("multipart/form-data; boundary=", "", $content_type);
+
+        $eol = "\r\n";
+        // convert post fields to multipart form-data variant
+        foreach ($_POST as $name => $content) {
+            $data .= "--" . $delimiter . $eol
+                . 'Content-Disposition: form-data; name="' . $name . "\"".$eol.$eol
+                . $content . $eol;
+        }
+
+        $data .= "--" . $delimiter . "--".$eol;
+        return $data;
+    }
+
 
     /**
      * Makes the curl request to retrieve the cloned page from Clonable.
