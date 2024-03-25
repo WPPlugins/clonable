@@ -3,9 +3,11 @@
 namespace Clonable\Views;
 
 use Clonable\Controllers\Controller;
+use Clonable\Helpers\Functions;
 use Clonable\Helpers\Html;
 use Clonable\Helpers\Session;
 use Clonable\MiddlewareHandler;
+use Clonable\Objects\Notification;
 use Clonable\Routes\Router;
 use Throwable;
 
@@ -50,7 +52,7 @@ class Layout {
         }
 
         if (isset($_GET)) {
-            $get_data = wp_unslash($_GET);
+            $get_data = $_GET;
             if (!empty($get_data['tab']) && array_key_exists($get_data['tab'], $this->all_routes)) {
                 if ($this->middleware_handler->check_route($this->all_routes[$get_data['tab']])) {
                     $current_tab = $get_data['tab'];
@@ -73,6 +75,7 @@ class Layout {
             ?>
             <div class="wrap">
                 <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
+                <?php $this->notices(); ?>
                 <nav class="nav-tab-wrapper">
                     <?php
                     foreach ($this->tabs as $tab => $content) {
@@ -132,5 +135,14 @@ class Layout {
                 </p>
             </div>
         <?php
+    }
+
+    public function notices() {
+        foreach (Notification::retrieve() as $notification) {
+            $type = $notification['type'];
+            echo "<div class=\"notice notice-$type is-dismissible\"><p>";
+            echo $notification['content'];
+            echo '</p></div>';
+        }
     }
 }

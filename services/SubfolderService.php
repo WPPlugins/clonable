@@ -10,6 +10,13 @@ use Exception;
 
 class SubfolderService {
     public function __construct() {
+        $languages = $this->get_subfolder_languages();
+        if (empty($languages)) {
+            // just even bother with trying hook registration when there are no subfolder clones.
+            // should improve stability for non subfolder installations.
+            return;
+        }
+
         add_filter('woocommerce_get_script_data', [$this, 'setup_subfolder_script_data'], 1, 2);
         add_action('plugins_loaded', array($this, 'subfolder_request_intercept'), 2);
     }

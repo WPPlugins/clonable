@@ -6,19 +6,23 @@ use Clonable\Helpers\Json;
 use Clonable\Helpers\Locales;
 use Clonable\Models\LanguageTag;
 use Clonable\Models\Site;
+use Clonable\Objects\Notification;
 use stdClass;
 
 class SyncService {
     public function sync_site() {
-        $url_parts = wp_parse_url(home_url());
-        $site_response = ApiService::get_site($url_parts['host']);
+        $url_parts = wp_parse_url(get_home_url());
+        $domain = str_replace('www.', '', $url_parts['host']);
+
+        $site_response = ApiService::get_site($domain);
         if ($site_response->get_code() != 200) {
             // if the api request was invalid, don't set the clonable_site variable
             update_option("clonable_site", null, true);
+            Notification::add_notification('Could not retrieve a website from Clonable, please verify that your site is created within the Clonable dashboard.', Notification::INFO);
         } else {
             update_option("clonable_site", $site_response->get_response(), true);
             $site = new Site($site_response->get_response());
-            $this->sync_analytics($site->get_domain());
+            $this->sync_woocommerce($site->get_domain());
 
             $this->sync_language_switcher($site->get_locale(), Locales::get_display_name($site->get_locale()), $site->get_url());
             foreach ($site->get_clones() as $index => $clone) {
@@ -31,12 +35,13 @@ class SyncService {
     }
 
     /**
-     * Syncs the language switcher, language tag and analytics for a clone.
+     * Syncs the language switcher, language tag and woocommerce settings for a clone.
      * @param Site $site
      * @param array $clone
      * @return void
      */
     public function sync_clone($site, $clone, $index) {
+        $this->sync_plugin_status_to_clonable($clone);
         $this->sync_language_switcher(
             $clone['lang_code'],
             Locales::get_display_name($clone['lang_code']),
@@ -52,10 +57,26 @@ class SyncService {
             $site
         );
 
-        $this->sync_analytics($clone['domain'], $clone['subfolder_clone']);
+        $this->sync_woocommerce($clone['domain'], $clone['subfolder_clone']);
+    }
+
+    /**
+     * Makes an api call too Clonable to correctly flag the clone as connected.
+     * If the api fails, a notification will be shown to indicate what went wrong.
+     * @param $clone
+     * @return void
+     */
+    public function sync_plugin_status_to_clonable($clone) {
         $is_connected = ($clone['plugin_connected'] ?? false);
         if (!$is_connected) {
-            ApiService::connect_to_clone($clone['id']);
+            $connection_response = ApiService::connect_to_clone($clone['id']);
+            if ($connection_response->get_code() !== 200) {
+                Notification::add_notification("Could not connect {$clone['domain']} to Clonable: " . $connection_response->get_response_message(), Notification::ERROR);
+            } else {
+                Notification::add_notification($clone['domain'] . ' has been connected to Clonable', Notification::SUCCESS);
+            }
+        } else {
+            Notification::add_notification($clone['domain'] . ' has been connected to Clonable', Notification::SUCCESS);
         }
     }
 
@@ -107,7 +128,7 @@ class SyncService {
         update_option('clonable_langswitch_data', $languages, true);
     }
 
-    public function sync_analytics($domain, $subfolder_clone = null) {
+    public function sync_woocommerce($domain, $subfolder_clone = null) {
         $enabled = get_option('clonable_woocommerce_analytics_enabled');
         // check if the WooCommerce conversion tracking has explicitly been turned off.
         if (gettype($enabled) === 'string' && empty($enabled)) {

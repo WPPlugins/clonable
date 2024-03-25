@@ -67,9 +67,13 @@ class Bootstrap {
      * @return void
      */
     public function remove_notices() {
-        if (Functions::is_clonable_page()) {
-            remove_all_actions( 'user_admin_notices' );
-            remove_all_actions('admin_notices');
+        try {
+            if (Functions::is_clonable_page()) {
+                remove_all_actions( 'user_admin_notices' );
+                remove_all_actions('admin_notices');
+            }
+        } catch (\Exception $exception) {
+            error_log("[Clonable] Error removing notices: {$exception->getMessage()}");
         }
     }
 
@@ -81,18 +85,18 @@ class Bootstrap {
      */
     public function validate_settings() {
         if (isset($_SERVER["REQUEST_METHOD"]) && $_SERVER["REQUEST_METHOD"] === "POST") {
-            // phpcs:disable WordPress.Security.NonceVerification.Missing
-            $post_data = $_POST;
-            // phpcs:enable WordPress.Security.NonceVerification.Missing
-            if (!isset($post_data['_wpnonce']) || !wp_verify_nonce($post_data['_wpnonce'], 'clonable_options-options')) {
-                return; //CSRF validation failed, so do not save that garbage
-            }
-            // check user capabilities
-            if (!current_user_can('manage_options')) {
-                return;
-            }
-
             try {
+                // phpcs:disable WordPress.Security.NonceVerification.Missing
+                $post_data = $_POST;
+                // phpcs:enable WordPress.Security.NonceVerification.Missing
+                if (!isset($post_data['_wpnonce']) || !wp_verify_nonce($post_data['_wpnonce'], 'clonable_options-options')) {
+                    return; //CSRF validation failed, so do not save that garbage
+                }
+                // check user capabilities
+                if (!current_user_can('manage_options')) {
+                    return;
+                }
+
                 $routes = $this->router->get_routes();
                 $get_data = wp_unslash($_GET);
                 if (isset($get_data['tab']) && array_key_exists($get_data['tab'], $routes) && $this->middleware_handler->check_route($routes[$get_data['tab']])) {
@@ -126,8 +130,12 @@ class Bootstrap {
     }
 
     public function render_footer() {
-        if (Functions::is_clonable_page()) {
-            $this->layout->render_footer();
+        try {
+            if (Functions::is_clonable_page()) {
+                $this->layout->render_footer();
+            }
+        } catch (\Exception $exception) {
+            error_log("[Clonable] Error while setting footer: {$exception->getMessage()}");
         }
     }
 

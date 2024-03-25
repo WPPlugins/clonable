@@ -4,7 +4,7 @@ Tags: vertalingen, vertalen, meertalig, clonable, seo, hreflang, submap, vertali
 Requires at least: 5.0
 Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 2.1.8
+Stable tag: 2.1.9
 License: GPL v2 or later
 
 Vertaal en onderhoud uw meertalige websites naadloos. Versnel en vereenvoudig uw internationalisatie met Clonable.
@@ -31,6 +31,9 @@ automatisch gesynchroniseerd met je WordPress installatie.
 Wanneer de instellingen niet correct gesynchroniseerd zijn, kun je dit handmatig doen door op de 'Synchroniseer met Clonable' knop te klikken op de algemene instellingen pagina van de plugin.
 
 == Changelog ==
+v2.1.9
+Verbetering: Mismatch in 'synchroniseren met Clonable'-knop opgelost voor domeinen die www gebruiken. Notificatiesysteem toegevoegd voor beter inzicht in achtergrondtaken. Stabiliteit voor interne hooks verbeterd.
+
 v2.1.8
 Verbetering: Lees gebruikersgegevens correct wanneer het inhoudstype multipart/form-data is
 

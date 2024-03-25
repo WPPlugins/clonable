@@ -43,4 +43,8 @@ class ApiResponse {
         $errors['errors']['message'][0] = "{$this->response['message']} Please use the API key issued to the main account of the clone.";
         return $errors;
     }
+
+    public function get_response_message() {
+        return $this->response['message'];
+    }
 }

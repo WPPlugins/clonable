@@ -7,6 +7,10 @@ use Clonable\Objects\ClonableConfig;
 use Exception;
 
 class ApiService {
+    /**
+     * @param string $api_key
+     * @return false|mixed
+     */
     public static function get_user($api_key = null) {
         $cached_user = get_transient('clonable_cached_user');
         if (!empty($cached_user['user'])) {
@@ -31,7 +35,7 @@ class ApiService {
      * @param $domain string the domain of the site.
      * @return ApiResponse
      */
-    public static function get_site($domain) {
+    public static function get_site(string $domain): ApiResponse {
         try {
             $api_key = self::resolve_key();
             $response = self::make_request("/sites/$domain", $api_key);
@@ -79,14 +83,14 @@ class ApiService {
     }
 
     /**
-     * Gives a singal to the control panel that the clone in connected in the plugin.
+     * Gives a signal to the control panel that the clone in connected in the plugin.
      * @param $clone_id
      * @return ApiResponse
      */
-    public static function connect_to_clone($clone_id) {
+    public static function connect_to_clone($clone_id): ApiResponse {
         try {
             $api_key = self::resolve_key();
-            $response = self::make_request("/clones/connect-to-plugin/$clone_id", $api_key, [$clone_id]);
+            $response = self::make_request("/clones/connect-to-plugin/$clone_id", $api_key, ['clone_id' => $clone_id]);
         } catch (Exception $e) {
             $error_response = json_decode($e->getMessage(), true);
             return new ApiResponse(422, $error_response);
@@ -178,7 +182,7 @@ class ApiService {
     }
 
     /**
-     * Gets the API key form the WordPress options
+     * Gets the API key from the WordPress options
      * @throws Exception
      */
     private static function resolve_key() {

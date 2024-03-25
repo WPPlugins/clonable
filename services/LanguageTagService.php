@@ -16,11 +16,15 @@ class LanguageTagService {
             $tags = [];
         }
 
-        foreach ($tags as $tag) {
-            if (empty($tag['hreflang']) || empty($tag['href'])) {
-                continue;
+        try {
+            foreach ($tags as $tag) {
+                if (empty($tag['hreflang']) || empty($tag['href'])) {
+                    continue;
+                }
+                echo "<link rel=\"alternate\" hreflang=\"" . esc_attr($tag['hreflang']) . "\" href=\"" . esc_url($tag['href']) . "\" />\n";
             }
-            echo "<link rel=\"alternate\" hreflang=\"" . esc_attr($tag['hreflang']) . "\" href=\"" . esc_url($tag['href']) . "\" />\n";
+        } catch (Throwable $exception) {
+            error_log("[Clonable] Error while rendering language tags: {$exception->getMessage()}");
         }
     }
 

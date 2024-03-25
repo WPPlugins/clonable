@@ -16,18 +16,21 @@ class AllowedHostsService {
      * @return array
      */
     public function add_allowed_hosts(array $hosts, string $host) {
-        $clones = ClonableConfig::get_clones();
-        foreach ($clones as $clone) {
-            if (empty($clone['domain'])) {
-                continue;
-            }
+        try {
+            $clones = ClonableConfig::get_clones();
+            foreach ($clones as $clone) {
+                if (empty($clone['domain'])) {
+                    continue;
+                }
 
-            if (!in_array($clone['domain'], $hosts)) {
-                $hosts[] = $clone['domain'];
-                $hosts[] = 'www.' . $clone['domain'];
+                if (!in_array($clone['domain'], $hosts)) {
+                    $hosts[] = $clone['domain'];
+                    $hosts[] = 'www.' . $clone['domain'];
+                }
             }
+        } catch (\Exception $exception) {
+            error_log("[Clonable] Error setting allowed hosts: {$exception->getMessage()}");
         }
-
         return $hosts;
     }
 }
