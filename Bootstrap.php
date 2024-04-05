@@ -28,16 +28,19 @@ class Bootstrap {
         $this->name = $name;
 
         if (is_admin()) {
-            $this->middleware_handler = new MiddlewareHandler();
+            if (Functions::is_clonable_page()) {
+                $this->middleware_handler = new MiddlewareHandler();
 
-            // Register all the routes for the plugin
-            $this->router = new Router($this->middleware_handler);
+                // Register all the routes for the plugin
+                $this->router = new Router($this->middleware_handler);
 
-            // Create the main layout for the plugin
-            $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
+                // Create the main layout for the plugin
+                $this->layout = new Layout($this->menu_slug, $this->router, $this->middleware_handler);
+                add_action('in_admin_footer', array($this, 'render_footer'));
+            }
 
+            // always add the Clonable menu item
             add_action('admin_menu', array($this, 'init'));
-            add_action('in_admin_footer', array($this, 'render_footer'));
         }
     }
 

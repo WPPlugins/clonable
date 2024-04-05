@@ -11,7 +11,7 @@ use Exception;
 class SubfolderService {
     public function __construct() {
         $languages = $this->get_subfolder_languages();
-        if (empty($languages)) {
+        if (empty($languages) && !is_admin()) {
             // just even bother with trying hook registration when there are no subfolder clones.
             // should improve stability for non subfolder installations.
             return;
