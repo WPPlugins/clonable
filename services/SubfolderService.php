@@ -170,7 +170,7 @@ class SubfolderService {
         }
 
         try {
-            $site_url = str_replace(array('https://', 'http://'), '', get_site_url());
+            $site_url = str_replace(array('https://', 'http://'), '', Functions::get_root_domain());
             $curl = $curl_builder
                 ->set_request_type($request_type)
                 ->set_standard_headers($site_url)

@@ -122,14 +122,6 @@ class GeneralSettingsView implements ViewInterface {
                 </div>
                 <?php $this->render_api_key_button(); ?>
             </div>
-        <?php
-        // new clone card
-        echo "<div class='card' style='max-width: 600px'>";
-        $this->render_fields(ClonedSite::PAGE, ClonedSite::$fields, 'Create a new clone');
-        $this->render_form(ClonedSite::PAGE);
-        echo "</div>";
-        // clone cards
-        ?>
             <h2>Your clones</h2>
             <div style="display: grid;	grid-template-columns: repeat(4, minmax(0, 1fr));">
                 <?php
@@ -165,6 +157,14 @@ class GeneralSettingsView implements ViewInterface {
                     <?php
                 }
                 echo "</div>";
+
+        // new clone card
+        echo "<div class='card' style='max-width: 600px'>";
+        $this->render_fields(ClonedSite::PAGE, ClonedSite::$fields, 'Create a new clone');
+        $this->render_form(ClonedSite::PAGE);
+        echo "</div>";
+        // clone cards
+
     }
 
     public function clone_locale_field() {
@@ -190,7 +190,7 @@ class GeneralSettingsView implements ViewInterface {
     public function clone_subfolder_field() {
         ?>
             <div style="display: flex; align-items: center">
-                <span style="background-color: #e7e7e7; border: 1px solid #8c8f94; border-radius: 4px 0 0 4px; padding: 0 8px; line-height: 2"><?php echo esc_html(site_url() . '/'); ?></span>
+                <span style="background-color: #e7e7e7; border: 1px solid #8c8f94; border-radius: 4px 0 0 4px; padding: 0 8px; line-height: 2"><?php echo esc_html(Functions::get_root_domain() . '/'); ?></span>
                 <input placeholder="..." type="text" name="clonable_clone_subfolder"
                     style="max-width: 75px; margin-left: 0; border-left: none; border-radius: 0 4px 4px 0"/>
             </div>

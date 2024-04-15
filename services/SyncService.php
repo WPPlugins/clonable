@@ -2,6 +2,7 @@
 
 namespace Clonable\Services;
 
+use Clonable\Helpers\Functions;
 use Clonable\Helpers\Json;
 use Clonable\Helpers\Locales;
 use Clonable\Models\LanguageTag;
@@ -11,7 +12,7 @@ use stdClass;
 
 class SyncService {
     public function sync_site() {
-        $url_parts = wp_parse_url(get_home_url());
+        $url_parts = wp_parse_url(Functions::get_root_domain());
         $domain = str_replace('www.', '', $url_parts['host']);
 
         $site_response = ApiService::get_site($domain);

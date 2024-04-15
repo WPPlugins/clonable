@@ -4,7 +4,7 @@ Tags: översättningar, översätta, flerspråkig, clonable, seo, hreflang, unde
 Requires at least: 5.0
 Tested up to: 6.4.2
 Requires PHP: 7.0
-Stable tag: 2.1.10
+Stable tag: 2.1.11
 License: GPL v2 or later
 
 Översätt och underhåll dina flerspråkiga webbplatser på ett smidigt sätt. Snabba upp och förenkla din internationalisering med Clonable.
@@ -31,6 +31,9 @@ automatiskt synkroniseras med din WordPress-installation.
 Om inställningarna inte har synkroniserats korrekt kan du göra detta manuellt genom att trycka på knappen "Synkronisera med Clonable" på sidan för allmänna inställningar i insticksprogrammet.
 
 == Changelog ==
+v2.1.11
+Stöd för site_url och home_url med en underkatalog.
+
 v2.1.10
 Prestandaförbättringar för admin-gränssnittet.
 

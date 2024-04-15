@@ -79,4 +79,29 @@ class Functions {
 
         return count($debug_header) > 0;
     }
+
+    /**
+     * Get the scheme + domain of the website without the path.
+     * get_site_url or get_home_url can return an url with a path.
+     * this function makes sure this path is never included.
+     *
+     * @param string|null $url input url the get the domain from
+     * @return string
+     */
+    public static function get_root_domain($url = null) {
+        $full_url = $url ?? get_site_url();
+        $url_parts = parse_url($full_url);
+
+        // if the url parts can be parsed, create a new url
+        if ($url_parts !== false) {
+            return $url_parts['scheme'] . "://" . $url_parts['host'];
+        }
+
+        // if the input url is null, we can retry it with the home url
+        if ($url === null) {
+            return self::get_root_domain(get_home_url());
+        }
+
+        return $full_url; // use this as back-up if no url can be constructed
+    }
 }
