@@ -78,7 +78,7 @@ class SubfolderService {
         if ($is_clonable_page) {
             $headers = getallheaders();
             $request_method = $server_data['REQUEST_METHOD'];
-            $request_url = get_site_url() . $request_path;
+            $request_url = Functions::get_root_domain() . $request_path;
             $post_body = $this->retrieve_body_content($server_data['CONTENT_TYPE'] ?? null);
             $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
 
