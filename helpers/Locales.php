@@ -30,11 +30,9 @@ class Locales {
         // most likely but this would be nicer is the correct language code was chosen.
         $mapped_locales = array();
         foreach (ApiService::get_locales() as $locale) {
-            if (preg_match('~^\w* \((.*)\)$~', $locale['display_name'], $matches)) {
+            if (preg_match('~^\X* \((.*)\)$~', $locale['display_name'], $matches)) {
                 $locale['display_country'] = $matches[1];
-                if (!in_array($locale['display_country'], array_column($mapped_locales, 'display_country'))) {
-                    $mapped_locales[] = $locale;
-                }
+                $mapped_locales[] = $locale;
             }
         }
         return $mapped_locales;

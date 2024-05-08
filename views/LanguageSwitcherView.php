@@ -63,7 +63,6 @@ class LanguageSwitcherView implements ViewInterface {
     }
 
     public function languages_field() {
-        Locales::filter_regions();
         $option = Session::old('clonable_langswitch_data');
         if (isset($_SERVER)) {
             $server_data = wp_unslash($_SERVER);
