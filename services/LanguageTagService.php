@@ -12,7 +12,7 @@ class LanguageTagService {
         try {
             $tags = $this->clonable_get_all_language_tags();
         } catch (Throwable $exception) {
-            error_log('Error while getting language tag data: ' . $exception->getMessage());
+            error_log('Error while getting language tag data: ' . $exception->getMessage() . " || " . $exception->getTraceAsString());
             $tags = [];
         }
 
@@ -140,17 +140,6 @@ class LanguageTagService {
      * @return array
      */
     private function clonable_translate_hrefs($urls) {
-        $debounce_counter = get_option("clonable_debounce_counter");
-        // if debounceCounter is null or 0, then there were no error requests, and you shouldn't debounce
-        if ($debounce_counter !== false && $debounce_counter !== 0) {
-            $sample = 100; // default 9/100
-            $sample -= $debounce_counter; // subtract debounceCounter from request chance percentage
-            $should_debounce = rand(1, $sample);
-            if ($should_debounce < 9) { // default debounce rate of 9% with a sample=100 and a maximum of 90% with sample=10
-                return $urls;
-            }
-        }
-
         try {
             $transient_key = "clonable_url_translations_" . substr(hash("sha256", json_encode($urls)), 0, 16);
             $cached_response = get_transient($transient_key);
@@ -158,6 +147,16 @@ class LanguageTagService {
             // check if cache is empty/expired, or random cache refresh chance hits,
             // if one of these conditions fulfills, the cache gets filled with new data
             if ($cached_response === false) {
+                $debounce_counter = intval(get_option("clonable_debounce_counter", 0));
+                // if debounceCounter is null or 0, then there were no error requests, and you shouldn't debounce
+                if ($debounce_counter !== 0) {
+                    $sample = 100; // default 9/100
+                    $sample -= $debounce_counter; // subtract debounceCounter from request chance percentage
+                    $should_debounce = rand(1, $sample);
+                    if ($should_debounce < 9) { // default debounce rate of 9% with a sample=100 and a maximum of 90% with sample=10
+                        return $urls;
+                    }
+                }
                 $cached_response = $this->clonable_get_translated_urls($urls);
                 if (empty($cached_response)) {
                     $this->clonable_handle_debounce_counter(true);
@@ -181,6 +180,8 @@ class LanguageTagService {
         if ($debounce_counter === false) {
             add_option('clonable_debounce_counter', 0);
             $debounce_counter = 0;
+        } else {
+            $debounce_counter = intval($debounce_counter);
         }
 
         if ($increment) {

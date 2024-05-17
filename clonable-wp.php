@@ -4,12 +4,12 @@
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
 Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
-Version: 2.1.13
+Version: 2.1.14
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
 Requires PHP: 7.0
-Tested up to: 6.4.2
+Tested up to: 6.5.3
 */
 
 // If this file is called directly, abort.
@@ -96,7 +96,7 @@ include_once "services/modules/DataPanelModule.php";
 include_once "services/modules/ProductImporterModule.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.1.13');
+define('CLONABLE_VERSION', '2.1.14');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
