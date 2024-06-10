@@ -37,4 +37,14 @@ class Locales {
         }
         return $mapped_locales;
     }
+
+    /**
+     * Return a list of hardcodes locales as the locales API would return.
+     *
+     * Was added for performance improvement.
+     * @return array
+     */
+    public static function get_all() {
+        return include 'clonable-locales-list.php';
+    }
 }

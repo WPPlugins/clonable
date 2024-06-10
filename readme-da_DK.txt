@@ -2,9 +2,9 @@
 Contributors: clonable
 Tags: oversættelser, oversæt, flersproget, clonable, seo, hreflang, undermappe, oversættelse
 Requires at least: 5.0
-Tested up to: 6.5.3
+Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.14
+Stable tag: 2.1.15
 License: GPL v2 or later
 
 Oversæt og vedligehold problemfrit dine flersprogede hjemmesider. Fremskynd og forenkl din internationalisering med Clonable.
@@ -31,6 +31,9 @@ automatisk synkronisere med din WordPress-installation.
 Hvis indstillingerne ikke er synkroniseret korrekt, kan du gøre det manuelt ved at trykke på knappen 'Synkroniser med Clonable' på siden med de generelle indstillinger i pluginet.
 
 == Changelog ==
+v2.1.15
+Forbedringer af ydeevnen for API-kommunikation
+
 v2.1.14
 Bugfix: Fix af debounce-algoritme
 Bumped testet op til version

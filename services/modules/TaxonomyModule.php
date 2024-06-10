@@ -56,6 +56,10 @@ class TaxonomyModule {
         $taxonomy = register_taxonomy(ClonableConfig::WOOCOMMERCE_TAXONOMY, ['product'], $args);
         foreach (ClonableConfig::get_clones() as $clone) {
             $name = Locales::get_display_name($clone['lang_code']);
+            if (term_exists($name, ClonableConfig::WOOCOMMERCE_TAXONOMY)) {
+                continue;
+            }
+
             // create a term for each clone, terms are identified by their slug.
             wp_insert_term(sprintf("Excluded from %s", $name), $taxonomy->name, array(
                 'description' => "This product is not available for $name.",
@@ -67,10 +71,12 @@ class TaxonomyModule {
         $site = ClonableConfig::get_site();
         if ($site != null) {
             $name = Locales::get_display_name($site->get_locale());
-            wp_insert_term(sprintf("Excluded from %s", $name), $taxonomy->name, array(
-                'description' => "This is the original shop, this product is not available for $name.",
-                'slug'        => sprintf(ClonableConfig::WOOCOMMERCE_QUERY_ID, $site->get_id()),
-            ));
+            if (!term_exists($name, ClonableConfig::WOOCOMMERCE_TAXONOMY)) {
+                wp_insert_term(sprintf("Excluded from %s", $name), $taxonomy->name, array(
+                    'description' => "This is the original shop, this product is not available for $name.",
+                    'slug'        => sprintf(ClonableConfig::WOOCOMMERCE_QUERY_ID, $site->get_id()),
+                ));
+            }
         }
     }
 }

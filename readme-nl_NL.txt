@@ -2,9 +2,9 @@
 Contributors: clonable
 Tags: vertalingen, vertalen, meertalig, clonable, seo, hreflang, submap, vertaling
 Requires at least: 5.0
-Tested up to: 6.5.3
+Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.14
+Stable tag: 2.1.15
 License: GPL v2 or later
 
 Vertaal en onderhoud uw meertalige websites naadloos. Versnel en vereenvoudig uw internationalisatie met Clonable.
@@ -31,6 +31,9 @@ automatisch gesynchroniseerd met je WordPress installatie.
 Wanneer de instellingen niet correct gesynchroniseerd zijn, kun je dit handmatig doen door op de 'Synchroniseer met Clonable' knop te klikken op de algemene instellingen pagina van de plugin.
 
 == Changelog ==
+v2.1.15
+Prestatieverbeteringen voor API-communicatie
+
 v2.1.14
 Bugfix: Debounce algoritme fix
 Getest naar versie

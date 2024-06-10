@@ -2,6 +2,7 @@
 
 namespace Clonable\Services;
 
+use Clonable\Helpers\Locales;
 use Clonable\Objects\ApiResponse;
 use Clonable\Objects\ClonableConfig;
 use Exception;
@@ -105,30 +106,7 @@ class ApiService {
      * @return array
      */
     public static function get_locales() {
-        $locales = get_transient('clonable_available_locales');
-        $error = ($locales['message'] ?? null);
-        if ($locales === false || $error != null) {
-            try {
-                $api_key = self::resolve_key();
-                $response = self::make_request("/locales", $api_key);
-                set_transient('clonable_available_locales', $response, 86400);
-                return $response;
-            } catch (Exception $exception) {
-                error_log("[Clonable] Error while retrieving the languages from Clonable: " . $exception->getMessage());
-                // if by any chance an error occurs, at least return some locales so the entire plugin isn't unusable.
-                return [
-                    // phpcs:disable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
-                    [ "locale" => "nl_NL", "display_name" => "Dutch (Netherlands)", "region" => "NL" ],
-                    [ "locale" => "en_GB", "display_name" => "English (United Kingdom)", "region" => "GB" ],
-                    [ "locale" => "de_DE", "display_name" => "German (Germany)", "region" => "DE" ],
-                    [ "locale" => "fr_FR", "display_name" => "French (France)", "region" => "FR "],
-                    [ "locale" => "es_ES", "display_name" => "Spanish (Spain)", "region" => "ES" ],
-                    // phpcs:enable WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
-                ];
-            }
-        } else {
-            return $locales;
-        }
+        return Locales::get_all();
     }
 
     /**

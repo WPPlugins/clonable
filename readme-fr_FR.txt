@@ -2,9 +2,9 @@
 Contributors : clonable
 Tags : traductions, traduire, multilingue, clonable, seo, hreflang, sous-dossier, traduction
 Requires at least: 5.0
-Tested up to: 6.5.3
+Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.14
+Stable tag: 2.1.15
 License: GPL v2 or later
 
 Traduisez et maintenez vos sites Web multilingues en toute transparence. Accélérez et simplifiez votre internationalisation avec Clonable.
@@ -31,6 +31,9 @@ synchroniseront automatiquement avec votre installation WordPress.
 Si les paramètres ne sont pas synchronisés correctement, vous pouvez le faire manuellement en cliquant sur le bouton 'Sync with Clonable' sur la page des paramètres généraux du plugin.
 
 == Changelog ==
+v2.1.15
+Amélioration des performances pour la communication avec l'API
+
 v2.1.14
 Bugfix : Correction de l'algorithme Debounce
 Mise à jour de la version testée
