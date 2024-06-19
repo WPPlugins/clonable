@@ -4,7 +4,7 @@ Tags: translations, translate, multilingual, clonable, seo, hreflang, subfolder,
 Requires at least: 5.0
 Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.15
+Stable tag: 2.1.16
 License: GPL v2 or later
 
 Seamlessly translate and maintain your multilingual websites. Speed up and simplify your internationalisation with Clonable.
@@ -31,6 +31,11 @@ automatically synchronise with your WordPress installation.
 When settings have not synchronised correctly, you can do this manually by hitting the 'Sync with Clonable' button on the general settings page of the plugin.
 
 == Changelog ==
+v2.1.16
+Better default values for Clonable options.
+Added option to get the locale of the clones using the WordPress get_locale() function.
+Bugfix: Disabled proxy loop for sites with multiple subfolders.
+
 v2.1.15
 Performance improvements for API communication
 

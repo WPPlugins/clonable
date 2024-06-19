@@ -4,7 +4,7 @@ Tags: Übersetzungen, übersetzen, mehrsprachig, clonable, seo, hreflang, subfol
 Requires at least: 5.0
 Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.15
+Stable tag: 2.1.16
 License: GPL v2 or later
 
 Übersetzen und pflegen Sie nahtlos Ihre mehrsprachigen Websites. Beschleunigen und vereinfachen Sie Ihre Internationalisierung mit Clonable.
@@ -31,6 +31,11 @@ automatisch mit Ihrer WordPress-Installation synchronisiert.
 Wenn die Einstellungen nicht korrekt synchronisiert wurden, können Sie dies manuell tun, indem Sie die Schaltfläche "Mit Clonable synchronisieren" auf der allgemeinen Einstellungsseite des Plugins anklicken.
 
 == Changelog ==
+v2.1.16
+Bessere Standardwerte für Clonable-Optionen.
+Option zum Abrufen des Gebietsschemas der Klone mit der WordPress-Funktion get_locale() hinzugefügt.
+Bugfix: Deaktivierte Proxy-Schleife für Websites mit mehreren Unterordnern.
+
 v2.1.15
 Leistungsverbesserungen für die API-Kommunikation
 

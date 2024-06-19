@@ -4,7 +4,7 @@ Tags: oversettelser, oversette, flerspråklig, clonable, seo, hreflang, undermap
 Requires at least: 5.0
 Tested up to: 6.5.4
 Requires PHP: 7.0
-Stable tag: 2.1.15
+Stable tag: 2.1.16
 License: GPL v2 or later
 
 Sømløs oversettelse og vedlikehold av flerspråklige nettsteder. Gjør internasjonaliseringen raskere og enklere med Clonable.
@@ -31,6 +31,11 @@ automatisk synkroniseres med WordPress-installasjonen din.
 Hvis innstillingene ikke er synkronisert korrekt, kan du gjøre dette manuelt ved å trykke på knappen "Synkroniser med Clonable" på siden for generelle innstillinger i plugin-modulen.
 
 == Changelog ==
+v2.1.16
+Bedre standardverdier for klonbare alternativer.
+Lagt til mulighet for å få lokaliteten til klonene ved hjelp av WordPress get_locale()-funksjonen.
+Feilretting: Deaktivert proxy-loop for nettsteder med flere undermapper.
+
 v2.1.15
 Forbedret ytelse for API-kommunikasjon
 

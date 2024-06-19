@@ -64,7 +64,7 @@ class LanguageTagService {
             ];
         }
 
-        $translate_all_urls = get_option('clonable_langtag_switch') == 'on';
+        $translate_all_urls = get_option('clonable_langtag_switch', 'off') == 'on';
         if (isset($data->clones)) {
             foreach ($data->clones as $clone) {
                 $translate_clone_url = ($clone->translate_urls ?? false);

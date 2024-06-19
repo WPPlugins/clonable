@@ -56,7 +56,8 @@ class SubfolderService {
         $languages = $this->get_subfolder_languages();
         $is_clonable_page = false;
         $request_path = $server_data['REQUEST_URI'];
-        if ($request_path == null) {
+
+        if ($request_path == null || !empty($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'])) {
             return;
         }
 

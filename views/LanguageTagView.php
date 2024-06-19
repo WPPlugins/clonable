@@ -24,9 +24,8 @@ class LanguageTagView implements ViewInterface {
                 Clonable Dashboard. For more information, click <a href="https://kb.clonable.net/">here</a>.</p>';
     }
 
-
     public function clonable_langtag_data_field() {
-        $option = Session::old('clonable_langtag_data');
+        $option = Session::old('clonable_langtag_data', 'off');
         ?>
             <p>In the table below you can add your language tags. There are a few rules for adding the language tags:</p>
             <ul>
