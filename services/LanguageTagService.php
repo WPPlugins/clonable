@@ -9,6 +9,10 @@ use Throwable;
 
 class LanguageTagService {
     public function clonable_echo_language_tags() {
+        if (get_option('clonable_language_tag_service_enabled', 'on') !== 'on') {
+            return;
+        }
+
         try {
             $tags = $this->clonable_get_all_language_tags();
         } catch (Throwable $exception) {

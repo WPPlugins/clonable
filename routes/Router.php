@@ -2,11 +2,12 @@
 
 namespace Clonable\Routes;
 
-use Clonable\Controllers\GeneralSettingController;
+use Clonable\Controllers\SettingController;
 use Clonable\Controllers\LandingPageController;
 use Clonable\Controllers\LanguageSwitcherController;
 use Clonable\Controllers\LanguageTagController;
 use Clonable\Controllers\WooCommerceController;
+use Clonable\Controllers\DashboardController;
 use Clonable\MiddlewareHandler;
 use Clonable\Traits\WooCommerceCheck;
 
@@ -57,9 +58,9 @@ class Router {
             ],
         ];
 
-        $routes['general'] = [
-            'name' => 'General settings',
-            'controller' => GeneralSettingController::class,
+        $routes['dashboard'] = [
+            'name' => 'Dashboard',
+            'controller' => DashboardController::class,
             'type' => $this::PAGE_TYPE_TAB,
             'middleware' => ['auth'],
         ];
@@ -87,6 +88,13 @@ class Router {
             'middleware' => ['auth', 'cloned_site', 'woocommerce'],
         ];
 
+        $routes['settings'] = [
+            'name' => 'Settings',
+            'controller' => SettingController::class,
+            'type' => $this::PAGE_TYPE_TAB,
+            'middleware' => ['auth'],
+        ];
+
         $this->routes = $routes;
     }
 
@@ -94,7 +102,7 @@ class Router {
         if (!$this->api_key_set()) {
             return "setup";
         } else {
-            return "general";
+            return "dashboard";
         }
     }
 

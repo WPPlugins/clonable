@@ -8,6 +8,10 @@ class LocaleService {
     private $locales = [];
 
     public function __construct() {
+        if (get_option('clonable_locale_service_enabled', 'on') !== 'on') {
+            return;
+        }
+
         $response = get_option("clonable_site");
         if (empty($response)) {
             return;

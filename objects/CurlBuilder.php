@@ -19,8 +19,8 @@ class CurlBuilder {
         return $this;
     }
 
-    public function set_standard_headers($site_url) {
-        curl_setopt($this->curl, CURLOPT_TIMEOUT, 30);
+    public function set_standard_headers($site_url, $max_timeout = 15) {
+        curl_setopt($this->curl, CURLOPT_TIMEOUT, $max_timeout);
         curl_setopt($this->curl, CURLOPT_DNS_USE_GLOBAL_CACHE, false);
         curl_setopt($this->curl, CURLOPT_RETURNTRANSFER, true);           // get body response
         curl_setopt($this->curl, CURLOPT_HEADER, true);                   // get header response

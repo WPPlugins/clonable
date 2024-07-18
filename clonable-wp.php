@@ -4,7 +4,7 @@
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
 Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
-Version: 2.1.16
+Version: 2.2.0
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -36,6 +36,7 @@ include_once "models/LanguageTag.php";
 include_once "models/Site.php";
 include_once "models/ApiKey.php";
 include_once "models/ClonedSite.php";
+include_once "models/Settings.php";
 
 // custom objects
 include_once "objects/CurlBuilder.php";
@@ -44,22 +45,25 @@ include_once "objects/ApiResponse.php";
 include_once "objects/ExcludedProductTerm.php";
 include_once "objects/ClonableConfig.php";
 include_once "objects/Notification.php";
+include_once "objects/CircuitBreaker.php";
 
 // include views
 include_once "views/Layout.php";
 include_once "views/ViewInterface.php";
+include_once "views/DashboardView.php";
 include_once "views/LanguageSwitcherView.php";
 include_once "views/LanguageTagView.php";
 include_once "views/WoocommerceView.php";
-include_once "views/GeneralSettingsView.php";
+include_once "views/SettingsView.php";
 include_once "views/OnboardingView.php";
 
 // include controllers
 include_once "controllers/Controller.php";
+include_once "controllers/DashboardController.php";
 include_once "controllers/WoocommerceController.php";
 include_once "controllers/LanguageTagController.php";
 include_once "controllers/LanguageSwitcherController.php";
-include_once "controllers/GeneralSettingController.php";
+include_once "controllers/SettingController.php";
 include_once "controllers/LandingPageController.php";
 
 // include helper classes
@@ -97,7 +101,7 @@ include_once "services/modules/DataPanelModule.php";
 include_once "services/modules/ProductImporterModule.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.1.16');
+define('CLONABLE_VERSION', '2.2.0');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);

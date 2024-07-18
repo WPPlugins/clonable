@@ -7,24 +7,24 @@ use Clonable\Models\Site;
 use Clonable\Services\ApiService;
 use Clonable\Services\SyncService;
 use Clonable\Traits\Validation;
-use Clonable\Traits\WooCommerceCheck;
-use Clonable\Views\GeneralSettingsView;
+use Clonable\Views\DashboardView;
 
-class GeneralSettingController extends Controller {
+class DashboardController extends Controller
+{
     use Validation;
     //<editor-fold desc="Singleton pattern">
     private static $instance = null;
 
     public static function get_instance() {
         if (self::$instance == null) {
-            self::$instance = new GeneralSettingController();
+            self::$instance = new DashboardController();
         }
         return self::$instance;
     }
 
     private function __construct() {
         // Keep constructor private
-        $this->view = new GeneralSettingsView();
+        $this->view = new DashboardView();
     }
     //</editor-fold>
 

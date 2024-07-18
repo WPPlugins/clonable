@@ -1,10 +1,10 @@
 === Clonable - Translate Woocommerce / WordPress website. Multilingual in 5 minutes. ===
 Contributors: clonable
-Tags: translations, translate, multilingual, clonable, seo, hreflang, subfolder, translation
+Tags: translations, translate, multilingual, clonable, seo
 Requires at least: 5.0
-Tested up to: 6.5.4
-Requires PHP: 7.0
-Stable tag: 2.1.16
+Tested up to: 6.6
+Requires PHP: 7.2
+Stable tag: 2.2.0
 License: GPL v2 or later
 
 Seamlessly translate and maintain your multilingual websites. Speed up and simplify your internationalisation with Clonable.
@@ -31,6 +31,11 @@ automatically synchronise with your WordPress installation.
 When settings have not synchronised correctly, you can do this manually by hitting the 'Sync with Clonable' button on the general settings page of the plugin.
 
 == Changelog ==
+v2.2.0
+Added support for WordPress 6.6 and bumped the minimum version for PHP.
+Added circuit breaker for subfolder communication with Clonable.
+Added settings window for enabling and disabling specific services.
+
 v2.1.16
 Better default values for Clonable options.
 Added option to get the locale of the clones using the WordPress get_locale() function.

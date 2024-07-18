@@ -10,7 +10,7 @@ use Clonable\Services\ApiService;
 use Clonable\Traits\Forms;
 use Clonable\Helpers\Locales;
 
-class GeneralSettingsView implements ViewInterface {
+class DashboardView implements ViewInterface {
     use Forms;
 
     public function render() {

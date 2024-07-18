@@ -6,6 +6,9 @@ use Clonable\Objects\ClonableConfig;
 
 class AllowedHostsService {
     public function __construct() {
+        if (get_option('clonable_allowed_hosts_enabled', 'on') !== 'on') {
+            return;
+        }
         add_filter('allowed_redirect_hosts', [$this, 'add_allowed_hosts'], 10, 2);
     }
 

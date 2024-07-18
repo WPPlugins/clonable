@@ -4,12 +4,19 @@ namespace Clonable\Services;
 
 use Clonable\Helpers\Functions;
 use Clonable\Models\Site;
+use Clonable\Objects\CircuitBreaker;
 use Clonable\Objects\CurlBuilder;
 use Clonable\Objects\ClonableResponse;
 use Exception;
 
 class SubfolderService {
+    private $circuit_breaker;
+
     public function __construct() {
+        if (get_option('clonable_subfolder_service_enabled', 'on') !== 'on') {
+            return;
+        }
+
         $languages = $this->get_subfolder_languages();
         if (empty($languages) && !is_admin()) {
             // just even bother with trying hook registration when there are no subfolder clones.
@@ -17,6 +24,7 @@ class SubfolderService {
             return;
         }
 
+        $this->circuit_breaker = new CircuitBreaker();
         add_filter('woocommerce_get_script_data', [$this, 'setup_subfolder_script_data'], 1, 2);
         add_action('plugins_loaded', array($this, 'subfolder_request_intercept'), 2);
     }
@@ -77,13 +85,27 @@ class SubfolderService {
         }
 
         if ($is_clonable_page) {
+            // Check the circuit breaker before actually sending the request to Clonable
+            if ($this->circuit_breaker->isOpen()) {
+                $this->circuit_breaker_response();
+                // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+                exit;
+            }
+
             $headers = getallheaders();
             $request_method = $server_data['REQUEST_METHOD'];
             $request_url = Functions::get_root_domain() . $request_path;
             $post_body = $this->retrieve_body_content($server_data['CONTENT_TYPE'] ?? null);
             $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
 
-            // Send status code
+            $this->circuit_breaker->handle($clonable_response->get_code() < 500);
+            if ($this->circuit_breaker->isOpen()) {
+                $this->circuit_breaker_response();
+                // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+                exit; // exit current script, otherwise the page gets loaded twice at the bottom of the page
+            }
+
+            // Set status code
             status_header($clonable_response->get_code());
 
             // Forward headers, except those that can cause issues
@@ -114,6 +136,17 @@ class SubfolderService {
         }
         // Don't need an else or return.
         // If it's not a custom route or the server parameters cannot be gotten, then use the standard response of the request.
+    }
+
+    private function circuit_breaker_response() {
+        status_header(504);
+        echo '<h1>Bad Gateway</h1><br/>';
+        echo '<p>The server, while acting as a gateway or proxy, did not get a response in time from the upstream server that it needed in order to complete the request.</p>';
+        if (Functions::can_log_sensitive()) {
+            echo "<br/>";
+            echo "<h2>Admin only:</h2>";
+            $this->circuit_breaker->debug();
+        }
     }
 
     /**
@@ -171,14 +204,17 @@ class SubfolderService {
         }
 
         try {
+            $max_timeout = get_option('clonable_max_proxy_timeout', 15);
             $site_url = str_replace(array('https://', 'http://'), '', Functions::get_root_domain());
             $curl = $curl_builder
                 ->set_request_type($request_type)
-                ->set_standard_headers($site_url)
+                ->set_standard_headers($site_url, $max_timeout)
                 ->set_header_response($headers)
                 ->set_http_headers($request_headers)
                 ->build();
         } catch (Exception $e) {
+            curl_close($curl_builder->build());
+
             error_log("Clonable failed to forward the request: {$e->getMessage()}");
             $message = 'An error occurred. Please check the server logs.<br/>';
             if (Functions::can_log_sensitive()) {
@@ -203,7 +239,7 @@ class SubfolderService {
             if (Functions::can_log_sensitive()) {
                 $message .= $error;
             }
-            return new ClonableResponse($message, $headers, 500);
+            return new ClonableResponse($message, $headers ?? [], 504);
         }
 
         $status_code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
