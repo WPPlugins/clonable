@@ -65,7 +65,7 @@ class SubfolderService {
         $is_clonable_page = false;
         $request_path = $server_data['REQUEST_URI'];
 
-        if ($request_path == null || !empty($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'])) {
+        if ($request_path == null || $request_path == '/' || !empty($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'])) {
             return;
         }
 
@@ -98,7 +98,7 @@ class SubfolderService {
             $post_body = $this->retrieve_body_content($server_data['CONTENT_TYPE'] ?? null);
             $clonable_response = $this->make_curl_request($request_url, $headers, $request_method, $post_body);
 
-            $this->circuit_breaker->handle($clonable_response->get_code() < 500);
+            $this->circuit_breaker->handle(!$clonable_response->is_connection_error());
             if ($this->circuit_breaker->isOpen()) {
                 $this->circuit_breaker_response();
                 // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -225,7 +225,7 @@ class SubfolderService {
                 // maybe the previous error helps with solving more complex problems.
                 $message .= "<pre>" . esc_html(print_r($e->getPrevious(), true)) . "</pre>";
             }
-            return new ClonableResponse($message, array(), 500);
+            return new ClonableResponse($message, array(), 500, true);
         }
 
         // Send the request to Clonable
@@ -239,7 +239,7 @@ class SubfolderService {
             if (Functions::can_log_sensitive()) {
                 $message .= $error;
             }
-            return new ClonableResponse($message, $headers ?? [], 504);
+            return new ClonableResponse($message, $headers ?? [], 504, str_contains($error, 'timed out'));
         }
 
         $status_code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);

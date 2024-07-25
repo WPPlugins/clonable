@@ -4,7 +4,7 @@ Tags: oversættelser, oversæt, flersproget, clonable, seo
 Requires at least: 5.0
 Tested up to: 6.6
 Requires PHP: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPL v2 or later
 
 Oversæt og vedligehold problemfrit dine flersprogede hjemmesider. Fremskynd og forenkl din internationalisering med Clonable.
@@ -31,9 +31,12 @@ automatisk synkronisere med din WordPress-installation.
 Hvis indstillingerne ikke er synkroniseret korrekt, kan du gøre det manuelt ved at trykke på knappen 'Synkroniser med Clonable' på siden med de generelle indstillinger i pluginet.
 
 == Changelog ==
+v2.2.1
+Forbedringer af circuit breaker følsomhed.
+
 v2.2.0
 Tilføjet understøttelse af WordPress 6.6 og hævet minimumsversionen for PHP.
-Tilføjet afbryder til undermappekommunikation med Clonable.
+Tilføjet circuit breaker til undermappekommunikation med Clonable.
 Tilføjet indstillingsvindue til aktivering og deaktivering af specifikke tjenester.
 
 v2.1.16

@@ -9,11 +9,14 @@ class ClonableResponse {
     private $headers;
     /* @var integer $code */
     private $code;
+    /* @var boolean $is_error */
+    private $is_connection_error;
 
-    public function __construct($body, $headers, $code) {
+    public function __construct($body, $headers, $code, $is_connection_error = false) {
         $this->body = $body;
         $this->headers = $headers;
         $this->code = $code;
+        $this->is_connection_error = $is_connection_error;
     }
 
     /**
@@ -38,5 +41,14 @@ class ClonableResponse {
      */
     public function get_code() {
         return $this->code;
+    }
+
+    /**
+     * Returns true when there was a connection error within the cURL request.
+     * This makes more sense to check instead of the error code for the circuit breaker.
+     * @return bool|mixed
+     */
+    public function is_connection_error() {
+        return $this->is_connection_error;
     }
 }

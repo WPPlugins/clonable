@@ -23,7 +23,7 @@ class CircuitBreaker
      */
     public function isOpen()
     {
-        return get_Transient("clonable-circuit-breaker-open") !== false;
+        return get_transient("clonable-circuit-breaker-open") !== false;
     }
 
     /**
@@ -50,8 +50,8 @@ class CircuitBreaker
                 update_option('clonable-circuit-breaker-success-count', 0);
                 set_transient('clonable-circuit-breaker-open', true, self::TIME_WINDOW);
             } elseif ($this->success_count >= self::SUCCESS_RATE_THRESHOLD) {
-                update_option('clonable-circuit-breaker-success-count', false);
                 update_option('clonable-circuit-breaker-fail-count', 0);
+                delete_transient("clonable-circuit-breaker-open");
             }
         }
     }
