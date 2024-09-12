@@ -11,8 +11,11 @@ class OnboardingView implements ViewInterface {
 
     public function render() {
         Html::include_css("clonable.css");
+        Html::include_css("clonable-thumbnails.css");
         Html::include_alpine();
         $file = plugin_dir_url(__DIR__) . "images/clonable-full-logo.png";
+        $thumbnail = plugin_dir_url(__DIR__) . "images/configure-wordpress-thumbnail.png";
+
         ?>
         <div class="landing">
             <img src="<?php echo esc_url($file); ?>" class="logo" alt="Clonable logo with slogan"/>
@@ -33,6 +36,13 @@ class OnboardingView implements ViewInterface {
                         is totally free, and does not require any credit card information.
                     </p>
                     <a href="https://app.clonable.net/register" target="_blank" class="button button-clonable">Create your account</a>
+
+                    <div class="thumbnail-container-block">
+                        <a href="https://youtu.be/7FftYudccf4" target="_blank">
+                            <img src="<?php echo $thumbnail ?>" class="thumbnail small"
+                                 alt="Configure the language switcher thumbnail"/>
+                        </a>
+                    </div>
                 </div>
                 <div class="card" style="margin-left: 50px">
                     <div class="custom-arrow">

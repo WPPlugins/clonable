@@ -74,7 +74,7 @@ class LanguageTagController extends Controller {
             }
 
             // Check if valid langcode
-            if (!preg_match('/^[a-z]{2}-[a-z]{2}$/', $data->original->langcode)) {
+            if (!preg_match('/^[a-z]{2}(-[a-z]{2})?$/', $data->original->langcode)) {
                 add_settings_error('clonable_langtag_data', 'err_original_invalid_langcode', 'The original language code is invalid.');
                 return false;
             }
@@ -100,7 +100,7 @@ class LanguageTagController extends Controller {
                 }
 
                 // Check if valid langcode
-                if (!preg_match('/^[a-z]{2}-[a-z]{2}$/', $clone->langcode)) {
+                if (!preg_match('/^[a-z]{2}(-[a-z]{2})?$/', $clone->langcode)) {
                     add_settings_error('clonable_langtag_data', 'err_clone_invalid_langcode', "The language tag name of clone $clone->domain is invalid.");
                     return false;
                 }

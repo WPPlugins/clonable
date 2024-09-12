@@ -14,6 +14,7 @@ class LanguageSwitcherView implements ViewInterface {
     public function render() {
         Html::include_fomantic_dropdown();
         Html::include_alpine();
+        Html::include_css("clonable-thumbnails.css");
 
         $this->render_fields(LanguageSwitcher::PAGE, LanguageSwitcher::$fields, 'Language switcher Settings');
         $this->render_form(LanguageSwitcher::PAGE);
@@ -138,6 +139,18 @@ class LanguageSwitcherView implements ViewInterface {
     }
 
     public function enable_language_switcher_field() {
+        $file = plugin_dir_url(__DIR__) . "images/language-switcher-thumbnail.png";
+        ?>
+            <div class="thumbnail-container">
+                <a href="https://youtu.be/MteYDXdBkTw" target="_blank">
+                    <img src="<?php echo $file ?>" class="thumbnail"
+                         alt="Configure the language switcher thumbnail"/>
+                </a>
+                <p>Need help setting up the language switcher?</p>
+                <p>Watch our instruction video above!</p>
+            </div>
+        <?php
+
         $this->create_checkbox('clonable_enable_language_switcher');
     }
 }

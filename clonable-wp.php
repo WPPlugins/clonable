@@ -4,7 +4,7 @@
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
 Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
-Version: 2.2.1
+Version: 2.2.2
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -22,6 +22,7 @@ use Clonable\Services\AllowedHostsService;
 use Clonable\Services\ClonableWooCommerceService;
 use Clonable\Services\LanguageSwitcherService;
 use Clonable\Services\LanguageTagService;
+use Clonable\Services\ShortCodeService;
 use Clonable\Services\SubfolderService;
 
 // include traits
@@ -93,6 +94,7 @@ include_once "services/LanguageTagService.php";
 include_once "services/ClonableWooCommerceService.php";
 include_once "services/AllowedHostsService.php";
 include_once "services/LocaleService.php";
+include_once "services/ShortCodeService.php";
 
 // include service modules
 include_once "services/modules/ExclusionModule.php";
@@ -101,7 +103,7 @@ include_once "services/modules/DataPanelModule.php";
 include_once "services/modules/ProductImporterModule.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.2.1');
+define('CLONABLE_VERSION', '2.2.2');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
