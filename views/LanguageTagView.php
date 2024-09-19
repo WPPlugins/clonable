@@ -103,9 +103,17 @@ class LanguageTagView implements ViewInterface {
                                                 <div class="default text mt-0.5"></div>
                                                 <div class="menu">
                                                     <?php
+                                                    $added_locales = [];
                                                     foreach (ApiService::get_locales() as $language) {
                                                         $formatted = str_replace('_', '-', strtolower($language['locale']));
+                                                        $added_locales[] = $formatted;
                                                         echo "<div @click='languageTagData.data.clones[index].langcode = \"" . esc_attr($formatted) . "\"' class='item' data-value='" . esc_attr($formatted) . "'>" . esc_html($formatted) . "</div>";
+
+                                                        $lang_only = explode('_', $language['locale'])[0];
+                                                        if (!in_array($lang_only, $added_locales)) {
+                                                            $added_locales[] = $lang_only;
+                                                            echo "<div @click='languageTagData.data.original.langcode = \"" . esc_attr($lang_only) . "\"' class='item' data-value='" . esc_attr($lang_only) . "'>" . esc_html($lang_only) . "</div>";
+                                                        }
                                                     }
                                                     ?>
                                                 </div>
