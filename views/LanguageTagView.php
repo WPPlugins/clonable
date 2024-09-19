@@ -30,7 +30,7 @@ class LanguageTagView implements ViewInterface {
             <p>In the table below you can add your language tags. There are a few rules for adding the language tags:</p>
             <ul>
                 <li>1: Domain names should <span style="font-weight: bold">not</span> start with "https://".</li>
-                <li>2: Hreflang should follow local code format. For example: Belgium is "nl-be".</li>
+                <li>2: Hreflang should follow locale code format. For example: Belgium is "nl-be".</li>
                 <li>3: Subfolder fields should always end with a "/".</li>
                 <li>4: The first row in the table, is the language tag of your original site.</li>
                 <li>5: The domain field should <span style="font-weight: bold">not</span> include the subfolder of the clone.</li>
@@ -112,7 +112,7 @@ class LanguageTagView implements ViewInterface {
                                                         $lang_only = explode('_', $language['locale'])[0];
                                                         if (!in_array($lang_only, $added_locales)) {
                                                             $added_locales[] = $lang_only;
-                                                            echo "<div @click='languageTagData.data.original.langcode = \"" . esc_attr($lang_only) . "\"' class='item' data-value='" . esc_attr($lang_only) . "'>" . esc_html($lang_only) . "</div>";
+                                                            echo "<div @click='languageTagData.data.clones[index].langcode = \"" . esc_attr($lang_only) . "\"' class='item' data-value='" . esc_attr($lang_only) . "'>" . esc_html($lang_only) . "</div>";
                                                         }
                                                     }
                                                     ?>

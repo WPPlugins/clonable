@@ -4,7 +4,7 @@ Tags: vertalingen, vertalen, meertalig, clonable
 Requires at least: 5.0
 6.6.2
 Requires PHP: 7.2
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPL v2 or later
 
 Vertaal en onderhoud uw meertalige websites naadloos. Versnel en vereenvoudig uw internationalisatie met Clonable.
@@ -31,6 +31,9 @@ automatisch gesynchroniseerd met je WordPress installatie.
 Wanneer de instellingen niet correct gesynchroniseerd zijn, kun je dit handmatig doen door op de 'Synchroniseer met Clonable' knop te klikken op de algemene instellingen pagina van de plugin.
 
 == Changelog ==
+v2.2.4
+Bug met onjuiste opslaglocatie in taaltags opgelost.
+
 v2.2.3
 Probleem opgelost in de language tags van de clone instellingen
 
