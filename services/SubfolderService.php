@@ -12,6 +12,9 @@ use Exception;
 class SubfolderService {
     private $circuit_breaker;
 
+    private const SEMAPHORE_UPSTREAM = 62342001;
+    private const SEMAPHORE_UPSTREAM_QUEUE = 62342002;
+
     public function __construct() {
         if (get_option('clonable_subfolder_service_enabled', 'on') !== 'on') {
             return;
@@ -228,6 +231,24 @@ class SubfolderService {
             return new ClonableResponse($message, array(), 500, true);
         }
 
+        // Semaphore
+        if (function_exists("sem_get") && function_exists("sem_acquire") && function_exists("sem_release")) {
+            $std_limit = max(2, intval(get_option("clonable_max_upstream_requests", 4)));
+            $queue_limit = $std_limit + max(0, intval(get_option("clonable_max_upstream_queued", 2)));
+
+            $semaphore = sem_get(self::SEMAPHORE_UPSTREAM, $std_limit);
+            $semaphore_queue = sem_get(self::SEMAPHORE_UPSTREAM_QUEUE, $queue_limit);
+            if ($semaphore !== false) {
+                if (!sem_acquire($semaphore_queue, true)) {
+                    return new ClonableResponse("Server is busy. Please try again soon.", ['retry-after' => ['5'], 'location' => [$url]], 307, false);
+                }
+                sem_acquire($semaphore);
+            } else {
+                $semaphore = null;
+            }
+        }
+
+
         // Send the request to Clonable
         $response = curl_exec($curl);
         if ($response === false) {
@@ -238,6 +259,11 @@ class SubfolderService {
             $message = 'An error occurred. Please check the server logs.<br/>';
             if (Functions::can_log_sensitive()) {
                 $message .= $error;
+            }
+
+            if (isset($semaphore) && isset($semaphore_queue)) {
+                sem_release($semaphore);
+                sem_release($semaphore_queue);
             }
             return new ClonableResponse($message, $headers ?? [], 504, str_contains($error, 'timed out'));
         }
@@ -250,6 +276,10 @@ class SubfolderService {
             $body = gzdecode($body);
         }
 
+        if (isset($semaphore) && isset($semaphore_queue)) {
+            sem_release($semaphore);
+            sem_release($semaphore_queue);
+        }
         return new ClonableResponse($body, $headers, $status_code);
     }
 }

@@ -56,4 +56,36 @@ class SettingController extends Controller {
     public function clonable_language_tag_service_enabled_validate($input) {
         return $this->validate_checkbox($input,'clonable_language_tag_service_enabled');
     }
+
+    public function clonable_max_upstream_requests_validate($input) {
+        if (!$input) {
+            return null;
+        }
+
+        if (intval($input) < 2) {
+            add_settings_error('clonable_max_upstream_requests', 'err_invalid_value', 'The value has to be at least 2.');
+        }
+
+        if (intval($input) > 200) {
+            add_settings_error('clonable_max_upstream_requests', 'err_invalid_value', 'The value has to be at most 200.');
+        }
+
+        return $input;
+    }
+
+    public function clonable_max_upstream_queued_validate($input) {
+        if (!$input) {
+            return null;
+        }
+
+        if (intval($input) < 0) {
+            add_settings_error('clonable_max_upstream_queued', 'err_invalid_value', 'The value has to be at least 0.');
+        }
+
+        if (intval($input) > 200) {
+            add_settings_error('clonable_max_upstream_queued', 'err_invalid_value', 'The value has to be at most 200.');
+        }
+
+        return $input;
+    }
 }

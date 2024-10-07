@@ -57,4 +57,16 @@ class SettingsView implements ViewInterface {
         $this->create_checkbox('clonable_language_tag_service_enabled', $option);
         echo "(Add the language tags of the original website and the clones to the header of the page.)";
     }
+
+    public function max_upstream_requests_field() {
+        $option = max(2, intval(get_option('clonable_max_upstream_requests', 4)));
+        echo "<input name='clonable_max_upstream_requests' min='2' max='200' type='number' value='$option'/>";
+        echo "";
+    }
+
+    public function max_upstream_queued_field() {
+        $option = max(0, intval(get_option('clonable_max_upstream_queued', 2)));
+        echo "<input name='clonable_max_upstream_queued' min='0' max='200' type='number' value='$option'/>";
+        echo "";
+    }
 }
