@@ -57,6 +57,10 @@ class SettingController extends Controller {
         return $this->validate_checkbox($input,'clonable_language_tag_service_enabled');
     }
 
+    public function clonable_shortcode_service_enabled_validate($input) {
+        return $this->validate_checkbox($input,'clonable_shortcode_service_enabled');
+    }
+
     public function clonable_max_upstream_requests_validate($input) {
         if (!$input) {
             return null;

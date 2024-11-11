@@ -32,6 +32,12 @@ class Settings {
             "name" => "Enable language tag service",
             "setting" => "clonable_language_tag_service_enabled",
         ],
+        "clonable_shortcode_service_enabled" => [
+            "render" => "shortcode_service_enabled_field",
+            "name" => "Enable shortcode service",
+            "setting" => "clonable_shortcode_service_enabled",
+            "experimental" => true
+        ],
         "clonable_max_upstream_requests" => [
             "render" => "max_upstream_requests_field",
             "name" => "Maximum number of simultaneous upstream requests",

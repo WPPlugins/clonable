@@ -58,6 +58,11 @@ class SettingsView implements ViewInterface {
         echo "(Add the language tags of the original website and the clones to the header of the page.)";
     }
 
+    public function shortcode_service_enabled_field() {
+        $option = get_option('clonable_shortcode_service_enabled', 'off');
+        $this->create_checkbox('clonable_shortcode_service_enabled', $option);
+        echo "(Use shortcodes in WordPress to conditionally render blocks based on the locale of the clone)";
+    }
     public function max_upstream_requests_field() {
         $option = max(2, intval(get_option('clonable_max_upstream_requests', 4)));
         echo "<input name='clonable_max_upstream_requests' min='2' max='200' type='number' value='$option'/>";

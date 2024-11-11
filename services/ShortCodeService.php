@@ -4,6 +4,10 @@ namespace Clonable\Services;
 
 class ShortCodeService {
     public function __construct() {
+        if (get_option('clonable_shortcode_service_enabled', 'off') !== 'on') {
+            return;
+        }
+
         add_shortcode('not-clone', array( $this, 'not_clone'));
         add_shortcode('clone-only', array( $this, 'clone_only'));
     }

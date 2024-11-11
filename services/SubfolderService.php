@@ -43,8 +43,13 @@ class SubfolderService {
         $server_data = $_SERVER; // this fixes some linting rules
         if (isset($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER']) && $params !== false) {
             foreach ($params as $key => $value) {
+                $subfolder = rtrim($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'],  '/');
                 if ($key === 'wc_ajax_url') {
-                    $params[$key] = rtrim($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'],  '/') . $value;
+                    $params[$key] = $subfolder . $value;
+                }
+
+                if ($key === 'ajax_url' && !Functions::str_starts_with("$subfolder/", $params[$key])) {
+                    $params[$key] = $subfolder . $value;
                 }
             }
         }

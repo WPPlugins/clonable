@@ -69,7 +69,8 @@ trait Forms {
             $hide_field = (isset($field['hidden']) && $field['hidden']);
             $extra_arguments = array('class' => (($hide_field) ? 'hidden' : ''));
             $description = ($field['description'] ?? null);
-            add_settings_field($id, $this->render_title($field["name"], $description), array($this, $callback), $page, $section, $extra_arguments);
+            $experimental = ($field['experimental'] ?? false);
+            add_settings_field($id, $this->render_title($field["name"], $description, $experimental), array($this, $callback), $page, $section, $extra_arguments);
         }
     }
 
@@ -79,15 +80,20 @@ trait Forms {
      * @param $description string|null an optional description for the field
      * @return string returns the html of the title.
      */
-    public function render_title($name, $description) {
+    public function render_title($name, $description, $experimental = false) {
+        $name_addition = '';
+        if ($experimental) {
+            $name_addition = '&nbsp;<span style="color: red">(Experimental)</span>';
+        }
+
         if ($description != null) {
             $info_mark = "<div class='clonable-info-wrapper'> 
                 <span class='clonable-info-description'>$description</span>
                 <span class='dashicons dashicons-info clonable-info-mark'></span>
             </div>";
-            return "<div class='clonable-setting-title'>" . $name . $info_mark . "</div>";
+            return "<div class='clonable-setting-title'>" . $name . $name_addition . $info_mark . "</div>";
         }
-        return $name;
+        return $name . $name_addition;
     }
 
     /**
