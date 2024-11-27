@@ -3,7 +3,21 @@
 namespace Clonable\Helpers;
 
 class Functions {
+    /**
+     * @param string $haystack
+     * @param string|array $needle
+     * @return bool
+     */
     public static function str_starts_with($haystack, $needle) {
+        if (is_array($needle)) {
+            foreach ($needle as $n) {
+                if (self::str_starts_with($haystack, $n)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         if ($haystack === null || $needle === null) {
             return false;
         }

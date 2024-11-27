@@ -3,6 +3,7 @@
 namespace Clonable\Services;
 
 use Clonable\Helpers\Functions;
+use Clonable\Models\Site;
 use Clonable\Objects\ClonableConfig;
 use Exception;
 use Throwable;
@@ -10,6 +11,12 @@ use Throwable;
 class LanguageTagService {
     public function clonable_echo_language_tags() {
         if (get_option('clonable_language_tag_service_enabled', 'on') !== 'on') {
+            return;
+        }
+
+        $path = $_SERVER["REQUEST_URI"] ?? '/';
+        if (Functions::str_starts_with($path, $this->external_subfolders())) {
+            // Do not generate language tags when on external subfolders.
             return;
         }
 
@@ -30,6 +37,16 @@ class LanguageTagService {
         } catch (Throwable $exception) {
             error_log("[Clonable] Error while rendering language tags: {$exception->getMessage()}");
         }
+    }
+
+    private function external_subfolders()
+    {
+        $response = get_option("clonable_site");
+        if (empty($response)) {
+            return array();
+        }
+        $site = new Site($response);
+        return $site->external_subfolders();
     }
 
     private function clonable_get_all_language_tags() {

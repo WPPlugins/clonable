@@ -94,4 +94,12 @@ class Site {
 
         return 'https://' . $prefix . $clone['domain'] . $clone['subfolder_clone'];
     }
+
+    public function external_subfolders()
+    {
+        if (isset($this->site["external_subfolders"])) {
+            return $this->site["external_subfolders"];
+        }
+        return [];
+    }
 }
