@@ -4,7 +4,7 @@
 Plugin Name: Clonable
 Description: Official plugin for improving your clones made with Clonable.
 Plugin URI: https://kb.clonable.net/en/introduction/getting-started/wordpress#de-clonable-plug-in-downloaden
-Version: 2.2.8
+Version: 2.3.0
 Author: Clonable BV
 Author URI: https://www.clonable.net
 License: GPL v2 or later
@@ -103,7 +103,7 @@ include_once "services/modules/DataPanelModule.php";
 include_once "services/modules/ProductImporterModule.php";
 
 define('CLONABLE_NAME', 'Clonable');
-define('CLONABLE_VERSION', '2.2.8');
+define('CLONABLE_VERSION', '2.3.0');
 
 try {
     $clonable_plugin = new Bootstrap(CLONABLE_NAME, CLONABLE_VERSION);
@@ -150,6 +150,11 @@ try {
 try {
     // Instantiate all the services that are used for different kind of WooCommerce functionalities.
     $woocommerce_service = new ClonableWooCommerceService();
+    add_action( 'before_woocommerce_init', function() {
+        if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true);
+        }
+    });
 } catch (Exception $exception) {
     error_log("[Clonable] Error while setting up WooCommerce modules: {$exception->getMessage()}");
 }

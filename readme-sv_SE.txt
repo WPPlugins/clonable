@@ -2,9 +2,9 @@
 Contributors: clonable
 Tags: översättningar, översätta, flerspråkig, clonable, seo
 Requires at least: 5.0
-Tested up to: 6.6.2
+Tested up to: 6.7.1
 Requires PHP: 7.2
-Stable tag: 2.2.8
+Stable tag: 2.3.0
 License: GPL v2 or later
 
 Översätt och underhåll dina flerspråkiga webbplatser på ett smidigt sätt. Snabba upp och förenkla din internationalisering med Clonable.
@@ -31,6 +31,9 @@ automatiskt synkroniseras med din WordPress-installation.
 Om inställningarna inte har synkroniserats korrekt kan du göra detta manuellt genom att trycka på knappen "Synkronisera med Clonable" på sidan för allmänna inställningar i insticksprogrammet.
 
 == Changelog ==
+v2.3.0
+Kompatibilitet med High-Performance Order Storage
+
 v2.2.8
 Bug fix: externally managed subfolders
 

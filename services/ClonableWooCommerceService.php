@@ -10,6 +10,7 @@ use Clonable\Services\Modules\ExclusionModule;
 use Clonable\Services\Modules\ProductImporterModule;
 use Clonable\Services\Modules\TaxonomyModule;
 use Clonable\Traits\WooCommerceCheck;
+use WC_Order;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,7 +69,9 @@ class ClonableWooCommerceService {
         $post_data = wp_unslash($_POST);
         if (!empty($post_data['clonable_origin'])) {
             if ($this->is_valid_origin($post_data['clonable_origin'])) {
-                update_post_meta($order_id, 'clonable_origin', sanitize_text_field($post_data['clonable_origin']));
+                $order = wc_get_order($order_id);
+                $order->update_meta_data('clonable_origin', sanitize_text_field($post_data['clonable_origin']));
+                $order->save();
             }
         }
         // phpcs:enable WordPress.Security.NonceVerification.Missing
@@ -80,7 +83,8 @@ class ClonableWooCommerceService {
      * @return void
      */
     public function display_order_origin($order) {
-        echo '<p><strong>Clonable Origin:</strong> ' . esc_html(get_post_meta($order->get_id(), 'clonable_origin', true)) . '</p>';
+        $clonable_origin = $order->get_meta('clonable_origin');
+        echo '<p><strong>Clonable Origin:</strong> ' . esc_html($clonable_origin) . '</p>';
     }
 
 
