@@ -56,6 +56,9 @@ class SubfolderService {
         return $params;
     }
 
+    /**
+     * @return array
+     */
     private function get_subfolder_languages() {
         $response = get_option("clonable_site");
         if (empty($response)) {
@@ -69,29 +72,37 @@ class SubfolderService {
     public function subfolder_request_intercept() {
         $server_data = $_SERVER; // this fixes some linting rules
 
-        $languages = $this->get_subfolder_languages();
+        $subfolder_languages = $this->get_subfolder_languages();
         $is_clonable_page = false;
-        $request_path = $server_data['REQUEST_URI'];
 
+        $request_url = explode('?', $server_data['REQUEST_URI'], 2);
+        $request_path = $request_url[0] ?? '/';
         if ($request_path == null || $request_path == '/' || !empty($server_data['HTTP_CLONABLE_CLONE_SUBFOLDER'])) {
             return;
         }
 
         // Check if this request is for a subfolder
-        foreach ($languages as $language) {
-            if (Functions::str_starts_with($request_path, $language)) {
+        foreach ($subfolder_languages as $subfolder_language) {
+            if (Functions::str_starts_with($request_path, $subfolder_language['subfolder_clone'])) {
                 $is_clonable_page = true;
                 break;
             }
 
             // Intercept cases where eg /en is requested. Redirect those to /en/
-            $trimmed_lang = rtrim($language, '/');
+            $trimmed_lang = rtrim($subfolder_language['subfolder_clone'], '/');
+
             if ($request_path === $trimmed_lang) {
-                wp_redirect($language, 302, 'WordPress - Clonable');
-                exit();
+                if ($subfolder_language['with_trailing_slash']) {
+                    wp_redirect($subfolder_language['subfolder_clone'], 302, 'WordPress - Clonable');
+                    exit();
+                } else {
+                    $is_clonable_page = true;
+                    break;
+                }
             }
         }
 
+        $request_path = $request_path . (count($request_url) === 2 ? "?{$request_url[1]}" : "");
         if ($is_clonable_page) {
             // Check the circuit breaker before actually sending the request to Clonable
             if ($this->circuit_breaker->isOpen()) {

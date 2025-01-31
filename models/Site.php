@@ -71,7 +71,10 @@ class Site {
         $domain = $this->get_domain();
         $mapped_subdomains = array_map(function ($clone) use ($domain) {
             if ($clone["domain"] == $domain) {
-                return $clone["subfolder_clone"];
+                return [
+                    'subfolder_clone' => $clone["subfolder_clone"],
+                    'with_trailing_slash' => ($clone["use_subfolder_trailing_slash"] ?? true),
+                ];
             }
             return null;
         }, $clones);
@@ -92,7 +95,12 @@ class Site {
             $prefix = 'www.';
         }
 
-        return 'https://' . $prefix . $clone['domain'] . $clone['subfolder_clone'];
+        $use_trailing_slash = ($clone['use_subfolder_trailing_slash'] ?? true);
+        if ($use_trailing_slash) {
+            return 'https://' . $prefix . $clone['domain'] . $clone['subfolder_clone'];
+        } else {
+            return 'https://' . $prefix . $clone['domain'] . substr($clone['subfolder_clone'], 0, -1);
+        }
     }
 
     public function external_subfolders()
