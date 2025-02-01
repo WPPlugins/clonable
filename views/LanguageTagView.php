@@ -35,6 +35,11 @@ class LanguageTagView implements ViewInterface {
                 <li>4: The first row in the table, is the language tag of your original site.</li>
                 <li>5: The domain field should <span style="font-weight: bold">not</span> include the subfolder of the clone.</li>
             </ul>
+
+        <?php
+        $this->render_error('clonable_langtag_data');
+        ?>
+
             <div class="wrap">
                 <div x-data="languageTags(<?php echo esc_textarea($option); ?>)">
                     <!-- hidden input field for submitting the json value -->
@@ -143,7 +148,6 @@ class LanguageTagView implements ViewInterface {
                 </div>
             </div>
         <?php
-        $this->render_error('clonable_langtag_data');
     }
 
     public function clonable_langtag_switch_field() {

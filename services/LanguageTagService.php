@@ -305,7 +305,7 @@ class LanguageTagService {
                 CURLOPT_URL => "https://" . ClonableConfig::UT_API_ENDPOINT . "/public-key",
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_HTTPHEADER => array("Accept: text/plain"),
-                CURLOPT_TIMEOUT => 1,
+                CURLOPT_TIMEOUT => 5,
                 CURLOPT_USERAGENT => "Clonable Wordpress " . CLONABLE_VERSION . " (curl)",
             ]);
             // retrieve body from curl request

@@ -132,7 +132,7 @@ class ApiService {
             CURLOPT_URL => $endpoint,
             CURLOPT_RETURNTRANSFER => 1,
             CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_TIMEOUT => 1,
+            CURLOPT_TIMEOUT => 10,
             CURLOPT_FOLLOWLOCATION => 0,
             CURLOPT_USERAGENT => "Clonable Wordpress " . CLONABLE_VERSION . " (curl)",
         ];
