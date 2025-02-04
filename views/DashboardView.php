@@ -149,10 +149,11 @@ class DashboardView implements ViewInterface {
                             <i class='fflag-<?php echo esc_attr($region); ?> fflag ff-lg' style='margin-top: 16px'></i>
                             <h3><?php echo esc_html(Locales::get_display_name($clone["lang_code"])); ?></h3>
                             <div style="display: flex; justify-content: space-between; align-items: center">
-                                <a href="https://app.clonable.net/sites/<?php echo esc_attr($site->get_id()); ?>/clones/<?php echo esc_attr($clone["id"]); ?>/editor/choice"
+                                <a x-tooltip.delay.500="'Requires you to be logged in into the Clonable dashboard.'"
+                                    href="https://app.clonable.net/sites/<?php echo esc_attr($site->get_id()); ?>/clones/<?php echo esc_attr($clone["id"]); ?>/toolbar"
                                     target="_blank" class="button button-primary">
                                     <span class="dashicons dashicons-edit-large" style="line-height: 1.3"></span>
-                                    Edit in Clonable
+                                    Launch toolbar
                                 </a>
                                 <?php
                                 if ($clone['plugin_connected']) {

@@ -2,6 +2,9 @@
 
 namespace Clonable\Services;
 
+use Clonable\Exceptions\ApiException;
+use Clonable\Exceptions\CurlException;
+use Clonable\Exceptions\ValidationException;
 use Clonable\Helpers\Locales;
 use Clonable\Objects\ApiResponse;
 use Clonable\Objects\ClonableConfig;
@@ -9,26 +12,31 @@ use Exception;
 
 class ApiService {
     /**
-     * @param string $api_key
-     * @return false|mixed
+     * Retrieves the user from the Clonable API, if no user
+     * is returned, you can assume the current API key fails authentication.
+     *
+     * @param string|null $api_key
+     * @return ApiResponse
+     * @throws ApiException
+     * @throws CurlException cannot connect to the clonable api
      */
-    public static function get_user($api_key = null) {
+    public static function get_user(string $api_key = null): ApiResponse {
         $cached_user = get_transient('clonable_cached_user');
         if (!empty($cached_user['user'])) {
-            return $cached_user;
+            return new ApiResponse(200, $cached_user);
         }
 
         try {
             $api_key = ($api_key ?? self::resolve_key());
             $response = self::make_request("/user", $api_key);
-        } catch (Exception $e) {
-            // if the api request was not 200, return false as a failure response.
-            return false;
+        } catch (ValidationException $e) {
+            // validation/authentication errors
+            return new ApiResponse($e->getCode(), $e->getMessage());
         }
 
         // set transient for 5 seconds, for some caching during validation and navigation
         set_transient('clonable_cached_user', $response, 5);
-        return $response;
+        return new ApiResponse(200, $response);
     }
 
     /**
@@ -115,7 +123,9 @@ class ApiService {
      * @param $bearer_token string the authentication bearer token
      * @param $post_fields array possible post field for the request
      * @return mixed json response
-     * @throws Exception throws an exception when the request fails or return a invalid response code
+     * @throws ApiException
+     * @throws CurlException
+     * @throws ValidationException
      */
     private static function make_request($path, $bearer_token = null, $post_fields = null) {
         $headers = array("accept: application/json");
@@ -147,12 +157,18 @@ class ApiService {
         // retrieve body from curl request
         $response = curl_exec($curl);
         if ($response === false) {
-            throw new Exception(curl_error($curl));
+            $error_message = curl_error($curl) !== "" ? curl_error($curl) : "Something went wrong while connecting to Clonable Wordpress API.";
+            curl_close($curl);
+            throw new CurlException($error_message);
         }
 
         $response_code = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        if ($response_code >= 400) {
-            throw new Exception($response);
+        if ($response_code >= 500) {
+            curl_close($curl);
+            throw new ApiException($response, $response_code);
+        } else if ($response_code >= 400) {
+            curl_close($curl);
+            throw new ValidationException($response, $response_code);
         }
 
         curl_close($curl);

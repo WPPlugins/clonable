@@ -2,6 +2,8 @@
 
 namespace Clonable\Traits;
 
+use Clonable\Exceptions\ApiException;
+use Clonable\Exceptions\CurlException;
 use Clonable\Helpers\Session;
 use Clonable\Services\ApiService;
 
@@ -102,8 +104,17 @@ trait Validation {
             return null;
         }
 
-        $response = ApiService::get_user($input);
-        if (empty($response['user'])) {
+        try {
+            $api_response = ApiService::get_user($input);
+        } catch (ApiException $e) {
+            add_settings_error($setting, 'err_invalid_value', "Cannot validate the api key due to and error code {$e->getCode()} in the Clonable api, please contact Clonable support.");
+            return null;
+        } catch (CurlException $e) {
+            add_settings_error($setting, 'err_invalid_value', "Cannot validate the api key due to an connection problem between your WordPress installation and Clonable: {$e->getMessage()}");
+            return null;
+        }
+
+        if ($api_response->get_code() !== 200) {
             add_settings_error($setting, 'err_invalid_value', 'You seem to have given a invalid api key, make sure you copy the key correctly from Clonable.');
             return null;
         }

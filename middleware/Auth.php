@@ -3,6 +3,7 @@
 namespace Clonable;
 
 use Clonable\Services\ApiService;
+use Exception;
 
 class Auth implements MiddlewareInterface {
     private $has_succeeded = false;
@@ -21,8 +22,13 @@ class Auth implements MiddlewareInterface {
             return false;
         }
 
-        $response = ApiService::get_user($api_key);
-        if (empty($response['user'])) {
+        try {
+            $api_response = ApiService::get_user($api_key);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        if ($api_response->get_code() !== 200) {
             return false;
         }
 
