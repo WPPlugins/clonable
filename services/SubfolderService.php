@@ -184,7 +184,9 @@ class SubfolderService {
      * Builds a multipart form-data request, based on the input fields.
      * We have to construct this manually, because PHP does not read this data correctly.
      * For now, files are ignored by this method, but they can be added later.
+     * Resource used: https://www.php.net/manual/en/features.file-upload.php
      * Resource used: https://gist.github.com/maxivak/18fcac476a2f4ea02e5f80b303811d5f
+     * Resource used: https://www.php.net/manual/en/features.file-upload.post-method.php
      * @param $content_type string entire content type header of the request.
      * @param $fields
      * @return string
@@ -199,6 +201,23 @@ class SubfolderService {
             $data .= "--" . $delimiter . $eol
                 . 'Content-Disposition: form-data; name="' . $name . "\"".$eol.$eol
                 . $content . $eol;
+        }
+
+        foreach ($_FILES as $field_name => $file_data) {
+            $file_content = file_get_contents($file_data['tmp_name']);
+            if ($file_content === false) {
+                continue;
+            }
+
+            // build content disposition file header for multipart input
+            $data .= "--" . $delimiter . $eol
+                . 'Content-Disposition: form-data; name="' . $field_name . '"; filename="' . $file_data['name'] . '"' . $eol;
+            if (isset($file_data['type'])) {
+                $data .= 'Content-Type: ' . $file_data['type'] .$eol;
+            }
+
+            $data .= $eol;
+            $data .= $file_content . $eol; // append file content
         }
 
         $data .= "--" . $delimiter . "--".$eol;
