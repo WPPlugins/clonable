@@ -1,13 +1,13 @@
-=== Clonable - Woocommerce / WordPress Website übersetzen. Mehrsprachig in 5 Minuten. ===
+=== Clonable - WordPress/WooCommerce Websites klonen & übersetzen | Kostenlos bis zu 20 Seiten ===
 Contributors: clonable
 Tags: Übersetzungen, übersetzen, mehrsprachig, clonable, seo
 Requires at least: 5.0
 Tested up to: 6.7.2
 Requires PHP: 7.2
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPL v2 or later
 
-Übersetzen und pflegen Sie nahtlos Ihre mehrsprachigen Websites. Beschleunigen und vereinfachen Sie Ihre Internationalisierung mit Clonable.
+Erstellen und pflegen Sie mühelos eine mehrsprachige WordPress- oder WooCommerce-Website. Clonable klont und übersetzt Ihre Website automatisch und hält sie ständig auf dem neuesten Stand - keine manuelle Arbeit erforderlich. Kostenlos bis zu 20 Seiten!
 
 == Description ==
 Online-Internationalisierung ohne großen Aufwand:  Beschleunigen und vereinfachen Sie Ihre Übersetzungsprozesse. Ihre mehrsprachige Website wird automatisch aktualisiert.
@@ -31,6 +31,9 @@ automatisch mit Ihrer WordPress-Installation synchronisiert.
 Wenn die Einstellungen nicht korrekt synchronisiert wurden, können Sie dies manuell tun, indem Sie die Schaltfläche "Mit Clonable synchronisieren" auf der allgemeinen Einstellungsseite des Plugins anklicken.
 
 == Changelog ==
+v2.3.5
+Support for non-trailing slash language tags
+
 v2.3.4
 Fixed forwarding for file uploads.
 

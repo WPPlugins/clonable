@@ -1,13 +1,13 @@
-===== Clonable - Traduire un site Woocommerce / WordPress. Multilingue en 5 minutes. ===
+=== Clonable - Clonez et traduisez gratuitement des sites WordPress/WooCommerce jusqu'à 20 pages ===
 Contributors : clonable
 Tags : traductions, traduire, multilingue, clonable, seo
 Requires at least: 5.0
 Tested up to: 6.7.2
 Requires PHP: 7.2
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPL v2 or later
 
-Traduisez et maintenez vos sites Web multilingues en toute transparence. Accélérez et simplifiez votre internationalisation avec Clonable.
+Créez et maintenez facilement un site WordPress ou WooCommerce multilingue. Clonable clone et traduit automatiquement votre site web et le met à jour en permanence - aucun travail manuel n'est nécessaire. Gratuit jusqu'à 20 pages !
 
 == Description ==
 L'internationalisation en ligne sans tracas :  Accélérez et simplifiez vos processus de traduction. Votre site Web multilingue est mis à jour automatiquement.
@@ -31,6 +31,9 @@ synchroniseront automatiquement avec votre installation WordPress.
 Si les paramètres ne sont pas synchronisés correctement, vous pouvez le faire manuellement en cliquant sur le bouton 'Sync with Clonable' sur la page des paramètres généraux du plugin.
 
 == Changelog ==
+v2.3.5
+Support for non-trailing slash language tags
+
 v2.3.4
 Fixed forwarding for file uploads.
 

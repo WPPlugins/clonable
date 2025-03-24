@@ -146,10 +146,18 @@ class LanguageTagService {
         }
 
         // Swap subfolder if necessary
-        $path = strtok($server_data["REQUEST_URI"], '?');
+        $url = parse_url($server_data["REQUEST_URI"]);
+        $path = $url['path'];
+
         if (Functions::str_starts_with($path, $original_subfolder)) {
             $path = substr($path, strlen($original_subfolder));
             $path = $clone_subfolder . $path;
+        }
+
+        // Add ability for the non-trailing subfolders
+        // Code below ensures that only the root page is not appended with a slash
+        if (!Functions::str_ends_with($clone_subfolder, '/') && $path !== $clone_subfolder && Functions::str_starts_with($path, $clone_subfolder)) {
+            $path = $clone_subfolder . '/' . substr($path, strlen($clone_subfolder));
         }
 
         return "https://$domain$path";

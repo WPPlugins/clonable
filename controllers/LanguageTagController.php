@@ -113,7 +113,7 @@ class LanguageTagController extends Controller {
                     return false;
                 }
 
-                if (!(Functions::str_starts_with($clone_subfolder, '/') && Functions::str_ends_with($clone_subfolder, '/'))) {
+                if (!(Functions::str_starts_with($clone_subfolder, '/'))) {
                     add_settings_error('clonable_langtag_data', 'err_invalid_clone_subfolder', "The clone subfolder of $clone->domain is invalid.");
                     return false;
                 }
