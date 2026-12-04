@@ -6,6 +6,8 @@ For complete information visit: www.freakflagsprite.com
 
 ******************************************************/
 
+/* Modified for Clonable: !important removed from all declarations so plugin/theme stylesheets can override via the normal cascade. */
+
 .fflag {
     background-repeat:no-repeat;
     background-size: 100% 49494%;
@@ -17,7 +19,7 @@ For complete information visit: www.freakflagsprite.com
     box-shadow: 0 0 0 1px rgb(220,220,220);
 }
 .fflag-CH,
-.fflag-NP {box-shadow: none!important}
+.fflag-NP {box-shadow: none}
 .fflag-DZ {background-position:center 0.2287%}
 .fflag-AO {background-position:center 0.4524%}
 .fflag-BJ {background-position:center 0.6721%}
@@ -265,3 +267,7 @@ For complete information visit: www.freakflagsprite.com
 .fflag.ff-square.ff-sm {width: 20px; height: 20px}
 .fflag.ff-square.ff-md {width: 30px; height: 30px}
 .fflag.ff-square.ff-lg {width: 40px; height: 40px}
+
+.fflag.ff-rounded.ff-sm {width: 20px; height: 20px}
+.fflag.ff-rounded.ff-md {width: 30px; height: 30px}
+.fflag.ff-rounded.ff-lg {width: 40px; height: 40px}

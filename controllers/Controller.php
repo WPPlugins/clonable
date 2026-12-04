@@ -2,14 +2,20 @@
 
 namespace Clonable\Controllers;
 
+use Clonable\Views\SectionedViewInterface;
+use Clonable\Views\ViewInterface;
+
 abstract class Controller {
-    protected $view;
+	protected $view;
 
-    public static abstract function get_instance();
+	abstract public static function get_instance();
 
-    public function get_view() {
-        return $this->view;
-    }
+	/**
+	 * @return mixed
+	 */
+	public function get_view(): null|ViewInterface|SectionedViewInterface {
+		return $this->view;
+	}
 
-    public abstract function validate($request);
+	abstract public function validate($request);
 }

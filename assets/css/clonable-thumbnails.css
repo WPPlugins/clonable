@@ -10,6 +10,11 @@
 .thumbnail-container-inline {
     position: relative !important;
     margin-top: auto;
+    top: 10px;
+}
+
+.clonable-lan-switch-demo-thumb {
+    margin-top: -30px;
 }
 
 .thumbnail-container > a {

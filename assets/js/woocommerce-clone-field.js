@@ -6,9 +6,9 @@ jQuery(function($){
             type: 'POST',
             url: ajaxurl, // predefined in /wp-admin
             data: {
-                action: 'clonable_save_product_inclusion_' + checkbox.attr('data-clone'),
+                action: 'clonable_save_item_inclusion_' + checkbox.attr('data-clone'),
                 value: checkbox_value,
-                product_id: checkbox.attr('data-product-id'),
+                item_id: checkbox.attr('data-item-id'),
                 ajax_nonce : checkbox.attr('data-nonce')
             },
             beforeSend: function( xhr ) {

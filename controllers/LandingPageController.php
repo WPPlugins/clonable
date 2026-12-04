@@ -8,34 +8,35 @@ use Clonable\Traits\Validation;
 use Clonable\Views\OnboardingView;
 
 class LandingPageController extends Controller {
-    use Validation;
-    //<editor-fold desc="Singleton pattern">
-    private static $instance = null;
+	use Validation;
 
-    public static function get_instance() {
-        if (self::$instance == null) {
-            self::$instance = new LandingPageController();
-        }
-        return self::$instance;
-    }
+	// <editor-fold desc="Singleton pattern">
+	private static $instance = null;
 
-    private function __construct() {
-        // Keep constructor private
-        $this->view = new OnboardingView();
-    }
+	public static function get_instance() {
+		if (self::$instance == null) {
+			self::$instance = new LandingPageController();
+		}
+		return self::$instance;
+	}
 
-    //</editor-fold>
+	private function __construct() {
+		// Keep constructor private
+		$this->view = new OnboardingView();
+	}
 
-    public function validate($request) {
-        $this->validate_fields($request, ApiKey::$fields);
-        // if the api key gets successfully validated, then we can synchronise the site
-        if (!empty(get_option('clonable_api_key'))) {
-            $sync_service = new SyncService();
-            $sync_service->sync_site();
-        }
-    }
+	// </editor-fold>
 
-    public function clonable_api_key_validate($input) {
-        return $this->validate_api_key($input, 'clonable_api_key');
-    }
+	public function validate($request) {
+		$this->validate_fields($request, ApiKey::$fields);
+		// if the api key gets successfully validated, then we can synchronise the site
+		if (!empty(get_option('clonable_api_key'))) {
+			$sync_service = new SyncService();
+			$sync_service->sync_site();
+		}
+	}
+
+	public function clonable_api_key_validate($input) {
+		return $this->validate_api_key($input, 'clonable_api_key');
+	}
 }

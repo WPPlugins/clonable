@@ -1,13 +1,13 @@
-=== Clonable - Klon og oversett WordPress / WooCommerce nettsteder | Gratis opptil 20 sider ===
+=== Clonable - Oversett Woocommerce / WordPress-nettsted. Flerspråklig på 5 minutter ===
 Contributors: clonable
 Tags: oversettelser, oversette, flerspråklig, clonable
 Requires at least: 5.0
-Tested up to: 6.7.2
-Requires PHP: 7.2
-Stable tag: 2.3.5
+Tested up to: 7.1
+Requires PHP: 8.1
+Stable tag: 2.16.0
 License: GPL v2 or later
 
-Opprett og vedlikehold enkelt et flerspråklig WordPress- eller WooCommerce-nettsted. Clonable kloner og oversetter nettstedet ditt automatisk og holder det oppdatert hele tiden - uten manuelt arbeid. Gratis opptil 20 sider!
+Sømløs oversettelse og vedlikehold av flerspråklige nettsteder. Gjør internasjonaliseringen raskere og enklere med Clonable.
 
 == Beskrivelse ==
 Internasjonalisering på nett uten problemer:  Gjør oversettelsesprosessene raskere og enklere. Det flerspråklige nettstedet oppdateres automatisk.
@@ -31,8 +31,194 @@ automatisk synkroniseres med WordPress-installasjonen din.
 Hvis innstillingene ikke er synkronisert korrekt, kan du gjøre dette manuelt ved å trykke på knappen "Synkroniser med Clonable" på siden for generelle innstillinger i plugin-modulen.
 
 == Changelog ==
-v2.3.5
-Support for non-trailing slash language tags
+v2.16.0
+Support chatbox inclusion on the Clonable settings pages within WordPress admin
+Syncing with Clonable no longer re-adds languages removed from the language switcher
+Some small CMS area bugfixes
+Language switcher bugfix
+
+v2.15.1
+Language switcher stylesheet modifications
+Language switcher CMS section layout modifications
+Custom language switcher CSS survives plugin updates
+Custom language switcher CSS fixes
+Search index caching fix for subfolder clones
+
+v2.15.0
+Clonable Multilingual Search: optional post type, categories and tags per search result, including WooCommerce brands and product attributes
+Optional expandable search field 
+Large search indexes on clones are translated and cached in parts; the part size is adjustable in the advanced search settings
+Subfolder clones load a cached search index directly 
+Some small improvements and bugfixes
+
+v2.14.1
+Email and PDF invoice translations use the new Clonable Translations API
+Some small improvements
+
+v2.14.0
+Price per clone for WooCommerce: percentage markup or discount per clone, also applied in price filters and Clonable Multilingual Search
+Optional upward rounding of adjusted WooCommerce product prices per clone (decimals, whole numbers, tens or a fixed ending)
+Built-in WP Rocket support: subfolder and subdomain clones get their own page cache
+Various small bug fixes
+
+v2.13.7
+Language switcher source URL and hreflang output modifications
+Language switcher settings reorganised into tabs, including a new Styling tab with custom CSS support
+Removed !important declarations from freakflags.css so flag styling can be overridden
+Various small bug fixes
+Optional dropdown icon next to the language switcher toggle
+
+v2.13.6
+Optional customer location based on clone for WooCommerce, more reliable clone ID and origin on orders, and fixes for menus, product exclusions, search and WordPress 7.0.
+
+v2.13.5
+Inclusion of the X-Forwarded-For header for subfolder proxy.
+
+v2.13.4
+Handle connection problems between WordPress and Clonable differently.
+
+v2.13.3
+Bugfixes for email translations
+
+v2.13.2
+Bug fixes and small improvements.
+
+v2.13.1
+Clonable Multilingual Search improvements
+
+v2.13.0
+Support for Clonable's new and faster URL Translation API
+
+v2.12.1
+Bugfixes related to search and woocommerce
+
+v2.12.0
+Addition of translated search feature
+
+v2.11.0
+Additional post exclusion possibilities for clones
+Improved support for Aelia Currency Switcher
+
+v2.10.2
+Clonable language switcher improvements
+Some bugfixes
+
+v2.10.1
+Fixed multicurrency view bug
+
+v2.10.0
+Improved multi-currency support.
+Fixed checkout redirect compatiblity with Woocommerce HPOS.
+
+v2.9.8
+Clonable language switcher CMS section improvements and some small front-end changes
+
+v2.9.7
+WooCommerce email translation improvements for WC block checkout
+
+v2.9.6
+Clonable language switcher improvements
+
+v2.9.5
+Clonable language switcher improvements
+
+v2.9.4 
+Support for locally set languages in Clonable Language Switcher
+
+v2.9.3
+Problems with default emails when clonable email translations are turned off.
+
+v2.9.2
+Bugfix PHP versions lower that 8.0
+
+v2.9.1
+Fixed bug with checkout coutry field
+
+v2.9.0
+New WooCommerce email translations.
+Configure translated emails for your WooCommerce store, including the invoices.
+
+v2.8.2
+Fixed bug with default country
+
+v2.8.1
+Fixed bug for new customers
+
+v2.8.0
+New language switcher
+Default checkout countries
+Clonable dashboard page improvments
+Hide admin UI on clones
+
+v2.7.7
+Improve handling of empty file uploads
+
+v2.7.6
+Improve handling of nested file uploads
+
+v2.7.5
+Add connectivity checks when determining which IP version to use.
+
+v2.7.4
+Improved file uploads for subfolder clones.
+
+v2.7.3
+Improved support for IPv6 on hosts with Curl version < 7.34.0 (dec 2013).
+Fixed warning about a script being enqueued too early.
+
+v2.7.2
+Improved form handling for subfolders.
+
+v2.7.1
+Added IPv6 compatibility
+
+v2.7.0
+Improved compatibility with caching plugins
+
+v2.6.2
+Added extra return filters hooks for WooCommerce.
+
+v2.6.1
+Fixed a warning with parsing of custom currencies.
+
+v2.6.0
+Added ability to override currencies for specific target regions.
+
+v2.5.6
+Added extra null check for WooCommerce service to resolve issues with the WP-CLI
+Added the option to remove the trailing slash for the language tag subfolders
+
+v2.5.5
+Added WordPress CLI check in the WooCommerce service
+
+v2.5.4
+Fixed problems with null byte files
+
+v2.5.3
+Fixed deprecation warnings for implicitly nullable parameters types: https://wiki.php.net/rfc/deprecate-implicitly-nullable-types
+Added support for optional files in multipart/form-data forms
+
+v2.5.2
+Added new multi-currency cookie compatibility script
+
+v2.5.1
+Fixed backward compatibility.
+
+v2.5.0
+Added new global function and hooks:
+- action "clonable_before_page_translation": Gets fired just before the page gets sent to Clonable.
+- action "clonable_after_page_translation": Get fired when the translated page is retrieved from Clonable, just before the page renders.
+- global function: "clonable_current_domain()" which return the current clonable domain and subfolder.
+
+Added option to change the site origin in de plugin.
+
+v2.4.1
+Fixed include_once problem in non-debug mode.
+
+v2.4.0
+Added support for WordPress 6.8.
+- Integration with the [multi-currency](https://wordpress.org/plugins/woo-multi-currency/) plugin.
+- Integration with [WP Super Cache](https://nl.wordpress.org/plugins/wp-super-cache/).
 
 v2.3.4
 Fixed forwarding for file uploads.
@@ -45,18 +231,18 @@ Improved session storage system.
 Improved visibility of input validation errors
 
 v2.3.1
-Støtte for kloner av undermapper uten skråstrek.
-Løsning for udefinerte økter.
+Support for non-trailing slash subfolder clones.
+Fix for undefined sessions.
 
 v2.3.0
-Kompatibilitet med High-Performance Order Storage
+Compatibility with WooCommerce High-Performance Order Storage
 
 v2.2.8
 Bug fix: externally managed subfolders
 
 v2.2.7
-Forbedringer av Ajax url for WooCommerce.
-Lagt til eksperimentell funksjon for WordPress-kortkoder.
+Ajax url improvements for WooCommerce.
+Added experimental feature for WordPress shortcodes.
 
 v2.2.6
 Bug fix: timeouts
@@ -65,146 +251,146 @@ v2.2.5
 Improve circuit breaker logic
 
 v2.2.4
-Fikser feil lagringsplassering i språkkoder.
+Fix bug with incorrect saving location in language tags.
 
 v2.2.3
-Løste et problem med språkkodene i kloninnstillingene
+Fixed bug with dropdown in language tag settings.
 
 v2.2.2
-Innebygde videoer i plugin-modulen.
-Lagt til språkalternativer til språkkodene
+Embedded videos into the plugin.
+Added language-only options to the language tags
 
 v2.2.1
-Forbedret følsomhet for circuit breaker.
+Circuit breaker sensitivity improvements.
 
 v2.2.0
-Lagt til støtte for WordPress 6.6 og økt minimumsversjonen for PHP.
-Lagt til circuit breaker for undermappekommunikasjon med Clonable.
-Lagt til innstillingsvindu for å aktivere og deaktivere spesifikke tjenester.
+Added support for WordPress 6.6 and bumped the minimum version for PHP.
+Added circuit breaker for subfolder communication with Clonable.
+Added settings window for enabling and disabling specific services.
 
 v2.1.16
-Bedre standardverdier for klonbare alternativer.
-Lagt til mulighet for å få lokaliteten til klonene ved hjelp av WordPress get_locale()-funksjonen.
-Feilretting: Deaktivert proxy-loop for nettsteder med flere undermapper.
+Better default values for Clonable options.
+Added option to get the locale of the clones using the WordPress get_locale() function.
+Bugfix: Disabled proxy loop for sites with multiple subfolders.
 
 v2.1.15
-Forbedret ytelse for API-kommunikasjon
+Performance improvements for API communication
 
 v2.1.14
-Feilretting: Retting av debounce-algoritme
-Bumped testet opp til versjon
+Bugfix: Debounce algorithm fix
+Bumped tested up to version
 
 v2.1.13
-Feilretting: Løste et problem med norsk flagg som ikke kunne velges for språkveksleren.
+Bugfix: Solved problem with Norwegian flag that could not be selected for the language switcher.
 
 v2.1.12
 Bug fix
 
 v2.1.11
-Støtte for site_url og home_url med underkatalog.
+Support for site_url and home_url with a subdirectory.
 
 v2.1.10
-Ytelsesforbedringer i administrasjonsgrensesnittet.
+Performance improvements for the admin interface.
 
 v2.1.9
-Feilretting: Fikset feil i "synkroniser med Clonable"-knappen for domener som bruker www. Lagt til et varslingssystem for bedre innsikt i bakgrunnsoppgaver. Forbedret stabilitet for interne kroker.
+Bugfix: Fixed mismatch in 'sync with Clonable' button for domains that use www. Added a notification system for better insights into background tasks. Improved stability for internal hooks.
 
 v2.1.8
-Feilretting: Leser brukerdata riktig når innholdstypen er multipart/form-data
+Bugfix: Read user data correctly when the content-type is multipart/form-data
 
 v2.1.7
-Feilretting: Fikset omdirigeringsadferd for undermappekloner.
+Bugfix: Fixed redirect behaviour for subfolder clones.
 
 v2.1.6
-Forbedringer i oversettelsen av undermappekloner.
+Translation improvements for subfolder clones.
 
 v2.1.5
-Bugfixes og ytelsesforbedringer.
+Bugfixes and performance improvements.
 
 v2.1.4
-Feilretting: håndterer HTTP-metoder annerledes og fikset ugyldig header for innholdslengde.
+Bugfix: handle HTTP methods differently and fixed invalid content length header.
 
 v2.1.3
-Feilrettelse: Edge case med Mollie-betalingsleverandøren og domenebaserte kloner som forårsaker indirekte viderekoblinger
+Bugfix: edge case with the Mollie payment provider and domain-based clones causing indirect redirects
 
 v2.1.2
-Bedre støtte for feilsøking ved konfigurasjonsfeil i undermapper.
-Rettet formateringsfeil.
+Better support for error tracing with subfolder config errors.
+Fixed formatting error.
 
 v2.1.1
 Bug fix
 
 v2.1.0
-Flere feilrettinger
-Forbedret støtte for WooCommerce:
-- Lagt til produktekskluderinger for WooCommerce-produkter.
-- Forbedret konverteringssporing for undermappekloner.
-- Avklart eksisterende Analytics/WooCommerce-moduler.
+Several bug fixes
+Improved support for WooCommerce:
+- Added product exclusions for WooCommerce products.
+- Improved conversion tracking for subfolder clones.
+- Clarified existing Analytics/WooCommerce modules.
 
 v2.0.7
-Feilretting i skjermbildene for innstilling av språkkoder i kombinasjon med noen ytelses-plugin-moduler.
+Bug fix in language tags setting screens in combination with some performance plug-ins
 
 v2.0.6
-Feilretting i oppsettet
-Oppdatert til kompatibilitetsnivå for WordPress 6.4
+Bug fix in setup
+Updated to WordPress 6.4 compatibilty level
 
 v2.0.5
-Ytelsesforbedringer.
+Performance improvements.
 
 v2.0.4
-Fikset en feil for inndataene på det opprinnelige nettstedet, der inndataene ikke ble renset korrekt.
+Fixed a bug for the input of the original site, where the input was not correctly sanitized.
 
 v2.0.3
-Rettet en feil der noen funksjonsnavn kunne komme i konflikt med andre plugins.
+Fixed a bug where some function names could conflict with other plugins.
 
 v2.0.2
-Fikset flere feil i oversettelsene av språktagger.
+Fixed several bugs in the language tag translations
 
 v2.0.1
-Rettet en feil der feil i api-nøkler ikke ble håndtert korrekt under tilkoblingen til nettstedet.
-Lagt til en knapp for å koble fra Clonable-plugin-modulen.
+Fixed a bug where api keys error were not handled correctly during the site connection.
+Added a button for disconnecting the Clonable plugin.
 
 v2.0.0
-Ny hovedversjon av plugin-modulen.
-- Lagt til innstillinger for språkveksler.
-- Lagt til tilkobling til kontrollpanelet.
-- Forbedret brukervennligheten til språkinnstillingene.
-- Lagt til registreringsprosess for nye brukere.
-- Lagt til automatisk undermappekonfigurasjon for undermappekloner.
+New major version of the plugin.
+- Added language switcher settings.
+- Added connection to the control panel.
+- Improved usability of the language tag settings.
+- Added registration process for new users.
+- Added automatic subfolder configuration for subfolder clones.
 
 v1.3.0
-Lagt til mulighet for å slå av url-oversettelse for språkkoder.
+Added option to turn off url translation for language tags.
 
 v1.2.4:
-Fikset en feil der et tomt domenefelt ble sett på som ugyldig input.
+Fixed a bug where an empty domain field would be seen as invalid input.
 
 v1.2.3:
-Fikset at besøkende ikke kom tilbake til handlekurv-siden når betalingen ble kansellert ved bruk av Mollie.
+Fixed visitors not returning to the cart page when payment was cancelled while using Mollie.
 
 v1.2.2:
-Fikset krasj på noen installasjoner når du prøver å finne ut om woocommerce er installert eller ikke.
+Fix crash on some installations when trying to detect whether woocommerce is installed or not.
 
 v1.2.1:
-Legg til kompatibilitet med Mollie Payment Gateway.
+Add compatibility with Mollie Payment Gateway.
 
 v1.2.0:
-Legg til integrasjon med Woocommerce for enklere konverteringssporing på klonede nettsteder.
+Add integration with Woocommerce for easier conversion tracking on cloned sites.
 
 v1.1.2:
-Forbedret treffrate for cache og justert backoff-algoritme.
+Improved cache hit rate and tweaked backoff algorithm.
 
 v1.1.1:
-Fikset en krasj ved lagring av innstillinger
+Fix a crash when saving the settings
 
 v1.1.0:
-Bruk oversatte versjoner av nettadresser i språkkoder.
+Use translated versions of url's in language tags
 
 v1.0.2:
-Fikser kompatibilitet med Wordpress 6.0
-Fikser feil språkkoder i noen tilfeller
+Fix compatibility with Wordpress 6.0
+Fix incorrect language tags in some cases
 
 v1.0.1:
-Fikser kompatibilitet med Wordpress < 5.9
+Fix compatibility with Wordpress < 5.9
 
 v1.0.0:
-Første utgivelse
+Initial release

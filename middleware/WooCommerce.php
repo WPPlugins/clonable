@@ -2,12 +2,12 @@
 
 namespace Clonable;
 
-use Clonable\Traits\WooCommerceCheck;
+use Clonable\Traits\PluginCheck;
 
 class WooCommerce implements MiddlewareInterface {
-    use WooCommerceCheck;
+	use PluginCheck;
 
-    public function handle() {
-        return $this->woocommerce_is_installed();
-    }
+	public function handle() {
+		return $this->woocommerce_is_installed();
+	}
 }

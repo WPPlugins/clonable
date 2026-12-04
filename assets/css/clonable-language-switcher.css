@@ -1,0 +1,351 @@
+/* Guarded rules: :not(#clonable-specificity) adds ID weight without changing
+   matches, plus 2+ classes. Override: two IDs, or the custom stylesheet. */
+
+:root {
+  --clonable-language-switcher-radius: 6px;
+  --clonable-language-switcher-padding-y: 8px;
+  --clonable-language-switcher-padding-x: 12px;
+  --clonable-language-switcher-gap: 8px;
+  --clonable-language-switcher-bg-hover: rgba(0, 0, 0, 0.06);
+  --clonable-language-switcher-outline: 2px solid rgba(0, 0, 0, 0.35);
+  --clonable-language-switcher-outline-offset: 2px;
+  --clonable-language-switcher-flag-radius: 50%;
+  --clonable-language-switcher-fflag-size: 1em;
+  --clonable-language-switcher-lan-container-gap: 8px;
+  --clonable-language-switcher-lan-container-line-height: 1.2;
+}
+
+/* ============================================================
+   NORMALISATION
+   Resets common theme/plugin overrides so our own rules start
+   from a predictable baseline.
+   ============================================================ */
+
+/* Box-sizing */
+.clonable-language-navigation,
+.clonable-language-navigation *,
+.clonable-menu-item-language-switcher,
+.clonable-menu-item-language-switcher * {
+  box-sizing: border-box;
+}
+
+/* Lists */
+.clonable-language-navigation ul,
+.clonable-language-navigation ol,
+.clonable-language-navigation li,
+.clonable-menu-item-language-switcher ul,
+.clonable-menu-item-language-switcher ol,
+.clonable-menu-item-language-switcher li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Links */
+.clonable-language-navigation a,
+.clonable-menu-item-language-switcher a {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+/* Inline elements */
+.clonable-language-navigation span,
+.clonable-language-navigation i,
+.clonable-menu-item-language-switcher span,
+.clonable-menu-item-language-switcher i {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+}
+
+/* ============================================================
+   COMPONENT STYLES
+   ============================================================ */
+
+/* Hide the menu item until the JavaScript has initialized it to prevent FOUC */
+[data-loading] {
+  visibility: hidden;
+}
+
+/* Base rules: two classes, easy to override */
+
+/* Menu item */
+.cl-language-switcher-menu-item,
+.clonable-language-switcher-shortcode .cl-language-switcher-menu-item,
+.clonable-menu-item-language-switcher .cl-language-switcher-menu-item {
+  border-radius: var(--clonable-language-switcher-radius);
+  transition: background-color 0.2s ease;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cl-language-switcher-menu-item:hover,
+.cl-language-switcher-menu-item:focus-within,
+.clonable-language-switcher-shortcode .cl-language-switcher-menu-item:hover,
+.clonable-language-switcher-shortcode
+  .cl-language-switcher-menu-item:focus-within,
+.clonable-menu-item-language-switcher .cl-language-switcher-menu-item:hover,
+.clonable-menu-item-language-switcher
+  .cl-language-switcher-menu-item:focus-within {
+  background-color: var(--clonable-language-switcher-bg-hover);
+}
+
+/* Link */
+.cl-language-switcher-link,
+.clonable-language-switcher-shortcode .cl-language-switcher-link,
+.clonable-menu-item-language-switcher .cl-language-switcher-link {
+  display: flex;
+  align-items: center;
+  gap: var(--clonable-language-switcher-gap);
+  width: 100%;
+  padding: var(--clonable-language-switcher-padding-y)
+    var(--clonable-language-switcher-padding-x);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--clonable-language-switcher-radius);
+  outline: none;
+  border: none;
+  background: none;
+}
+
+.cl-language-switcher-link:focus-visible,
+.clonable-language-switcher-shortcode .cl-language-switcher-link:focus-visible,
+.clonable-menu-item-language-switcher .cl-language-switcher-link:focus-visible {
+  outline: var(--clonable-language-switcher-outline);
+  outline-offset: var(--clonable-language-switcher-outline-offset);
+}
+
+/* Language container */
+.cl-language-switcher-lan-container,
+.clonable-language-switcher-shortcode .cl-language-switcher-lan-container,
+.clonable-menu-item-language-switcher .cl-language-switcher-lan-container {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: var(--clonable-language-switcher-lan-container-gap);
+  line-height: var(--clonable-language-switcher-lan-container-line-height);
+}
+
+/* Flag */
+.cl-language-switcher-lan-flag,
+.clonable-language-switcher-shortcode .cl-language-switcher-lan-flag,
+.clonable-menu-item-language-switcher .cl-language-switcher-lan-flag {
+  display: inline-block;
+}
+
+.cl-language-switcher-lan-flag.ff-rounded,
+.clonable-language-switcher-shortcode .cl-language-switcher-lan-flag.ff-rounded,
+.clonable-menu-item-language-switcher .fflag.ff-rounded {
+  border-radius: var(--clonable-language-switcher-flag-radius);
+}
+
+/* MD size fflag overrides (guarded) */
+.clonable-language-switcher-block-submenu-item:not(#clonable-specificity)
+  .fflag.ff-md,
+.clonable-language-switcher-block-submenu:not(#clonable-specificity)
+  .fflag.ff-md,
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .cl-language-switcher-lan-flag.fflag.ff-md,
+.clonable-language-switcher:not(#clonable-specificity) i.fflag.ff-md,
+.clonable-language-switcher:not(#clonable-specificity) > .fflag.ff-square.ff-md,
+.clonable-language-switcher:not(#clonable-specificity)
+  > .fflag.ff-rounded.ff-md,
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .clonable-menu-item-language-switcher
+  > .fflag.ff-md,
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .clonable-menu-item-language-switcher
+  > .fflag.ff-square.ff-md,
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .clonable-menu-item-language-switcher
+  > .fflag.ff-rounded.ff-md {
+  width: var(--clonable-language-switcher-fflag-size);
+  height: var(--clonable-language-switcher-fflag-size);
+  box-shadow: none;
+}
+
+/* Menu item link overrides (guarded; doubled root class = extra weight) */
+.clonable-menu-item-language-switcher.clonable-menu-item-language-switcher:not(
+    #clonable-specificity
+  )
+  a {
+  text-decoration: none;
+}
+
+.clonable-menu-item-language-switcher.clonable-menu-item-language-switcher:not(
+    #clonable-specificity
+  )
+  > a {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.clonable-menu-item-language-switcher.clonable-menu-item-language-switcher:not(
+    #clonable-specificity
+  )
+  > a::after {
+  display: none;
+}
+
+.clonable-language-switcher-shortcode.clonable-language-navigation:not(
+    #clonable-specificity
+  )
+  .clonable-menu-item-language-switcher
+  > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--clonable-language-switcher-gap);
+}
+
+/* Not guarded: hover rule below must win */
+.clonable-language-switcher-shortcode .sub-menu .cl-language-switcher-lan-flag {
+  opacity: 0.7;
+}
+
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .sub-menu
+  .cl-language-switcher-lan-flag {
+  box-shadow: none;
+}
+
+.clonable-language-switcher-shortcode
+  .sub-menu
+  .cl-language-switcher-link:hover
+  .cl-language-switcher-lan-flag,
+.clonable-language-switcher-shortcode
+  .sub-menu
+  .cl-language-switcher-link:focus-visible
+  .cl-language-switcher-lan-flag {
+  opacity: 1;
+}
+
+/* Navigation block */
+.clonable-language-navigation > .menu {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.clonable-language-navigation:not(#clonable-specificity) > .menu {
+  gap: var(--clonable-language-switcher-gap);
+}
+
+/* Guarded: core navigation CSS reaches 0-6-0 */
+.wp-block-navigation__submenu-container.clonable-language-switcher-block-submenu:not(
+    #clonable-specificity
+  ) {
+  min-width: 240px;
+  left: 0;
+  right: auto;
+}
+
+.clonable-language-switcher-block-submenu:not(#clonable-specificity)
+  .wp-block-navigation-item
+  .wp-block-navigation-item__content,
+.wp-block-navigation-item.clonable-language-switcher-block-submenu-item:not(
+    #clonable-specificity
+  )
+  > a {
+  display: flex;
+  align-items: center;
+  gap: var(--clonable-language-switcher-gap);
+}
+
+/* Shortcode language switcher */
+.clonable-language-switcher-shortcode.clonable-language-navigation:not(
+    #clonable-specificity
+  ) {
+  position: relative;
+}
+
+.clonable-language-switcher-shortcode * {
+  color: #333;
+}
+
+.clonable-language-switcher-shortcode.clonable-language-navigation:not(
+    #clonable-specificity
+  )
+  * {
+  text-decoration: none;
+}
+
+/* Toggle chevron — matched by class, not position: in traditional menus the
+   theme's walker owns the markup and may wrap the link. */
+.clonable-menu-item-language-switcher svg.clonable-language-switcher-chevron {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  stroke: currentColor;
+  line-height: 0;
+}
+
+.clonable-language-switcher-shortcode .sub-menu .cl-language-switcher-link {
+  white-space: nowrap;
+}
+
+.clonable-language-switcher-shortcode:not(#clonable-specificity)
+  .sub-menu
+  .cl-language-switcher-link {
+  background: #fff;
+}
+
+.clonable-language-switcher-shortcode.clonable-language-navigation:not(
+    #clonable-specificity
+  )
+  > .menu {
+  width: fit-content;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: var(--clonable-language-switcher-radius);
+  background: #fff;
+  overflow: visible;
+  margin: inherit;
+  position: relative;
+  max-height: unset;
+}
+
+.clonable-language-switcher-shortcode:not(#clonable-specificity) .sub-menu {
+  display: none;
+  position: absolute;
+  padding: 4px 8px;
+  margin: 0;
+  list-style: none;
+  width: auto;
+  box-sizing: border-box;
+  left: -1px;
+  top: 94%;
+  border: 1px solid #ccc;
+  border-radius: 0 0 var(--clonable-language-switcher-radius)
+    var(--clonable-language-switcher-radius);
+  background: #fff;
+  min-width: calc(100% + 2px);
+  z-index: 999;
+}
+
+.clonable-language-switcher-shortcode.is-hovered:not(#clonable-specificity)
+  .clonable-menu-item-language-switcher
+  .sub-menu {
+  display: block;
+}
+
+@media only screen and (min-width: 779px) {
+  .clonable-language-switcher-shortcode.clonable-language-navigation:not(
+      #clonable-specificity
+    )
+    > .menu {
+    border: 0px solid rgba(0, 0, 0, 0);
+    background: rgba(255, 255, 255, 0);
+  }
+}
+
+/* WP Bakery Page Builder */
+.wpb_row:has(.clonable-language-switcher-shortcode) {
+  z-index: 11;
+}
